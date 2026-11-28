@@ -130,24 +130,44 @@ const zhTranslations = {
   "highlights.eyebrow": "生活切片",
   "highlights.title": "屏幕之外，生活的一小片。",
   "album.empty": "照片还在路上。",
-  "album.copy": "先留一个位置，给以后的风景与日常。"
+  "album.copy": "先留一个位置，给以后的风景与日常。",
+  "404.eyebrow": "404 / 页面不存在",
+  "404.title": "这块玻璃裂到别处了。",
+  "404.desc": "页面不存在，或者旧链接已经移动。原来的工具入口仍然保留在工具目录。",
+  "404.home": "返回首页",
+  "404.tools": "打开工具目录",
+  "404.ip": "IP 查询"
 };
 
-window.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", () => {
   if (window.lucide) {
     window.lucide.createIcons();
   }
 
-  const originals = new Map();
+  const originals = new WeakMap();
+  const renderWithWbr = (node, value) => {
+    const str = String(value ?? "");
+    if (!str.includes("<wbr>")) {
+      node.textContent = str;
+      return;
+    }
+    const parts = str.split("<wbr>");
+    node.replaceChildren(
+      ...parts.flatMap((part, idx) =>
+        idx ? [document.createElement("wbr"), document.createTextNode(part)] : [document.createTextNode(part)]
+      )
+    );
+  };
+
   document.querySelectorAll("[data-i18n], [data-i18n-html]").forEach((node) => {
-    const key = node.dataset.i18n || node.dataset.i18nHtml;
-    originals.set(key, node.dataset.i18nHtml ? node.innerHTML : node.textContent);
+    originals.set(node, node.textContent);
   });
 
   const toggle = document.querySelector("[data-lang-toggle]");
+  const normalizeLang = (val) => (val === "en" || val === "zh" ? val : null);
   const getStoredLanguage = () => {
     try {
-      return localStorage.getItem("siteLanguage") || localStorage.getItem("epochtx-lang") || "zh";
+      return normalizeLang(localStorage.getItem("siteLanguage")) || normalizeLang(localStorage.getItem("epochtx-lang")) || "zh";
     } catch {
       return "zh";
     }
@@ -163,15 +183,16 @@ window.addEventListener("DOMContentLoaded", () => {
 
   const preferred = getStoredLanguage();
 
-  const applyLanguage = (lang) => {
+  const applyLanguage = (rawLang) => {
+    const lang = normalizeLang(rawLang) || "zh";
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     document.querySelectorAll("[data-i18n]").forEach((node) => {
       const key = node.dataset.i18n;
-      node.textContent = lang === "zh" && zhTranslations[key] ? zhTranslations[key] : originals.get(key);
+      node.textContent = lang === "zh" && zhTranslations[key] ? zhTranslations[key] : originals.get(node);
     });
     document.querySelectorAll("[data-i18n-html]").forEach((node) => {
       const key = node.dataset.i18nHtml;
-      node.innerHTML = lang === "zh" && zhTranslations[key] ? zhTranslations[key] : originals.get(key);
+      renderWithWbr(node, lang === "zh" && zhTranslations[key] ? zhTranslations[key] : originals.get(node));
     });
     document.querySelectorAll("[data-lang-option]").forEach((node) => {
       node.classList.toggle("active", node.dataset.langOption === lang);
@@ -186,7 +207,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   if (toggle) {
     toggle.addEventListener("click", () => {
-      const current = getStoredLanguage();
+      const current = window.Site.lang === "en" ? "en" : "zh";
       applyLanguage(current === "zh" ? "en" : "zh");
     });
   }
@@ -198,6 +219,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const prev = carousel.querySelector("[data-carousel-prev]");
     const next = carousel.querySelector("[data-carousel-next]");
     const dotsWrap = carousel.querySelector("[data-carousel-dots]");
+    if (!cards.length || !prev || !next || !dotsWrap) return;
     let active = 0;
 
     const dots = cards.map((_, index) => {
@@ -244,4 +266,4 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 document.addEventListener('click',event=>{document.querySelectorAll('.template-project-menu[open]').forEach(menu=>{if(!menu.contains(event.target))menu.open=false;});});
-document.addEventListener('keydown',event=>{if(event.key==='Escape')document.querySelectorAll('.template-project-menu[open]').forEach(menu=>{menu.open=false;menu.querySelector('summary').focus();});});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')document.querySelectorAll('.template-project-menu[open]').forEach(menu=>{menu.open=false;menu.querySelector('summary')?.focus();});});
