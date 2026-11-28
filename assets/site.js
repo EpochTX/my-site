@@ -52,6 +52,7 @@ function initNav() {
 }
 
 function initMouseGlow() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let raf = 0;
   let x = innerWidth / 2;
   let y = innerHeight / 2;
@@ -61,6 +62,7 @@ function initMouseGlow() {
     raf = 0;
   };
   window.addEventListener('pointermove', (event) => {
+    if (document.hidden) return;
     x = event.clientX;
     y = event.clientY;
     if (!raf) raf = requestAnimationFrame(apply);
@@ -101,8 +103,14 @@ function initWallpaper() {
   const dailySource = { title: 'Bing Daily UHD', url: `https://bing.img.run/uhd.php?d=${dayStamp}` };
   const fallback = FALLBACK_WALLPAPERS.map((item) => ({ ...item, fallback: true }));
   const cacheKey = 'epochtx.wallpaper.choice.v8';
+  const isSafeWallpaperUrl = (u) => typeof u === 'string' && /^https:\/\/bing\.img\.run\/[a-z0-9_.-]+\.php(?:\?[a-zA-Z0-9=&_-]+)?$/.test(u);
   let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(cacheKey) || 'null'); } catch {}
+  try {
+    const parsed = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+    if (parsed && parsed.date === dayStamp && isSafeWallpaperUrl(parsed.url)) {
+      saved = { title: String(parsed.title || 'Bing Daily UHD'), url: parsed.url };
+    }
+  } catch {}
   let fallbackIndex = 0;
   let requestId = 0;
   const label = (item) => {
@@ -125,10 +133,14 @@ function initWallpaper() {
     if (!item) return;
     const token = ++requestId;
     layer.classList.add('is-changing');
-    if (item.css) {
+    if (item.css && item.fallback) {
       layer.style.backgroundImage = item.css;
       label(item);
       setTimeout(() => layer.classList.remove('is-changing'), 90);
+      return;
+    }
+    if (!isSafeWallpaperUrl(item.url)) {
+      setFallback(token);
       return;
     }
     const image = new Image();
@@ -140,7 +152,7 @@ function initWallpaper() {
       if (token !== requestId) return;
       layer.style.backgroundImage = `url("${item.url}")`;
       label(item);
-      try { localStorage.setItem(cacheKey, JSON.stringify({ date: dayStamp, ...item })); } catch {}
+      try { localStorage.setItem(cacheKey, JSON.stringify({ date: dayStamp, title: item.title, url: item.url })); } catch {}
       setTimeout(() => layer.classList.remove('is-changing'), 90);
     };
     image.onerror = () => {
@@ -154,7 +166,7 @@ function initWallpaper() {
   };
   buttons.forEach((button) => button.addEventListener('click', next));
   window.EpochTXChangeWallpaper = next;
-  apply(saved?.date === dayStamp && saved?.url ? saved : dailySource);
+  apply(saved || dailySource);
 }
 
 function scrollToId(id) {
@@ -209,62 +221,94 @@ function initCommandPalette() {
   }));
 }
 
+function firstCoord(...candidates) {
+  for (const v of candidates) {
+    if (v === null || v === undefined || v === '' || typeof v === 'boolean') continue;
+    const num = Number(v);
+    if (Number.isFinite(num)) return num;
+  }
+  return null;
+}
+
 function setMapFrame(frame, lat, lon, zoom = 0.08) {
-  const safeLat = Number(lat);
-  const safeLon = Number(lon);
-  if (!frame || Number.isNaN(safeLat) || Number.isNaN(safeLon)) return;
+  const safeLat = firstCoord(lat);
+  const safeLon = firstCoord(lon);
+  if (!frame || safeLat === null || safeLon === null) return;
+  if (Math.abs(safeLat) > 90 || Math.abs(safeLon) > 180) return;
   frame.src = `https://www.openstreetmap.org/export/embed.html?bbox=${safeLon - zoom}%2C${safeLat - zoom * .62}%2C${safeLon + zoom}%2C${safeLat + zoom * .62}&layer=mapnik&marker=${safeLat}%2C${safeLon}`;
 }
 
 function renderRows(target, rows) {
   if (!target) return;
-  target.innerHTML = rows.map(([label, value]) => `<div class="info-row"><span>${escapeHTML(label)}</span><strong>${escapeHTML(value || '-')}</strong></div>`).join('');
+  const nodes = rows.map(([label, value]) => {
+    const row = document.createElement('div');
+    row.className = 'info-row';
+    const span = document.createElement('span');
+    span.textContent = String(label ?? '');
+    const strong = document.createElement('strong');
+    strong.textContent = String(value || '-');
+    row.append(span, strong);
+    return row;
+  });
+  target.replaceChildren(...nodes);
 }
 
-const IPAPI_KEY = 'e98a0946e625ab30381d';
+async function fetchWithTimeout(url, options = {}, timeoutMs = 5000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
-function normalizeIpData(data) {
+function normalizeIpData(data, sourceName = '') {
   const location = data.location || {};
   const company = data.company || {};
-  const asn = data.asn || {};
-  const lat = data.latitude ?? data.lat ?? location.latitude;
-  const lon = data.longitude ?? data.lon ?? location.longitude;
+  const asnObj = typeof data.asn === 'object' && data.asn !== null ? data.asn : {};
+  const conn = data.connection || {};
+  const lat = firstCoord(data.latitude, data.lat, location.latitude);
+  const lon = firstCoord(data.longitude, data.lon, location.longitude);
   const countryCode = location.country_code || data.country_code || data.countryCode || '';
   const countryName = location.country || data.country_name || data.country || countryCode || '-';
+  const rawAsn = asnObj.asn ?? conn.asn ?? (typeof data.asn !== 'object' ? data.asn : '');
+  const asnText = rawAsn ? (/^AS\d+/i.test(String(rawAsn)) ? String(rawAsn).toUpperCase() : `AS${rawAsn}`) : '-';
   return {
     ip: data.ip || data.query || data.ipAddress || '-',
     country: countryName,
     region: location.state || data.region || data.regionName || '-',
     city: location.city || data.city || '-',
-    isp: company.name || data.connection?.isp || data.isp || data.org || asn.org || '-',
-    org: asn.org || company.name || data.org || '-',
-    asn: asn.asn ? `AS${asn.asn}` : (data.asn || '-'),
-    route: asn.route || company.network || '-',
-    timezone: location.timezone || data.timezone?.id || data.timezone || '-',
+    isp: company.name || conn.isp || data.isp || data.org || asnObj.org || conn.org || '-',
+    org: asnObj.org || conn.org || company.name || data.org || '-',
+    asn: asnText,
+    route: asnObj.route || company.network || data.network || '-',
+    timezone: location.timezone || (typeof data.timezone === 'object' ? data.timezone?.id : data.timezone) || '-',
     risk: data.is_proxy || data.is_vpn || data.is_tor ? '可能存在代理特征' : '未发现明显代理风险',
-    coords: [lat, lon].filter((v) => v !== undefined && v !== null).join(', ') || '-',
+    coords: lat !== null && lon !== null ? `${lat}, ${lon}` : '-',
     lat,
     lon,
-    countryCode
+    countryCode,
+    source: sourceName
   };
 }
 
 async function fetchIpApiIs(target = '') {
-  const q = target ? `&q=${encodeURIComponent(target)}` : '';
-  const response = await fetch(`https://api.ipapi.is/?key=${IPAPI_KEY}${q}`, { cache: 'no-store' });
+  const q = target ? `?q=${encodeURIComponent(target)}` : '';
+  const response = await fetchWithTimeout(`https://api.ipapi.is/${q}`, { cache: 'no-store' }, 5000);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const data = await response.json();
   if (data.error) throw new Error(data.message || 'IPAPI.IS lookup failed');
-  return normalizeIpData(data);
+  return normalizeIpData(data, 'api.ipapi.is');
 }
 
 async function fetchIpWhoIs(target = '') {
   const url = target ? `https://ipwho.is/${encodeURIComponent(target)}` : 'https://ipwho.is/';
-  const response = await fetch(url, { cache: 'no-store' });
+  const response = await fetchWithTimeout(url, { cache: 'no-store' }, 5000);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const data = await response.json();
   if (data.success === false || data.error) throw new Error(data.message || data.reason || 'Lookup failed');
-  return normalizeIpData(data);
+  return normalizeIpData(data, 'ipwho.is');
 }
 
 async function fetchIpInfo(value = '') {
@@ -308,17 +352,13 @@ async function fetchLocalIpFromProvidedApi(timeout = 3600) {
   ];
   let lastError;
   for (const svc of services) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeout);
     try {
-      const response = await fetch(svc.url, { cache: 'no-store', signal: controller.signal });
-      clearTimeout(timer);
+      const response = await fetchWithTimeout(svc.url, { cache: 'no-store' }, timeout);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const parsed = await svc.parser(response);
       const ip = extractIPv4(parsed.ip || '');
       if (ip) return { ip, source: svc.name, raw: parsed.raw || '' };
     } catch (error) {
-      clearTimeout(timer);
       lastError = error;
     }
   }
@@ -374,7 +414,7 @@ function initIpLookup() {
     status.textContent = '正在识别出口公网 IP...';
     try {
       const data = await fetchIpInfo('');
-      renderIp(exitResult, data, [['接口', 'api.ipapi.is / ipwho.is']]);
+      renderIp(exitResult, data, [['接口', data.source || 'api.ipapi.is / ipwho.is']]);
       setMapFrame(exitMap, data.lat, data.lon);
       setMapFrame(queryMap, data.lat, data.lon);
       status.textContent = 'IP 信息已更新。你也可以输入 IP / 域名继续查询。';
@@ -386,18 +426,18 @@ function initIpLookup() {
     event.preventDefault();
     const target = input.value.trim();
     status.textContent = target ? `正在查询 ${target}...` : '正在刷新当前出口 IP...';
-    queryResult.innerHTML = '<div class="info-row"><span>状态</span><strong>查询中</strong></div>';
+    renderRows(queryResult, [['状态', '查询中']]);
     try {
       const data = await fetchIpInfo(target);
-      renderIp(queryResult, data, [['接口', 'api.ipapi.is / ipwho.is']]);
+      renderIp(queryResult, data, [['接口', data.source || 'api.ipapi.is / ipwho.is']]);
       setMapFrame(queryMap, data.lat, data.lon);
       status.textContent = target ? '自定义查询完成，右侧查询地图已更新。' : '当前出口 IP 已刷新。';
       if (!target) {
-        renderIp(exitResult, data, [['接口', 'api.ipapi.is / ipwho.is']]);
+        renderIp(exitResult, data, [['接口', data.source || 'api.ipapi.is / ipwho.is']]);
         setMapFrame(exitMap, data.lat, data.lon);
       }
     } catch (error) {
-      status.textContent = `查询失败：${error?.message || '网络不可用'}。`;
+      status.textContent = `查询失败：${error?.message || '网络不可用'}`;
       renderRows(queryResult, [['状态', '查询失败'], ['说明', error?.message || '网络不可用']]);
     }
   });
@@ -407,20 +447,22 @@ function initIpLookup() {
   });
   $('#clear-ip')?.addEventListener('click', () => {
     input.value = '';
-    queryResult.innerHTML = '<div class="info-row"><span>状态</span><strong>等待查询</strong></div>';
+    renderRows(queryResult, [['状态', '等待查询']]);
   });
   loadLocal();
   loadExit();
 }
 
 function weightedPick(items) {
-  const total = items.reduce((sum, item) => sum + item.weight, 0);
+  const valid = items.filter((item) => item && Number.isFinite(item.weight) && item.weight > 0);
+  if (!valid.length) return '';
+  const total = valid.reduce((sum, item) => sum + item.weight, 0);
   let point = Math.random() * total;
-  for (const item of items) {
+  for (const item of valid) {
     point -= item.weight;
-    if (point <= 0) return item.name;
+    if (point < 0) return item.name;
   }
-  return items[items.length - 1]?.name || '';
+  return valid[valid.length - 1]?.name || '';
 }
 
 function initDrawTool() {
@@ -435,15 +477,33 @@ function initDrawTool() {
   const storeKey = 'epochtx.draw.history.v2';
   let history = [];
   let rollingTimer = 0;
-  try { history = JSON.parse(localStorage.getItem(storeKey) || '[]'); } catch {}
+  try {
+    const parsed = JSON.parse(localStorage.getItem(storeKey) || '[]');
+    if (Array.isArray(parsed)) {
+      history = parsed.filter((item) => typeof item === 'string' && item.trim()).slice(0, 30);
+    }
+  } catch {}
   const saveHistory = () => {
     history = history.slice(0, 30);
     try { localStorage.setItem(storeKey, JSON.stringify(history)); } catch {}
   };
   const renderHistory = () => {
-    historyBox.innerHTML = history.length ? history.slice(0, 12).map((item) => `<span class="tag">${escapeHTML(item)}</span>`).join('') : '<span class="tag">暂无历史</span>';
-    countEl.textContent = String(history.length);
-    uniqueEl.textContent = String(new Set(history).size);
+    if (!historyBox) return;
+    if (!history.length) {
+      const emptyTag = document.createElement('span');
+      emptyTag.className = 'tag';
+      emptyTag.textContent = '暂无历史';
+      historyBox.replaceChildren(emptyTag);
+    } else {
+      historyBox.replaceChildren(...history.slice(0, 12).map((item) => {
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = item;
+        return tag;
+      }));
+    }
+    if (countEl) countEl.textContent = String(history.length);
+    if (uniqueEl) uniqueEl.textContent = String(new Set(history).size);
   };
   const setMode = (mode) => {
     tabs.forEach((tab) => tab.classList.toggle('active', tab.dataset.mode === mode));
@@ -451,38 +511,33 @@ function initDrawTool() {
   };
   tabs.forEach((tab) => tab.addEventListener('click', () => setMode(tab.dataset.mode)));
   const splitList = (value) => value.split(/\n|,|，|、/).map((item) => item.trim()).filter(Boolean);
-  const getItems = () => {
+  const choose = () => {
     const mode = $('.draw-tab.active', root)?.dataset.mode || 'list';
-    if (mode === 'list') {
-      let items = splitList($('#draw-items').value);
-      if ($('#dedupe-items').checked) items = Array.from(new Set(items));
-      return items;
-    }
     if (mode === 'number') {
-      const min = Number($('#num-min').value || 1);
-      const max = Number($('#num-max').value || 100);
-      const start = Math.min(min, max);
-      const end = Math.max(min, max);
-      const size = Math.min(600, end - start + 1);
-      return Array.from({ length: size }, (_, i) => String(start + i));
+      const a = Number($('#num-min').value || 1);
+      const b = Number($('#num-max').value || 100);
+      const start = Math.trunc(Math.min(Number.isFinite(a) ? a : 1, Number.isFinite(b) ? b : 100));
+      const end = Math.trunc(Math.max(Number.isFinite(a) ? a : 1, Number.isFinite(b) ? b : 100));
+      return String(Math.floor(Math.random() * (end - start + 1)) + start);
     }
-    if (mode === 'yesno') return ['是', '否', '再想想'];
+    if (mode === 'yesno') {
+      const opts = ['是', '否', '再想想'];
+      return opts[Math.floor(Math.random() * opts.length)];
+    }
     if (mode === 'weight') {
       const parsed = splitList($('#weight-items').value).map((line) => {
         const [name, rawWeight] = line.split(/\||：|:/).map((part) => part.trim());
-        const weight = Math.max(0.01, Number(rawWeight || 1));
-        return name ? { name, weight } : null;
+        const num = rawWeight ? Number(rawWeight) : 1;
+        const weight = Number.isFinite(num) ? num : 1;
+        return name && weight > 0 ? { name, weight } : null;
       }).filter(Boolean);
-      return parsed.length ? parsed : [{ name: '选项 A', weight: 1 }, { name: '选项 B', weight: 1 }];
+      const pool = parsed.length ? parsed : [{ name: '选项 A', weight: 1 }, { name: '选项 B', weight: 1 }];
+      return weightedPick(pool);
     }
-    return [];
-  };
-  const choose = () => {
-    const mode = $('.draw-tab.active', root)?.dataset.mode || 'list';
-    const data = getItems();
-    if (!data.length) return '';
-    if (mode === 'weight') return weightedPick(data);
-    return data[Math.floor(Math.random() * data.length)];
+    let items = splitList($('#draw-items').value);
+    if ($('#dedupe-items').checked) items = Array.from(new Set(items));
+    if (!items.length) return '';
+    return items[Math.floor(Math.random() * items.length)];
   };
   const spin = () => {
     clearInterval(rollingTimer);
@@ -493,10 +548,10 @@ function initDrawTool() {
       tick += 1;
       if (tick >= 26) {
         clearInterval(rollingTimer);
-        const result = choose() || '先写选项';
+        const result = choose();
         output.classList.remove('rolling');
-        output.textContent = result;
-        if (result !== '先写选项') {
+        output.textContent = result || '先写选项';
+        if (result) {
           history.unshift(result);
           saveHistory();
           renderHistory();
@@ -511,10 +566,12 @@ function initDrawTool() {
     output.textContent = '准备开始';
   });
   $('#draw-copy')?.addEventListener('click', async () => {
+    const textToCopy = history[0] || '';
+    if (!textToCopy) return;
     try {
-      await navigator.clipboard.writeText(output.textContent || '');
+      await navigator.clipboard.writeText(textToCopy);
       output.textContent = '已复制';
-      setTimeout(() => { if (output.textContent === '已复制') output.textContent = history[0] || '准备开始'; }, 700);
+      setTimeout(() => { if (output.textContent === '已复制') output.textContent = textToCopy; }, 700);
     } catch {
       output.textContent = '复制失败';
     }

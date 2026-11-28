@@ -85,38 +85,73 @@ window.TOOL_TRANSLATIONS = {
   "，地图已按接口返回的公网地址定位。": ". The map uses the returned public IP location.",
   "，详情接口暂时不可用。": "; details are temporarily unavailable.",
   "本地 / 直连 IP：": "Local / direct IP: ",
-  "正在查询 ": "Looking up "
+  "正在查询 ": "Looking up ",
+  "解析域名": "Resolved domain",
+  "暂无可复制的结果": "Nothing to copy yet",
+  "域名解析失败": "Domain resolution failed",
+  "输入的 IP 或域名格式无效": "Invalid IP address or domain name"
 };
 (() => {
- try{window.Site.lang=localStorage.getItem('siteLanguage')||localStorage.getItem('epochtx-lang')||'zh';}catch(_){}
+ window.Site = window.Site || {lang:'zh',text:(zh,en)=>window.Site.lang==='en'?en:zh};
+ try{
+   const stored=localStorage.getItem('siteLanguage')||localStorage.getItem('epochtx-lang');
+   window.Site.lang=(stored==='en'||stored==='zh')?stored:'zh';
+ }catch(_){}
  const map=window.TOOL_TRANSLATIONS, sources=new WeakMap();
  const terms=Object.keys(map).sort((a,b)=>b.length-a.length);
+ // Pre-compile alternation pattern once so hot DOM walks never re-compile an 90+ branch RegExp.
+ const pattern=new RegExp(terms.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
  window.toolText = text => {
    const source=String(text); if (window.Site?.lang !== 'en') return source;
    if(map[source])return map[source];
-   // Match original fragments in one pass so translations never translate each other.
-   const pattern=new RegExp(terms.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
    return source.replace(pattern,s=>map[s]);
  };
+ const IGNORED_SELECTOR='script,style,textarea,[data-zh],#draw-output,#draw-history';
+ const isIgnored=node=>{
+   const el=node?.nodeType===1?node:node?.parentElement;
+   return Boolean(el?.closest(IGNORED_SELECTOR));
+ };
  function convert(node) {
-   if(node.nodeType!==3||!node.textContent.trim())return;
-   if(node.parentElement?.closest('script,style,textarea,[data-zh],#draw-output,#draw-history'))return;
+   if(node.nodeType!==3||!node.textContent.trim()||isIgnored(node))return;
    let record=sources.get(node);
    if(!record||record.rendered!==node.textContent){record={source:node.textContent,rendered:null};sources.set(node,record);}
    const text=toolText(record.source);if(text!==node.textContent)node.textContent=text;record.rendered=text;
  }
- function translate() {
-   observer.disconnect();
-   const walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);let node;
+ function convertSubtree(root) {
+   if(!root||isIgnored(root))return;
+   if(root.nodeType===3){convert(root);return;}
+   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
    while(node=walker.nextNode())convert(node);
-   document.querySelectorAll('main [placeholder],main iframe[title]').forEach(el=>{
+ }
+ function translateAttrs(root) {
+   if(!root||root.nodeType!==1)return;
+   root.querySelectorAll('[placeholder],iframe[title]').forEach(el=>{
      const attr=el.hasAttribute('placeholder')?'placeholder':'title';
      const key='original'+attr;if(!el.dataset[key])el.dataset[key]=el.getAttribute(attr);
      el.setAttribute(attr,toolText(el.dataset[key]));
    });
-   observer.observe(document.querySelector('main'),{subtree:true,childList:true,characterData:true});
  }
- const observer=new MutationObserver(translate);
+ const main=document.querySelector('main');
+ const observer=new MutationObserver(mutations=>{
+   if(!main)return;
+   const targets=[];
+   for(const m of mutations){
+     if(isIgnored(m.target))continue;
+     if(m.type==='characterData')targets.push(m.target);
+     else if(m.addedNodes.length)m.addedNodes.forEach(n=>{if(!isIgnored(n))targets.push(n);});
+   }
+   if(!targets.length)return;
+   observer.disconnect();
+   targets.forEach(n=>{convertSubtree(n);if(n.nodeType===1)translateAttrs(n);});
+   observer.observe(main,{subtree:true,childList:true,characterData:true});
+ });
+ function translate() {
+   if(!main)return;
+   observer.disconnect();
+   convertSubtree(main);
+   translateAttrs(main);
+   observer.observe(main,{subtree:true,childList:true,characterData:true});
+ }
  const defaults={
   'draw-items':['火锅\n烤肉\n麦当劳\n兰州拉面\n便利店饭团\n麻辣烫','Hot pot\nBBQ\nBurgers\nNoodles\nRice balls\nSpicy soup'],
   'weight-items':['高优先级任务 | 5\n普通任务 | 2\n摸鱼五分钟 | 1','High-priority task | 5\nRegular task | 2\nFive-minute break | 1']
