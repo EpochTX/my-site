@@ -1,52 +1,142 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN" data-theme="light">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="404 Page Not Found — EpochTX" />
-  <title>404 | EpochTX</title>
-  <link rel="icon" type="image/jpeg" href="/assets/epochtx-cat.jpeg" />
-  <link rel="stylesheet" href="/styles.css?v=template-20260916" />
-  <link rel="stylesheet" href="/assets/template-integration.css?v=bluegreen-20260916" />
-  <script defer src="/assets/template-icons.js"></script>
-  <script defer src="/script.js?v=cat-20260916"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6f4f5">
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noindex">
+  <title>404 · 页面未找到 | EpochTX</title>
+  <meta name="description" content="你访问的页面不存在或已迁移，可以从这里返回 EpochTX 首页、项目目录或工具箱。">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EpochTX">
+  <meta property="og:title" content="404 · 页面未找到 | EpochTX">
+  <meta property="og:description" content="你访问的页面不存在或已迁移，可以从这里返回 EpochTX 首页、项目目录或工具箱。">
+  <meta property="og:url" content="https://epochtxhub.com/404.html">
+  <meta property="og:image" content="https://epochtxhub.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="404 · 页面未找到 | EpochTX">
+  <meta name="twitter:description" content="你访问的页面不存在或已迁移，可以从这里返回 EpochTX 首页、项目目录或工具箱。">
+  <meta name="twitter:image" content="https://epochtxhub.com/assets/og-card.png">
+
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('epochtx-theme');
+        if (theme === 'dark' || theme === 'light') {
+          document.documentElement.dataset.theme = theme;
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = theme === 'dark' ? '#0b1820' : '#e6f4f5';
+        }
+        const lang = localStorage.getItem('siteLanguage') || localStorage.getItem('epochtx-lang');
+        if (lang === 'en') document.documentElement.lang = 'en';
+      } catch {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/core.css">
+  <link rel="stylesheet" href="/assets/css/tools.css">
+
+  <script src="/assets/js/data.js" defer></script>
+  <script src="/assets/js/icons.js" defer></script>
+  <script src="/assets/js/shell.js" defer></script>
 </head>
-<body id="top">
-  <div aria-hidden="true" class="atmosphere">
-    <span class="dune dune-one"></span>
-    <span class="dune dune-two"></span>
-    <span class="dune dune-three"></span>
+<body data-page="notFound" data-nav="none" data-root="/">
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skipToContent">跳到主要内容</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
+    <span class="ambient-orb orb-3"></span>
   </div>
-  <header class="site-header">
-    <a aria-label="EpochTX homepage" class="brand" href="/index.html"><span class="brand-mark photo-mark"><img alt="" src="/assets/epochtx-cat.jpeg" width="58" height="58" decoding="async" /></span><span><strong>EpochTX</strong><small data-i18n="brand.subtitle">Personal website</small></span></a>
-    <nav aria-label="Main navigation" class="site-nav">
-      <a data-i18n="nav.experience" href="/index.html#about">About</a>
-      <a data-i18n="nav.skillkit" href="/index.html#skillkit">Explore</a>
-      <a data-i18n="nav.education" href="/tools.html">Tools</a>
-      <details class="template-project-menu"><summary><span data-i18n="nav.projects">Projects</span></summary><div class="template-submenu"><a data-i18n="submenu.0" href="/projects.html">All projects</a><a data-i18n="submenu.1" href="https://weather.epochtxhub.com">Guantian · Weather</a><a data-i18n="submenu.2" href="/ip.html">IP lookup</a><a data-i18n="submenu.3" href="/chouqian.html">Lucky draw</a><a data-i18n="submenu.4" href="/tools.html">Tool directory</a></div></details>
-      <a data-i18n="nav.leadership" href="/index.html#contact">Contact</a>
-      <a data-i18n="nav.highlights" href="/life.html">Life</a>
-    </nav>
-    <button class="lang-switch" data-lang-toggle="" type="button">
-      <span data-lang-option="en">EN</span>
-      <span data-lang-option="zh">中</span>
-    </button>
-    <a aria-label="Contact EpochTX" class="nav-cta" href="/index.html#contact">
-      <i data-lucide="send"></i>
-    </a>
+
+  <header class="site-header" id="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="/index.html" aria-label="返回 EpochTX 首页">
+        <picture>
+          <source srcset="/assets/avatar-256.webp" type="image/webp">
+          <img class="brand-avatar" src="/assets/epochtx-cat.jpeg" alt="EpochTX 地球小猫头像" width="38" height="38" decoding="async">
+        </picture>
+        <span class="brand-text">
+          <strong>EpochTX</strong>
+          <small data-i18n="site.subtitle">个人主页</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/index.html" data-i18n="nav.home">主页</a>
+        <a href="/projects.html" data-i18n="nav.projects">项目</a>
+        <a href="/tools.html" data-i18n="nav.tools">工具</a>
+        <a href="/life.html" data-i18n="nav.life">生活</a>
+      </nav>
+    </div>
   </header>
-  <main class="detail-page">
-    <section class="glass-panel" style="max-width:720px;margin:24px auto 0;padding:42px 32px;text-align:center">
-      <p class="eyebrow" data-i18n="404.eyebrow">404 / Not Found</p>
-      <h1 data-i18n="404.title" style="font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;margin-bottom:14px">This pane drifted elsewhere.</h1>
-      <p data-i18n="404.desc" style="max-width:520px;margin:0 auto;color:var(--muted)">The page does not exist or has moved. All existing tools remain available in the directory.</p>
-      <div class="action-row" style="justify-content:center">
-        <a class="button primary" data-i18n="404.home" href="/index.html">Back home</a>
-        <a class="button" data-i18n="404.tools" href="/tools.html">Open tools</a>
-        <a class="button" data-i18n="404.ip" href="/ip.html">IP lookup</a>
+
+  <main id="main-content" class="page-main container">
+    <section class="error-stage">
+      <div class="error-card">
+        <span class="error-watermark" aria-hidden="true">404</span>
+
+        <div class="error-mascot">
+          <picture>
+            <source srcset="/assets/avatar-256.webp" type="image/webp">
+            <img
+              src="/assets/epochtx-cat.jpeg"
+              alt="EpochTX 地球小猫头像"
+              data-i18n-alt="a11y.avatarAlt"
+              width="72"
+              height="72"
+              decoding="async"
+            >
+          </picture>
+        </div>
+
+        <p class="eyebrow" data-i18n="notFound.eyebrow">404 / NOT FOUND</p>
+        <h1 class="error-title" data-i18n="notFound.title">这页走丢了</h1>
+        <p class="error-desc" data-i18n="notFound.desc">你访问的地址不存在，或者旧链接已经迁移。可以从下面回到首页，或直接打开项目与工具。</p>
+
+        <div class="error-actions">
+          <a class="btn btn-primary" href="/index.html">
+            <i data-icon="home" data-icon-size="16"></i>
+            <span data-i18n="notFound.ctaHome">返回首页</span>
+          </a>
+          <a class="btn btn-secondary" href="/projects.html">
+            <i data-icon="layers" data-icon-size="16"></i>
+            <span data-i18n="notFound.ctaProjects">项目目录</span>
+          </a>
+          <a class="btn btn-secondary" href="/tools.html">
+            <i data-icon="wrench" data-icon-size="16"></i>
+            <span data-i18n="notFound.ctaTools">工具箱</span>
+          </a>
+          <a class="btn btn-secondary" href="/ip.html">
+            <i data-icon="globe" data-icon-size="16"></i>
+            <span data-i18n="notFound.ctaIp">IP 查询</span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><span data-i18n="footer.text">EpochTX · Stay curious.</span><a data-i18n="footer.top" href="#top">Back to top</a></footer>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-brand">
+      <span data-i18n="footer.text">EpochTX · 写点代码，保持好奇。</span>
+    </div>
+    <div class="footer-links" role="navigation" aria-label="社交与联系方式">
+      <a href="https://github.com/EpochTX" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:admin@epochtxhub.com">邮箱</a>
+      <a href="https://t.me/despairbad" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a href="https://space.bilibili.com/475622047" target="_blank" rel="noopener noreferrer">Bilibili</a>
+      <a href="https://twitter.com/choukingsum" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+    </div>
+    <button type="button" class="back-to-top" data-i18n="footer.top">回到顶部</button>
+  </footer>
 </body>
 </html>

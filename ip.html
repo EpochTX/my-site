@@ -1,64 +1,246 @@
 <!DOCTYPE html>
-
-<html lang="en">
+<html lang="zh-CN" data-theme="light">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="NET SIGHT — local and exit IP lookup, custom IP/domain queries, ASN/ISP details, and maps." name="description"/>
-<title>IP lookup | EpochTX</title>
-<link href="styles.css?v=template-20260916" rel="stylesheet"/>
-<script defer="" src="assets/template-icons.js"></script>
-<script defer="" src="script.js?v=cat-20260916"></script>
-<link href="assets/template-integration.css?v=bluegreen-20260916" rel="stylesheet"/><link href="assets/epochtx-cat.jpeg" rel="icon" type="image/jpeg"/><script defer="" src="assets/tool-language.js?v=template-20260916"></script><script defer="" src="assets/tool-runtime.js?v=template-20260916"></script></head>
-<body id="top">
-<div aria-hidden="true" class="atmosphere">
-<span class="dune dune-one"></span>
-<span class="dune dune-two"></span>
-<span class="dune dune-three"></span>
-</div>
-<header class="site-header">
-<a aria-label="EpochTX homepage" class="brand" href="index.html"><span class="brand-mark photo-mark"><img alt="" src="assets/epochtx-cat.jpeg" width="58" height="58" decoding="async"/></span><span><strong>EpochTX</strong><small data-i18n="brand.subtitle">Personal website</small></span></a>
-<nav aria-label="Main navigation" class="site-nav">
-<a data-i18n="nav.experience" href="index.html#about">About</a>
-<a data-i18n="nav.skillkit" href="index.html#skillkit">Explore</a>
-<a data-i18n="nav.education" href="tools.html">Tools</a>
-<details class="template-project-menu"><summary><span data-i18n="nav.projects">Projects</span></summary><div class="template-submenu"><a data-i18n="submenu.0" href="projects.html">All projects</a><a data-i18n="submenu.1" href="https://weather.epochtxhub.com">Guantian · Weather</a><a data-i18n="submenu.2" href="ip.html">IP lookup</a><a data-i18n="submenu.3" href="chouqian.html">Lucky draw</a><a data-i18n="submenu.4" href="tools.html">Tool directory</a></div></details>
-<a data-i18n="nav.leadership" href="index.html#contact">Contact</a>
-<a data-i18n="nav.highlights" href="life.html">Life</a>
-</nav>
-<button class="lang-switch" data-lang-toggle="" type="button">
-<span data-lang-option="en">EN</span>
-<span data-lang-option="zh">中</span>
-</button>
-<a aria-label="Contact EpochTX" class="nav-cta" href="index.html#contact">
-<i data-lucide="send"></i>
-</a>
-</header>
-<main class="detail-page tool-surface">
-<section class="tool-hero wide-container">
-<p class="eyebrow">NET SIGHT / IP 信息</p>
-<h1 class="tool-title">本地与出口 IP</h1>
-<p class="tool-desc">本地 / 出口 / 查询</p>
-</section>
-<div class="glass-card query-workbench">
-<h2>自定义查询</h2>
-<form class="form-row" id="ip-form">
-<input aria-label="IP address or domain" class="input" id="ip-input" inputmode="url" placeholder="输入 IP / 域名，留空刷新当前出口 IP" type="text"/>
-<button class="btn primary" type="submit">查询</button>
-<button class="btn" id="refresh-ip" type="button">刷新全部</button>
-<button class="btn" id="clear-ip" type="button">清空</button>
-</form>
-<p class="tool-desc" id="ip-status">准备查询...</p>
-<details class="query-details"><summary>查询结果</summary><div class="query-columns"><div class="ip-result" id="query-ip-result"><div class="info-row"><span>状态</span><strong>等待查询</strong></div></div><iframe class="map-frame" id="query-map" loading="lazy" referrerpolicy="no-referrer" src="about:blank" title="查询结果地图"></iframe></div></details></div><section class="wide-container ip-layout"><div class="glass-card ip-card">
-<h2>本地 / 直连 IP</h2>
-<p class="meta">my.ip.cn 接口</p>
-<div class="ip-result" id="local-ip-result"><div class="info-row"><span>状态</span><strong>正在检测</strong></div></div>
-<iframe class="map-frame" id="local-map" loading="lazy" referrerpolicy="no-referrer" src="about:blank" title="本地直连 IP 地图"></iframe><p class="map-note" id="local-map-note">正在等待本地 IP 接口返回。</p></div><div class="glass-card ip-card">
-<h2>出口 IP</h2>
-<p class="meta">公网出口</p>
-<div class="ip-result" id="exit-ip-result"><div class="info-row"><span>状态</span><strong>正在查询</strong></div></div>
-<iframe class="map-frame" id="exit-map" loading="lazy" referrerpolicy="no-referrer" src="about:blank" title="出口 IP 地图"></iframe></div></section>
-</main>
-<footer class="site-footer"><span data-i18n="footer.text">EpochTX · Stay curious.</span><a data-i18n="footer.top" href="#top">Back to top</a></footer>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6f4f5">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>NET SIGHT · IP 查询 | EpochTX</title>
+  <meta name="description" content="同页对比本地直连 IP 与公网出口 IP，支持域名 DNS 解析、ASN 归属与 OpenStreetMap 地理位置定位。">
+  <link rel="canonical" href="https://epochtxhub.com/ip.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EpochTX">
+  <meta property="og:title" content="NET SIGHT · IP 查询 | EpochTX">
+  <meta property="og:description" content="同页对比本地直连 IP 与公网出口 IP，支持域名 DNS 解析、ASN 归属与 OpenStreetMap 地理位置定位。">
+  <meta property="og:url" content="https://epochtxhub.com/ip.html">
+  <meta property="og:image" content="https://epochtxhub.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NET SIGHT · IP 查询 | EpochTX">
+  <meta name="twitter:description" content="同页对比本地直连 IP 与公网出口 IP，支持域名 DNS 解析、ASN 归属与 OpenStreetMap 地理位置定位。">
+  <meta name="twitter:image" content="https://epochtxhub.com/assets/og-card.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NET SIGHT · IP Lookup",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "url": "https://epochtxhub.com/ip.html",
+    "description": "Compare your local direct IP and public exit IP side by side, with domain DNS lookup via Cloudflare DoH, ASN details, and OpenStreetMap geolocation.",
+    "inLanguage": ["zh-CN", "en"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "EpochTX",
+      "url": "https://epochtxhub.com/"
+    }
+  }
+  </script>
+
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('epochtx-theme');
+        if (theme === 'dark' || theme === 'light') {
+          document.documentElement.dataset.theme = theme;
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = theme === 'dark' ? '#0b1820' : '#e6f4f5';
+        }
+        const lang = localStorage.getItem('siteLanguage') || localStorage.getItem('epochtx-lang');
+        if (lang === 'en') document.documentElement.lang = 'en';
+      } catch {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/core.css">
+  <link rel="stylesheet" href="assets/css/tools.css">
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/icons.js" defer></script>
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/ip-tool.js" defer></script>
+</head>
+<body data-page="ip" data-nav="tools">
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skipToContent">跳到主要内容</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
+    <span class="ambient-orb orb-3"></span>
+  </div>
+
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="page-main container">
+    <section class="page-hero">
+      <p class="eyebrow" data-i18n="ip.eyebrow">NET SIGHT / 网络诊断</p>
+      <h1 class="page-title" data-i18n="ip.title">本地与出口 IP 查询</h1>
+      <p class="page-subtitle" data-i18n="ip.desc">同页对比本地直连 IP 与公网出口 IP，支持自定义 IP 或域名 DNS 解析、ASN 归属与地图定位。</p>
+    </section>
+
+    <section class="ip-workbench glass-panel" aria-labelledby="ip-query-heading">
+      <div class="ip-workbench-head">
+        <div>
+          <h2 id="ip-query-heading" data-i18n="ip.query.title">自定义查询</h2>
+          <p class="ip-card-meta" data-i18n="ip.query.subtitle">支持 IPv4 / IPv6 地址或域名（留空将刷新当前出口 IP）</p>
+        </div>
+      </div>
+
+      <form class="ip-form" id="ip-form" novalidate>
+        <label class="sr-only" for="ip-input" data-i18n="ip.query.inputLabel">输入 IP 地址或域名</label>
+        <input
+          id="ip-input"
+          class="field-input"
+          type="text"
+          inputmode="url"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="输入 IP 或域名（如 1.1.1.1 / epochtxhub.com），留空刷新出口 IP"
+          data-i18n-placeholder="ip.query.placeholder"
+          data-i18n-aria="ip.query.inputLabel"
+        >
+        <div class="ip-form-actions">
+          <button class="btn btn-primary" type="submit" id="query-submit">
+            <span data-icon="search" data-icon-size="16"></span>
+            <span data-i18n="ip.query.submit">查询</span>
+          </button>
+          <button class="btn btn-secondary" type="button" id="refresh-ip">
+            <span data-icon="refresh-cw" data-icon-size="15"></span>
+            <span data-i18n="ip.query.refreshAll">刷新全部</span>
+          </button>
+          <button class="btn btn-ghost" type="button" id="clear-ip">
+            <span data-icon="x" data-icon-size="15"></span>
+            <span data-i18n="ip.query.clear">清空</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="quick-chips">
+        <span class="quick-chips-label" data-i18n="ip.quick.label">快速示例</span>
+        <button type="button" class="quick-chip" data-ip-sample="1.1.1.1">1.1.1.1</button>
+        <button type="button" class="quick-chip" data-ip-sample="8.8.8.8">8.8.8.8</button>
+        <button type="button" class="quick-chip" data-ip-sample="epochtxhub.com">epochtxhub.com</button>
+        <button type="button" class="quick-chip" data-ip-sample="github.com">github.com</button>
+      </div>
+
+      <div class="ip-status-bar">
+        <span id="ip-status" role="status" aria-live="polite">准备就绪，可以输入 IP 或域名开始查询。</span>
+      </div>
+    </section>
+
+    <section class="ip-comparison-banner is-pending" id="ip-comparison" role="status" aria-live="polite">
+      <div class="ip-comparison-copy">
+        <strong id="ip-comparison-title">正在对比直连与出口网络...</strong>
+        <span id="ip-comparison-detail"></span>
+      </div>
+      <span class="chip" id="ip-comparison-badge" hidden></span>
+    </section>
+
+    <details class="query-result-card glass-panel" id="query-details" hidden>
+      <summary>
+        <span id="query-result-title" data-i18n="ip.query.summary">自定义查询结果</span>
+      </summary>
+      <div class="query-result-grid">
+        <div class="ip-card-col" style="display:grid;gap:12px;min-width:0;">
+          <button type="button" class="btn btn-secondary btn-sm" id="copy-query-summary" style="justify-self:end;" hidden>
+            <span data-icon="copy" data-icon-size="14"></span>
+            <span data-i18n="ip.action.copyJson">复制摘要</span>
+          </button>
+          <div id="query-ip-result" style="display:grid;gap:14px;min-width:0;"></div>
+        </div>
+        <div class="map-box">
+          <iframe
+            id="query-map"
+            class="map-frame"
+            referrerpolicy="strict-origin-when-cross-origin"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+            src="about:blank"
+            title="查询结果地理位置地图"
+            data-i18n-title="ip.query.mapTitle"
+          ></iframe>
+          <div class="map-footer" id="query-map-footer"></div>
+        </div>
+      </div>
+    </details>
+
+    <section class="ip-grid" aria-label="本地与出口 IP 查询" data-i18n-aria="ip.title">
+      <article class="ip-card glass-panel" aria-labelledby="local-card-heading">
+        <div class="ip-card-head">
+          <div>
+            <h2 id="local-card-heading" data-i18n="ip.local.title">本地 / 直连 IP</h2>
+            <p class="ip-card-meta" data-i18n="ip.local.meta">直连检测（my.ip.cn 及备用接口）</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="copy-local-summary" hidden>
+            <span data-icon="copy" data-icon-size="14"></span>
+            <span data-i18n="ip.action.copyJson">复制摘要</span>
+          </button>
+        </div>
+
+        <div id="local-ip-result" style="display:grid;gap:14px;min-width:0;"></div>
+
+        <div class="map-box">
+          <iframe
+            id="local-map"
+            class="map-frame"
+            referrerpolicy="strict-origin-when-cross-origin"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+            src="about:blank"
+            title="本地直连 IP 地理位置地图"
+            data-i18n-title="ip.local.mapTitle"
+          ></iframe>
+          <div class="map-footer" id="local-map-footer">
+            <span>正在等待本地直连 IP 接口返回...</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="ip-card glass-panel" aria-labelledby="exit-card-heading">
+        <div class="ip-card-head">
+          <div>
+            <h2 id="exit-card-heading" data-i18n="ip.exit.title">公网出口 IP</h2>
+            <p class="ip-card-meta" data-i18n="ip.exit.meta">当前实际出站公网地址</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="copy-exit-summary" hidden>
+            <span data-icon="copy" data-icon-size="14"></span>
+            <span data-i18n="ip.action.copyJson">复制摘要</span>
+          </button>
+        </div>
+
+        <div id="exit-ip-result" style="display:grid;gap:14px;min-width:0;"></div>
+
+        <div class="map-box">
+          <iframe
+            id="exit-map"
+            class="map-frame"
+            referrerpolicy="strict-origin-when-cross-origin"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+            src="about:blank"
+            title="公网出口 IP 地理位置地图"
+            data-i18n-title="ip.exit.mapTitle"
+          ></iframe>
+          <div class="map-footer" id="exit-map-footer">
+            <span>正在识别当前公网出口位置...</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
 </body>
 </html>

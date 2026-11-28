@@ -1,0 +1,361 @@
+/* ==========================================================================
+   EpochTX Design System — Tokens (tokens.css)
+   Signature Sky-Blue & Mint-Green Optical Frosted Glass (Light Default)
+   + Deep Oceanic Slate-Teal Frosted Glass (Optional Dark Mode)
+   Zero external font CDNs · WCAG AA+ verified contrast
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     Typography (Local Optical Stacks — Zero CDN Blocking)
+     ------------------------------------------------------------------------ */
+  --font-sans: "Inter", "SF Pro Text", "Segoe UI Variable Text", "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+  --font-display: "Inter", "SF Pro Display", "Segoe UI Variable Display",
+    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI",
+    "Noto Sans CJK SC", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", ui-monospace,
+    Menlo, Monaco, Consolas, monospace;
+
+  /* Type scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 0.96875rem; /* 15.5px */
+  --text-md: 1.0625rem;    /* 17px */
+  --text-lg: 1.25rem;      /* 20px */
+  --text-xl: 1.5rem;       /* 24px */
+  --text-2xl: 1.875rem;    /* 30px */
+  --text-3xl: 2.5rem;      /* 40px */
+
+  /* ------------------------------------------------------------------------
+     Ink Hierarchy (WCAG AA+ Verified Against Sky-Mint Backdrop & Glass)
+     ------------------------------------------------------------------------ */
+  --ink-primary: #142c36;
+  --ink-secondary: #3c5966;
+  --ink-muted: #52707d;
+  --ink-on-accent: #ffffff;
+
+  /* ------------------------------------------------------------------------
+     Atmospheric Canvas & Soft Sky-Mint Gradient Orbs
+     ------------------------------------------------------------------------ */
+  --bg-canvas: #dceef1;
+  --bg-gradient: linear-gradient(
+    148deg,
+    #cfe7f5 0%,
+    #dff1f4 36%,
+    #d7f0e9 70%,
+    #e8f6ee 100%
+  );
+  --orb-1-color: rgba(120, 198, 240, 0.52);
+  --orb-2-color: rgba(128, 218, 190, 0.48);
+  --orb-3-color: rgba(164, 224, 232, 0.44);
+  --orb-opacity: 0.88;
+
+  /* ------------------------------------------------------------------------
+     Optical Frosted Glass Surfaces
+     ------------------------------------------------------------------------ */
+  --glass-bg: linear-gradient(
+    138deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(247, 253, 253, 0.52) 100%
+  );
+  --glass-bg-strong: linear-gradient(
+    138deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(245, 252, 252, 0.72) 100%
+  );
+  --glass-bg-sub: rgba(255, 255, 255, 0.52);
+  --glass-bg-inset: rgba(232, 246, 247, 0.56);
+  --glass-bg-hover: rgba(255, 255, 255, 0.78);
+  --glass-fallback: rgba(244, 251, 251, 0.96);
+
+  --glass-border: rgba(255, 255, 255, 0.74);
+  --glass-border-strong: rgba(255, 255, 255, 0.9);
+  --divider: rgba(24, 78, 94, 0.11);
+
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --glass-shadow-sm: 0 4px 16px rgba(20, 66, 82, 0.06);
+  --glass-shadow: 0 12px 34px rgba(20, 66, 82, 0.08),
+    0 2px 6px rgba(20, 66, 82, 0.04);
+  --glass-shadow-lg: 0 22px 54px rgba(18, 56, 70, 0.13),
+    0 4px 12px rgba(18, 56, 70, 0.06);
+  --glass-shadow-hover: 0 16px 38px rgba(20, 72, 88, 0.12),
+    0 3px 10px rgba(20, 72, 88, 0.05);
+
+  --glass-blur: blur(18px) saturate(1.35);
+  --glass-blur-strong: blur(22px) saturate(1.45);
+  --backdrop-scrim: rgba(16, 44, 56, 0.52);
+
+  /* ------------------------------------------------------------------------
+     Brand Accent & Interactive Controls (Ocean Sky-Teal — Zero Harsh Black)
+     ------------------------------------------------------------------------ */
+  --accent-primary: #1a6d80;
+  --accent-secondary: #1e827a;
+  --accent-ink: #126173;
+  --accent-gradient: linear-gradient(135deg, #1b6578 0%, #1d7a78 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #155668 0%, #176a68 100%);
+  --accent-soft: rgba(26, 126, 144, 0.12);
+  --accent-soft-hover: rgba(26, 126, 144, 0.19);
+  --accent-border: rgba(26, 126, 144, 0.24);
+  --accent-shadow: rgba(21, 92, 108, 0.24);
+  --focus-ring: #18778c;
+
+  /* Active Navigation Pill (Sky-Mint Optical Tint) */
+  --tab-active-bg: linear-gradient(
+    130deg,
+    rgba(176, 220, 242, 0.86) 0%,
+    rgba(166, 228, 214, 0.86) 100%
+  );
+  --tab-active-border: rgba(255, 255, 255, 0.86);
+  --tab-active-ink: #103746;
+  --tab-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 4px 12px rgba(34, 114, 134, 0.14);
+
+  /* ------------------------------------------------------------------------
+     Semantic Status Tokens (WCAG AA+ Verified)
+     ------------------------------------------------------------------------ */
+  --status-dot: #1f9d76;
+  --status-dot-halo: rgba(31, 157, 118, 0.22);
+
+  --status-success-bg: rgba(31, 157, 118, 0.13);
+  --status-success-border: rgba(31, 157, 118, 0.28);
+  --status-success-ink: #126349;
+
+  --status-warn-bg: rgba(214, 140, 32, 0.14);
+  --status-warn-border: rgba(214, 140, 32, 0.3);
+  --status-warn-ink: #854f09;
+
+  --status-danger-bg: rgba(208, 66, 82, 0.12);
+  --status-danger-border: rgba(208, 66, 82, 0.28);
+  --status-danger-ink: #a32938;
+
+  /* ------------------------------------------------------------------------
+     Icon Badge & Feature Surface Tones (Sky · Mint · Teal · Slate)
+     ------------------------------------------------------------------------ */
+  --tone-sky-bg: linear-gradient(140deg, #ddf1fd 0%, #c1e4f7 100%);
+  --tone-sky-border: rgba(94, 174, 222, 0.34);
+  --tone-sky-ink: #15628d;
+
+  --tone-mint-bg: linear-gradient(140deg, #daf6ea 0%, #bcead7 100%);
+  --tone-mint-border: rgba(74, 186, 144, 0.34);
+  --tone-mint-ink: #146a52;
+
+  --tone-teal-bg: linear-gradient(140deg, #d8f2f3 0%, #b7e4e6 100%);
+  --tone-teal-border: rgba(66, 168, 176, 0.34);
+  --tone-teal-ink: #13636e;
+
+  --tone-slate-bg: linear-gradient(140deg, #e2ecf3 0%, #cbdce8 100%);
+  --tone-slate-border: rgba(108, 146, 174, 0.32);
+  --tone-slate-ink: #2c516b;
+
+  /* Focal stage surface (Lucky Draw / Showcase highlights) */
+  --stage-bg: radial-gradient(
+      circle at 50% 24%,
+      rgba(164, 226, 232, 0.34),
+      transparent 66%
+    ),
+    rgba(242, 250, 251, 0.74);
+
+  /* Mascot avatar matte frame */
+  --avatar-frame-bg: #ffffff;
+  --avatar-frame-border: rgba(255, 255, 255, 0.92);
+
+  /* ------------------------------------------------------------------------
+     Radii Scale
+     ------------------------------------------------------------------------ */
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* ------------------------------------------------------------------------
+     Spacing & Layout Scale
+     ------------------------------------------------------------------------ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --container-max: 1180px;
+  --container-wide: 1360px;
+  --gutter: clamp(16px, 3vw, 32px);
+  --header-offset: 92px;
+
+  /* ------------------------------------------------------------------------
+     Motion & Easing
+     ------------------------------------------------------------------------ */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-slow: 360ms;
+
+  /* ------------------------------------------------------------------------
+     Z-Index Scale
+     ------------------------------------------------------------------------ */
+  --z-ambient: -1;
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 40;
+  --z-drawer: 50;
+  --z-toast: 80;
+  --z-modal: 100;
+  --z-skip: 200;
+}
+
+/* ==========================================================================
+   Dark Mode — Deep Oceanic Slate-Teal Frosted Glass
+   Calm maritime slate & seafoam tones · Zero purple / violet clichés
+   ========================================================================== */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Ink Hierarchy (WCAG AA+ Verified Against Deep Oceanic Glass) */
+  --ink-primary: #eaf4f6;
+  --ink-secondary: #a8c4ce;
+  --ink-muted: #7f9fa9;
+  --ink-on-accent: #072129;
+
+  /* Oceanic Atmospheric Canvas */
+  --bg-canvas: #0b181f;
+  --bg-gradient: linear-gradient(
+    148deg,
+    #08141b 0%,
+    #0d2029 42%,
+    #0c2224 76%,
+    #0a1a20 100%
+  );
+  --orb-1-color: rgba(34, 126, 162, 0.28);
+  --orb-2-color: rgba(32, 146, 128, 0.24);
+  --orb-3-color: rgba(42, 114, 134, 0.22);
+  --orb-opacity: 0.9;
+
+  /* Dark Optical Frosted Glass Surfaces */
+  --glass-bg: linear-gradient(
+    138deg,
+    rgba(22, 46, 58, 0.72) 0%,
+    rgba(14, 32, 42, 0.58) 100%
+  );
+  --glass-bg-strong: linear-gradient(
+    138deg,
+    rgba(26, 54, 66, 0.86) 0%,
+    rgba(16, 36, 46, 0.76) 100%
+  );
+  --glass-bg-sub: rgba(26, 54, 66, 0.48);
+  --glass-bg-inset: rgba(9, 23, 30, 0.54);
+  --glass-bg-hover: rgba(34, 68, 82, 0.64);
+  --glass-fallback: rgba(17, 37, 46, 0.96);
+
+  --glass-border: rgba(164, 218, 224, 0.14);
+  --glass-border-strong: rgba(164, 218, 224, 0.24);
+  --divider: rgba(164, 218, 224, 0.12);
+
+  --glass-highlight: inset 0 1px 0 rgba(212, 242, 246, 0.12);
+  --glass-shadow-sm: 0 4px 16px rgba(0, 8, 12, 0.28);
+  --glass-shadow: 0 14px 38px rgba(0, 8, 12, 0.36),
+    0 2px 8px rgba(0, 8, 12, 0.22);
+  --glass-shadow-lg: 0 24px 60px rgba(0, 6, 10, 0.52),
+    0 6px 16px rgba(0, 6, 10, 0.3);
+  --glass-shadow-hover: 0 18px 42px rgba(0, 8, 12, 0.44),
+    0 4px 12px rgba(0, 8, 12, 0.28);
+
+  --backdrop-scrim: rgba(3, 12, 16, 0.72);
+
+  /* Brand Accent & Interactive Controls (Luminous Seafoam-Aqua) */
+  --accent-primary: #56c7d0;
+  --accent-secondary: #62d1b2;
+  --accent-ink: #72d8d6;
+  --accent-gradient: linear-gradient(135deg, #52c3ce 0%, #62d0b0 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #64d0da 0%, #73dcbe 100%);
+  --accent-soft: rgba(92, 206, 210, 0.14);
+  --accent-soft-hover: rgba(92, 206, 210, 0.22);
+  --accent-border: rgba(102, 212, 214, 0.3);
+  --accent-shadow: rgba(14, 126, 134, 0.32);
+  --focus-ring: #6bd5d8;
+
+  /* Active Navigation Pill (Oceanic Aqua Tint) */
+  --tab-active-bg: linear-gradient(
+    130deg,
+    rgba(64, 162, 184, 0.34) 0%,
+    rgba(62, 170, 146, 0.3) 100%
+  );
+  --tab-active-border: rgba(120, 216, 216, 0.34);
+  --tab-active-ink: #edf8fa;
+  --tab-active-shadow: inset 0 1px 0 rgba(210, 246, 248, 0.2),
+    0 4px 14px rgba(0, 10, 14, 0.26);
+
+  /* Semantic Status Tokens (Dark Mode) */
+  --status-dot: #4fd4a8;
+  --status-dot-halo: rgba(79, 212, 168, 0.24);
+
+  --status-success-bg: rgba(62, 198, 152, 0.16);
+  --status-success-border: rgba(79, 212, 168, 0.32);
+  --status-success-ink: #84e6c4;
+
+  --status-warn-bg: rgba(235, 174, 68, 0.15);
+  --status-warn-border: rgba(235, 174, 68, 0.32);
+  --status-warn-ink: #f2c879;
+
+  --status-danger-bg: rgba(236, 102, 116, 0.16);
+  --status-danger-border: rgba(236, 102, 116, 0.34);
+  --status-danger-ink: #f6a0aa;
+
+  /* Icon Badge & Feature Surface Tones (Dark Oceanic) */
+  --tone-sky-bg: linear-gradient(
+    140deg,
+    rgba(56, 148, 202, 0.24) 0%,
+    rgba(38, 116, 166, 0.18) 100%
+  );
+  --tone-sky-border: rgba(102, 190, 236, 0.3);
+  --tone-sky-ink: #8ad3f8;
+
+  --tone-mint-bg: linear-gradient(
+    140deg,
+    rgba(48, 166, 132, 0.24) 0%,
+    rgba(32, 128, 102, 0.18) 100%
+  );
+  --tone-mint-border: rgba(94, 210, 174, 0.3);
+  --tone-mint-ink: #82e3c2;
+
+  --tone-teal-bg: linear-gradient(
+    140deg,
+    rgba(48, 162, 174, 0.24) 0%,
+    rgba(30, 124, 136, 0.18) 100%
+  );
+  --tone-teal-border: rgba(96, 206, 216, 0.3);
+  --tone-teal-ink: #84dfe6;
+
+  --tone-slate-bg: linear-gradient(
+    140deg,
+    rgba(96, 138, 164, 0.24) 0%,
+    rgba(68, 104, 128, 0.18) 100%
+  );
+  --tone-slate-border: rgba(144, 184, 206, 0.28);
+  --tone-slate-ink: #b6d4e4;
+
+  /* Focal stage surface */
+  --stage-bg: radial-gradient(
+      circle at 50% 24%,
+      rgba(68, 178, 188, 0.18),
+      transparent 66%
+    ),
+    rgba(9, 23, 30, 0.62);
+
+  /* Mascot avatar matte frame (clean soft-white medallion) */
+  --avatar-frame-bg: #f6fbfc;
+  --avatar-frame-border: rgba(196, 232, 238, 0.32);
+}

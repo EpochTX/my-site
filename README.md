@@ -1,25 +1,57 @@
-# EpochTX · Personal homepage
+# EpochTX · Personal Site
 
-网站：<https://epochtxhub.com>
+线上地址：<https://epochtxhub.com>
 
-首页采用个人名片、简介、项目列表与轻量侧栏布局，融合蓝绿渐变和玻璃质感。默认中文，支持 EN / 中。内容仅使用现有项目和个人介绍。
+纯静态个人主页、项目目录、相册与浏览器工具站，采用统一的晴空薄荷毛玻璃设计系统（支持浅色 / 深海青灰深色外观与中 / 英文实时切换），零构建步骤、零外部字体或图标 CDN 依赖。
 
-## 页面
+## 页面结构
 
-- `index.html`：两栏毛玻璃个人主页，独立样式 `assets/home-refresh.css`。
-- `panorama.html`：与主页一致的两栏布局，保留原访问地址。
-- `projects.html` / `tools.html`：项目与工具目录，保留天气、IP 查询、抽签、Step-keeper 和原导出项目入口。
-- `life.html` / `highlights.html`：独立生活相册；首页默认不请求照片，仅在切换到 `Life` 标签时按需懒加载。添加方式见 `assets/photos/README.md`。
-- `ip.html`、`chouqian.html`、`cq.html`：保留原有工具功能。
+- `index.html`：两栏毛玻璃个人主页，含主页、项目与工具、经历、生活与关于五个视图。
+- `projects.html`：公开项目目录，支持按分类筛选并直达线上演示、源码与 npm 包。
+- `tools.html`：实用工具目录，区分站内自托管工具与外部生态应用。
+- `ip.html`：**NET SIGHT** 网络工具，支持直连 IP 与公网出口 IP 对比、自定义 IP / 域名（Cloudflare DoH）查询、ASN/归属地解析及 OpenStreetMap 定位地图。
+- `chouqian.html` / `cq.html`：**幸运抽签站**，支持列表抽签（去重 / 不重复池 / 批量抽取）、任意整数范围、是 / 否、权重抽签（实时概率分布预览）、快捷键及本地历史记录。
+- `life.html` / `highlights.html`：生活相册与灯箱浏览，添加照片说明见 [`assets/photos/README.md`](assets/photos/README.md)。
+- `panorama.html`：保留兼容访问路径（规范链接指向 `/`）。
+- `404.html`：风格统一的双语自定义 404 页面，采用根相对路径适配任意嵌套 URL。
 
-基础模板来自 [yizhixuanzhu/homepage-template](https://github.com/yizhixuanzhu/homepage-template)，`styles.css` 保留原文件；`assets/template-integration.css` 扩展蓝绿背景、二级菜单、工具和相册样式。新版主页 CSS 单独维护，不影响全景版与工具页。`script.js` 共用双语字典与原有轮播逻辑。
+## 目录架构
 
-Logo 使用用户提供的地球小猫原图 `assets/epochtx-cat.jpeg`。联系邮箱：`admin@epochtxhub.com`。图标为本地 Lucide 子集，授权见 `assets/lucide-LICENSE`。
+```text
+assets/
+├── css/
+│   ├── tokens.css      # 浅色 / 深色双主题色板、排版、毛玻璃与动效变量
+│   ├── core.css        # 全局基础样式、无缝渐变背景、统一顶栏/抽屉、页脚、按钮与灯箱
+│   ├── home.css        # 主页两栏名片与标签页视图样式
+│   └── tools.css       # 项目/工具目录、相册、IP 查询、抽签与 404 样式
+├── js/
+│   ├── data.js         # 站点元数据、项目/工具清单、经历与完整中英双语字典
+│   ├── icons.js        # 本地 Lucide SVG 图标子集（ISC 许可，见 assets/lucide-LICENSE）
+│   ├── shell.js        # 统一运行时：中英切换、主题切换、共享顶栏/页脚渲染与 Toast
+│   ├── home.js         # 主页视图路由与懒加载相册
+│   ├── directory.js    # 项目筛选与工具目录渲染
+│   ├── album.js        # 统一生活相册与灯箱组件
+│   ├── ip-tool.js      # NET SIGHT 无密钥 IP / 域名查询与地图定位
+│   └── draw-tool.js    # 幸运抽签站核心逻辑与概率预览
+├── photos.js           # 生活照片注册清单（window.LIFE_PHOTOS）
+├── epochtx-cat.jpeg    # 地球小猫原图
+├── avatar-640.webp     # 主页名片优化头像
+├── avatar-256.webp     # 导航与小尺寸优化头像
+├── favicon-32.png      # 站点图标
+├── apple-touch-icon.png
+└── og-card.png         # Open Graph 社交分享预览图
+```
 
 ## 本地预览
 
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000
 ```
 
-打开 `http://localhost:8000`。无需构建、外部字体或图标 CDN。
+在浏览器打开 `http://localhost:8000` 即可预览。
+
+## 品牌与联系
+
+- 标识：地球小猫（`assets/epochtx-cat.jpeg`）
+- 联系邮箱：`admin@epochtxhub.com`
+- 图标授权：本地 Lucide 子集，详见 [`assets/lucide-LICENSE`](assets/lucide-LICENSE)

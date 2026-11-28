@@ -1,0 +1,25 @@
+{
+  "name": "EpochTX",
+  "short_name": "EpochTX",
+  "description": "Code a little. Stay curious. Personal site, open-source projects, and practical web tools by EpochTX.",
+  "lang": "zh-CN",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#e6f4f5",
+  "theme_color": "#1e6f7d",
+  "icons": [
+    {
+      "src": "/assets/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

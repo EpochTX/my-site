@@ -1,46 +1,143 @@
 <!DOCTYPE html>
-
-<html lang="en">
+<html lang="zh-CN" data-theme="light">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="EpochTX web tools directory — weather comparison, IP lookup, and lucky draw." name="description"/>
-<title>Tools | EpochTX</title>
-<link href="styles.css?v=template-20260916" rel="stylesheet"/>
-<script defer="" src="assets/template-icons.js"></script>
-<script defer="" src="script.js?v=cat-20260916"></script>
-<link href="assets/template-integration.css?v=bluegreen-20260916" rel="stylesheet"/><link href="assets/epochtx-cat.jpeg" rel="icon" type="image/jpeg"/></head>
-<body id="top">
-<div aria-hidden="true" class="atmosphere">
-<span class="dune dune-one"></span>
-<span class="dune dune-two"></span>
-<span class="dune dune-three"></span>
-</div>
-<header class="site-header">
-<a aria-label="EpochTX homepage" class="brand" href="index.html"><span class="brand-mark photo-mark"><img alt="" src="assets/epochtx-cat.jpeg" width="58" height="58" decoding="async"/></span><span><strong>EpochTX</strong><small data-i18n="brand.subtitle">Personal website</small></span></a>
-<nav aria-label="Main navigation" class="site-nav">
-<a data-i18n="nav.experience" href="index.html#about">About</a>
-<a data-i18n="nav.skillkit" href="index.html#skillkit">Explore</a>
-<a data-i18n="nav.education" href="tools.html">Tools</a>
-<details class="template-project-menu"><summary><span data-i18n="nav.projects">Projects</span></summary><div class="template-submenu"><a data-i18n="submenu.0" href="projects.html">All projects</a><a data-i18n="submenu.1" href="https://weather.epochtxhub.com">Guantian · Weather</a><a data-i18n="submenu.2" href="ip.html">IP lookup</a><a data-i18n="submenu.3" href="chouqian.html">Lucky draw</a><a data-i18n="submenu.4" href="tools.html">Tool directory</a></div></details>
-<a data-i18n="nav.leadership" href="index.html#contact">Contact</a>
-<a data-i18n="nav.highlights" href="life.html">Life</a>
-</nav>
-<button class="lang-switch" data-lang-toggle="" type="button">
-<span data-lang-option="en">EN</span>
-<span data-lang-option="zh">中</span>
-</button>
-<a aria-label="Contact EpochTX" class="nav-cta" href="index.html#contact">
-<i data-lucide="send"></i>
-</a>
-</header>
-<main class="detail-page">
-<section class="page-hero">
-<p class="eyebrow" data-i18n="projects.eyebrow">Projects &amp; tools</p>
-<h1 data-i18n="projects.title">Small things, made useful.</h1>
-</section>
-<section class="detail-list"><article class="detail-item"><span data-i18n="project.0.label">Weather</span><h2 data-i18n="project.0.title">Guantian</h2><p data-i18n="project.0.desc">Compare weather forecasts from several sources.</p><a class="button" data-i18n="project.open" href="https://weather.epochtxhub.com">Open project ↗</a></article><article class="detail-item"><span data-i18n="project.1.label">Network</span><h2 data-i18n="project.1.title">NET SIGHT</h2><p data-i18n="project.1.desc">Public IP lookup, custom queries, and maps.</p><a class="button" data-i18n="project.open" href="ip.html">Open project ↗</a></article><article class="detail-item"><span data-i18n="project.2.label">Decisions</span><h2 data-i18n="project.2.title">Lucky draw</h2><p data-i18n="project.2.desc">Lists, number ranges, yes/no, weighted choices, and history.</p><a class="button" data-i18n="project.open" href="chouqian.html">Open project ↗</a></article></section>
-</main>
-<footer class="site-footer"><span data-i18n="footer.text">EpochTX · Stay curious.</span><a data-i18n="footer.top" href="#top">Back to top</a></footer>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6f4f5">
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>实用工具箱 | EpochTX</title>
+  <meta name="description" content="EpochTX 维护的在线工具与浏览器实用组件，包括观天多源天气、NET SIGHT IP 查询、幸运抽签站与弱网实验室。">
+  <link rel="canonical" href="https://epochtxhub.com/tools.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EpochTX">
+  <meta property="og:title" content="实用工具箱 | EpochTX">
+  <meta property="og:description" content="EpochTX 维护的在线工具与浏览器实用组件，包括观天多源天气、NET SIGHT IP 查询、幸运抽签站与弱网实验室。">
+  <meta property="og:url" content="https://epochtxhub.com/tools.html">
+  <meta property="og:image" content="https://epochtxhub.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="实用工具箱 | EpochTX">
+  <meta name="twitter:description" content="EpochTX 维护的在线工具与浏览器实用组件，包括观天多源天气、NET SIGHT IP 查询、幸运抽签站与弱网实验室。">
+  <meta name="twitter:image" content="https://epochtxhub.com/assets/og-card.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "实用工具箱 | EpochTX",
+    "description": "EpochTX 维护的在线工具与浏览器实用组件，包括观天多源天气、NET SIGHT IP 查询、幸运抽签站与弱网实验室。",
+    "url": "https://epochtxhub.com/tools.html",
+    "inLanguage": ["zh-CN", "en"],
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "EpochTX",
+      "url": "https://epochtxhub.com/"
+    }
+  }
+  </script>
+
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('epochtx-theme');
+        if (theme === 'dark' || theme === 'light') {
+          document.documentElement.dataset.theme = theme;
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = theme === 'dark' ? '#0b1820' : '#e6f4f5';
+        }
+        const lang = localStorage.getItem('siteLanguage') || localStorage.getItem('epochtx-lang');
+        if (lang === 'en') document.documentElement.lang = 'en';
+      } catch {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/core.css">
+  <link rel="stylesheet" href="assets/css/tools.css">
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/icons.js" defer></script>
+  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/directory.js" defer></script>
+</head>
+<body data-page="tools" data-nav="tools">
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skipToContent">跳到主要内容</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
+    <span class="ambient-orb orb-3"></span>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="index.html" aria-label="返回 EpochTX 首页">
+        <picture>
+          <source srcset="assets/avatar-256.webp" type="image/webp">
+          <img class="brand-avatar" src="assets/epochtx-cat.jpeg" alt="EpochTX 地球小猫头像" width="38" height="38" decoding="async">
+        </picture>
+        <span class="brand-text">
+          <strong>EpochTX</strong>
+          <small data-i18n="site.subtitle">个人主页</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html" data-i18n="nav.home">主页</a>
+        <a href="projects.html" data-i18n="nav.projects">项目</a>
+        <a href="tools.html" aria-current="page" data-i18n="nav.tools">工具</a>
+        <a href="life.html" data-i18n="nav.life">生活</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main container page-stack">
+    <section class="page-hero">
+      <p class="eyebrow" data-i18n="tools.eyebrow">工具箱</p>
+      <h1 class="page-title" data-i18n="tools.title">随手打开就能用的小工具。</h1>
+      <p class="page-subtitle" data-i18n="tools.desc">面向日常查询、快速决策、弱网测试与个人效率的轻量工具合集，无需注册，打开即用。</p>
+    </section>
+
+    <section aria-labelledby="tools-builtin-heading">
+      <div class="section-head">
+        <h2 id="tools-builtin-heading" data-i18n="tools.builtin.title">内置网页工具</h2>
+        <span class="section-action chip chip-success" data-i18n="tools.builtin.eyebrow">站内直达</span>
+      </div>
+      <p class="album-intro" data-i18n="tools.builtin.desc">直接运行在 epochtxhub.com 内的工具页面，本地响应、轻量无干扰。</p>
+      <div class="tools-grid" id="tools-builtin-grid"></div>
+    </section>
+
+    <section aria-labelledby="tools-external-heading">
+      <div class="section-head">
+        <h2 id="tools-external-heading" data-i18n="tools.external.title">独立站点与实用组件</h2>
+        <a href="projects.html" class="section-action">
+          <span data-i18n="tools.cta.allProjects">查看完整项目目录</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="album-intro" data-i18n="tools.external.desc">独立部署的 Web 应用、浏览器油猴脚本以及跨平台网络分流规则。</p>
+      <div class="tools-grid" id="tools-external-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-brand">
+      <span data-i18n="footer.text">EpochTX · 写点代码，保持好奇。</span>
+    </div>
+    <div class="footer-links" role="navigation" aria-label="社交与联系方式">
+      <a href="https://github.com/EpochTX" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:admin@epochtxhub.com">邮箱</a>
+      <a href="https://t.me/despairbad" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a href="https://space.bilibili.com/475622047" target="_blank" rel="noopener noreferrer">Bilibili</a>
+      <a href="https://twitter.com/choukingsum" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+    </div>
+    <button type="button" class="back-to-top" data-i18n="footer.top">回到顶部</button>
+  </footer>
 </body>
 </html>
