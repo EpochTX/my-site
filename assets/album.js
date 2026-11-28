@@ -15,10 +15,12 @@ document.addEventListener('DOMContentLoaded', () => {
   let current; const captions = [];
   const label = p => Site.lang === 'en' ? (p.captionEn || p.caption || p.altEn || p.alt || 'A little moment') : (p.caption || p.alt || '生活瞬间');
   function refreshLabels() {
-    captions.forEach(({p,button,img,title}) => {
+    captions.forEach((entry) => {
+      const {p,button,img,title} = entry;
       title.textContent = label(p);
       img.alt = Site.lang === 'en' ? (p.altEn || p.alt || label(p)) : (p.alt || label(p));
       button.setAttribute('aria-label', Site.text('查看照片：','View photo: ') + label(p));
+      if (entry.errEl) entry.errEl.textContent = Site.text('照片暂时无法显示','Photo unavailable');
     });
     if (current && captionEl) captionEl.textContent = label(current);
   }
@@ -27,12 +29,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const button = document.createElement('button'); button.type = 'button'; button.className = 'photo-button';
     const img = document.createElement('img'); img.src = p.src; img.loading = 'lazy'; img.decoding = 'async';
     if (typeof p.position === 'string' && /^[a-z0-9%.\s-]+$/i.test(p.position)) img.style.objectPosition = p.position;
-    img.addEventListener('error', () => { button.disabled = true; const message=document.createElement('p');message.textContent=Site.text('照片暂时无法显示','Photo unavailable');button.replaceChildren(message); });
-    button.append(img);
-    button.addEventListener('click', () => {current=p;largeImage.src=p.src;largeImage.alt=img.alt;if(captionEl)captionEl.textContent=label(p);dialog.showModal();});
     const caption=document.createElement('div');caption.className='photo-caption';
     const title=document.createElement('span'), date=document.createElement('span');date.textContent=p.date||'';
-    caption.append(title,date);card.append(button,caption);grid.append(card);captions.push({p,button,img,title});
+    const entry = {p,button,img,title,errEl:null};
+    img.addEventListener('error', () => { button.disabled = true; const message=document.createElement('p');message.textContent=Site.text('照片暂时无法显示','Photo unavailable');entry.errEl=message;button.replaceChildren(message); });
+    button.append(img);
+    button.addEventListener('click', () => {current=p;largeImage.src=p.src;largeImage.alt=img.alt;if(captionEl)captionEl.textContent=label(p);dialog.showModal();});
+    caption.append(title,date);card.append(button,caption);grid.append(card);captions.push(entry);
   });
   refreshLabels();document.addEventListener('site:language',refreshLabels);
   closeBtn?.addEventListener('click',()=>dialog.close());

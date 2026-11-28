@@ -235,7 +235,11 @@ function setMapFrame(frame, lat, lon, zoom = 0.08) {
   const safeLon = firstCoord(lon);
   if (!frame || safeLat === null || safeLon === null) return;
   if (Math.abs(safeLat) > 90 || Math.abs(safeLon) > 180) return;
-  frame.src = `https://www.openstreetmap.org/export/embed.html?bbox=${safeLon - zoom}%2C${safeLat - zoom * .62}%2C${safeLon + zoom}%2C${safeLat + zoom * .62}&layer=mapnik&marker=${safeLat}%2C${safeLon}`;
+  const minLon = Math.max(-180, safeLon - zoom);
+  const maxLon = Math.min(180, safeLon + zoom);
+  const minLat = Math.max(-90, safeLat - zoom * 0.62);
+  const maxLat = Math.min(90, safeLat + zoom * 0.62);
+  frame.src = `https://www.openstreetmap.org/export/embed.html?bbox=${minLon}%2C${minLat}%2C${maxLon}%2C${maxLat}&layer=mapnik&marker=${safeLat}%2C${safeLon}`;
 }
 
 function renderRows(target, rows) {
@@ -514,22 +518,49 @@ function initDrawTool() {
   const choose = () => {
     const mode = $('.draw-tab.active', root)?.dataset.mode || 'list';
     if (mode === 'number') {
-      const a = Number($('#num-min').value || 1);
-      const b = Number($('#num-max').value || 100);
-      const start = Math.trunc(Math.min(Number.isFinite(a) ? a : 1, Number.isFinite(b) ? b : 100));
-      const end = Math.trunc(Math.max(Number.isFinite(a) ? a : 1, Number.isFinite(b) ? b : 100));
-      return String(Math.floor(Math.random() * (end - start + 1)) + start);
+      const rawMin = String($('#num-min')?.value ?? '').trim();
+      const rawMax = String($('#num-max')?.value ?? '').trim();
+      const parsedMin = rawMin === '' ? 1 : Number(rawMin);
+      const parsedMax = rawMax === '' ? 100 : Number(rawMax);
+      const a = Number.isFinite(parsedMin) ? Math.trunc(parsedMin) : 1;
+      const b = Number.isFinite(parsedMax) ? Math.trunc(parsedMax) : 100;
+      const start = Math.min(a, b);
+      const end = Math.max(a, b);
+      const span = end - start + 1;
+      if (!Number.isFinite(span) || span <= 1) return String(start);
+      return String(Math.floor(Math.random() * span) + start);
     }
     if (mode === 'yesno') {
       const opts = ['是', '否', '再想想'];
       return opts[Math.floor(Math.random() * opts.length)];
     }
     if (mode === 'weight') {
-      const parsed = splitList($('#weight-items').value).map((line) => {
-        const [name, rawWeight] = line.split(/\||：|:/).map((part) => part.trim());
-        const num = rawWeight ? Number(rawWeight) : 1;
-        const weight = Number.isFinite(num) ? num : 1;
-        return name && weight > 0 ? { name, weight } : null;
+      const lines = String($('#weight-items')?.value || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      const rawLines = lines.length === 1 && /,|，|、/.test(lines[0]) ? splitList(lines[0]) : lines;
+      const parsed = rawLines.map((line) => {
+        let name = line;
+        let weight = 1;
+        const pipeIdx = line.lastIndexOf('|');
+        if (pipeIdx !== -1) {
+          name = line.slice(0, pipeIdx).trim();
+          const rawW = line.slice(pipeIdx + 1).trim();
+          if (rawW !== '') {
+            const num = Number(rawW);
+            if (Number.isFinite(num)) {
+              if (num <= 0) return null;
+              weight = num;
+            }
+          }
+        } else {
+          const colonMatch = line.match(/^(.*?)\s*[：:]\s*([+-]?\d+(?:\.\d+)?)$/);
+          if (colonMatch) {
+            name = colonMatch[1].trim();
+            const num = Number(colonMatch[2]);
+            if (!Number.isFinite(num) || num <= 0) return null;
+            weight = num;
+          }
+        }
+        return name ? { name, weight } : null;
       }).filter(Boolean);
       const pool = parsed.length ? parsed : [{ name: '选项 A', weight: 1 }, { name: '选项 B', weight: 1 }];
       return weightedPick(pool);
