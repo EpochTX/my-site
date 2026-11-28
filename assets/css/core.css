@@ -404,9 +404,7 @@ kbd,
   font-size: 0.78rem;
   font-weight: 600;
   line-height: 1;
-  transition: background var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out);
+  transition: box-shadow var(--dur-fast) var(--ease-out);
 }
 
 .lang-option.is-active,
