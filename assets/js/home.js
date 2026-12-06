@@ -4,9 +4,7 @@
   const VALID_VIEWS = ['home', 'projects', 'life', 'about'];
   const VIEW_ALIASES = {
     skillkit: 'about',
-    contact: 'about',
-    journey: 'home',
-    experience: 'home'
+    contact: 'about'
   };
 
   const FOCUS_ITEMS = [
