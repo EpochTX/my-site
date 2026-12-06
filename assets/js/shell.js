@@ -5,8 +5,8 @@
   const LANG_KEY_LEGACY = 'epochtx-lang';
   const THEME_KEY = 'epochtx-theme';
   const THEME_COLORS = {
-    light: '#e6f4f5',
-    dark: '#0b1820'
+    light: '#edf0f2',
+    dark: '#111316'
   };
 
   const FOOTER_SOCIAL_ORDER = ['github', 'email', 'telegram', 'bilibili', 'twitter'];

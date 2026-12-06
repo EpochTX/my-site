@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e6f4f5">
+  <meta name="theme-color" content="#edf0f2">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>NET SIGHT · IP 查询 | EpochTX</title>
   <meta name="description" content="同页对比本地直连 IP 与公网出口 IP，支持域名 DNS 解析、ASN 归属与 OpenStreetMap 地理位置定位。">
@@ -57,7 +57,7 @@
         if (theme === 'dark' || theme === 'light') {
           document.documentElement.dataset.theme = theme;
           const meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.content = theme === 'dark' ? '#0b1820' : '#e6f4f5';
+          if (meta) meta.content = theme === 'dark' ? '#111316' : '#edf0f2';
         }
         const lang = localStorage.getItem('siteLanguage') || localStorage.getItem('epochtx-lang');
         if (lang === 'en') document.documentElement.lang = 'en';
@@ -65,15 +65,14 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="assets/css/tokens.css?v=liquid-glass">
-  <link rel="stylesheet" href="assets/css/core.css?v=liquid-glass">
-  <link rel="stylesheet" href="assets/css/tools.css?v=liquid-glass">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=clear-glass">
+  <link rel="stylesheet" href="assets/css/core.css?v=clear-glass">
+  <link rel="stylesheet" href="assets/css/tools.css?v=clear-glass">
 
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/icons.js" defer></script>
-  <script src="assets/js/shell.js" defer></script>
+  <script src="assets/js/shell.js?v=clear-glass" defer></script>
   <script src="assets/js/ip-tool.js" defer></script>
-  <script src="assets/js/liquid-glass.js" defer></script>
 </head>
 <body data-page="ip" data-nav="tools">
   <a class="skip-link" href="#main-content" data-i18n="a11y.skipToContent">跳到主要内容</a>

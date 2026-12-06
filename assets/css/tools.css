@@ -779,7 +779,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  padding: 4px;
+  padding: 5px;
   border-radius: var(--radius-xl);
   background: var(--glass-bg-inset);
   border: 1px solid var(--glass-border);

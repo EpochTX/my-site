@@ -1,93 +1,87 @@
 (() => {
   'use strict';
 
-  const vertexShader = `
-    #version 300 es
+  const vertexSource = `#version 300 es
     void main() {
       vec2 corner = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
       gl_Position = vec4(corner * 2.0 - 1.0, 0.0, 1.0);
     }
-  `.trim();
+  `;
 
-  const fragmentShader = `
-    #version 300 es
+  const fragmentSource = `#version 300 es
     precision highp float;
 
-    uniform vec2 u_viewport;
-    uniform vec2 u_pixels;
-    uniform float u_bufferHeight;
-    uniform vec4 u_rect;
+    uniform sampler2D u_labels;
+    uniform vec2 u_resolution;
+    uniform vec2 u_size;
+    uniform vec4 u_lens;
+    uniform float u_motion;
     uniform float u_dark;
-    uniform float u_material;
     out vec4 color;
 
-    float glow(vec2 p, vec2 center, vec2 spread) {
-      vec2 d = (p - center) / spread;
-      return exp(-dot(d, d));
+    vec4 inkAt(vec2 point) {
+      return texture(u_labels, point / u_size);
     }
 
-    vec3 wallpaper(vec2 position) {
-      vec2 p = position / u_viewport;
-      vec3 ice = mix(vec3(0.94, 0.97, 1.0), vec3(0.040, 0.075, 0.123), u_dark);
-      vec3 blue = mix(vec3(0.57, 0.77, 0.92), vec3(0.075, 0.246, 0.398), u_dark);
-      vec3 mint = mix(vec3(0.60, 0.86, 0.81), vec3(0.049, 0.295, 0.286), u_dark);
-      vec3 white = mix(vec3(1.0), vec3(0.19, 0.38, 0.49), u_dark);
-      vec3 base = mix(ice, blue, 0.76 * glow(p, vec2(0.10, 0.62), vec2(0.53, 0.72)));
-      base = mix(base, mint, 0.83 * glow(p, vec2(0.94, 0.23), vec2(0.59, 0.69)));
+    vec4 pigment(vec3 rgb, float alpha) {
+      return vec4(rgb * alpha, alpha);
+    }
 
-      // The two sides of a soft fold give the lens a highlight to bend.
-      float fold = p.y - (0.80 - 0.51 * p.x + 0.17 * sin(p.x * 5.9 - 0.4));
-      float lit = fold / 0.113;
-      float shaded = (fold - 0.11) / 0.115;
-      base = mix(base, blue, 0.29 * exp(-shaded * shaded));
-      base = mix(base, white, 0.61 * exp(-lit * lit));
-      return mix(base, ice, 0.44 * glow(p, vec2(0.14, 0.02), vec2(0.65, 0.43)));
+    vec4 over(vec4 top, vec4 bottom) {
+      return top + bottom * (1.0 - top.a);
     }
 
     void main() {
-      // Each surface is drawn into the top-left corner of the shared buffer.
-      vec2 uv = vec2(gl_FragCoord.x, u_bufferHeight - gl_FragCoord.y) / u_pixels;
-      vec2 pixel = u_rect.xy + uv * u_rect.zw;
-      if (u_material == 0.0) {
-        color = vec4(wallpaper(pixel), 1.0);
+      vec2 point = vec2(gl_FragCoord.x, u_resolution.y - gl_FragCoord.y) * u_size / u_resolution;
+      vec4 plainInk = inkAt(point);
+      vec2 halfSize = u_lens.zw * 0.5;
+      vec2 center = u_lens.xy + halfSize;
+      vec2 local = point - center;
+      float radius = min(halfSize.x, halfSize.y);
+      vec2 corner = abs(local) - (halfSize - radius);
+      float distanceToRim = length(max(corner, 0.0)) + min(max(corner.x, corner.y), 0.0) - radius;
+
+      if (distanceToRim > 0.8) {
+        color = plainInk;
         return;
       }
 
-      vec2 halfSize = u_rect.zw * 0.5;
-      vec2 local = (uv * 2.0 - 1.0) * halfSize;
-      float radius = min(halfSize.x, halfSize.y);
-      vec2 corner = abs(local) - (halfSize - radius);
-      float distanceToEdge = length(max(corner, 0.0)) + min(max(corner.x, corner.y), 0.0) - radius;
-      float coverage = 1.0 - smoothstep(-0.85, 0.45, distanceToEdge);
-      float depth = max(-distanceToEdge, 0.0);
+      // Flatten the face and bend the rays more strongly at the curved edge.
+      float inside = max(0.0, -distanceToRim);
+      float bevel = 1.0 - smoothstep(0.0, 9.0 + 5.0 * u_motion, inside);
       vec2 normal = sign(local) * normalize(max(corner, vec2(0.001)));
+      vec2 refracted = center + local / (1.04 + 0.19 * u_motion)
+        - normal * bevel * bevel * (4.4 + 9.0 * u_motion);
 
-      float bevel = 1.0 - smoothstep(0.0, min(17.0, radius), depth);
-      float bend = 24.0 * bevel * bevel;
-      vec3 refracted = wallpaper(pixel + normal * bend);
-      float lit = dot(normal, vec2(-0.42, -0.91));
-      float rim = exp(-depth / 1.8);
-      float sheen = exp(-depth / 5.0);
-      vec3 glass = mix(refracted, vec3(0.91, 0.99, 1.0), 0.22 + 0.45 * u_dark);
-      glass = mix(glass, vec3(1.0), max(lit, 0.0) * rim * 0.69);
-      glass = mix(glass, vec3(0.35, 0.64, 0.79), max(-lit, 0.0) * sheen * 0.52);
-      float alpha = 0.11 + bevel * 0.59;
+      vec4 bentInk = inkAt(refracted);
+      float fringe = bevel * (0.32 + 0.76 * u_motion);
+      vec4 redInk = inkAt(refracted + normal * fringe);
+      vec4 blueInk = inkAt(refracted - normal * fringe);
+      vec4 splitInk = vec4(redInk.r, bentInk.g, blueInk.b, max(max(redInk.a, bentInk.a), blueInk.a));
+      bentInk = mix(bentInk, splitInk, 0.42);
 
-      if (u_material == 2.0) {
-        // The accent fill under the lens keeps action labels readable.
-        alpha *= 0.46;
-      }
-      color = vec4(glass, alpha * coverage);
+      float fromLight = dot(normal, vec2(-0.56, -0.83));
+      float gleam = exp(-inside / 0.87) * (0.21 + 0.38 * max(fromLight, 0.0));
+      float bevelShade = exp(-inside / 3.1) * max(-fromLight, 0.0);
+      float face = mix(0.23, 0.052, u_dark) + (0.022 + 0.018 * u_motion) * max(fromLight, 0.0);
+      vec4 glass = pigment(vec3(0.98, 0.99, 1.0), face);
+      glass = over(pigment(vec3(0.07, 0.085, 0.11), bevelShade * mix(0.20, 0.28, u_dark)), glass);
+      glass = over(bentInk, glass);
+      glass = over(pigment(vec3(0.93, 0.97, 1.0), gleam * mix(0.82, 0.69, u_dark)), glass);
+      color = mix(plainInk, glass, 1.0 - smoothstep(-0.55, 0.65, distanceToRim));
     }
-  `.trim();
+  `;
 
-  function createProgram(gl) {
+  function linkProgram(gl) {
     const program = gl.createProgram();
     if (!program) return null;
 
-    for (const [type, source] of [[gl.VERTEX_SHADER, vertexShader], [gl.FRAGMENT_SHADER, fragmentShader]]) {
+    for (const [type, source] of [[gl.VERTEX_SHADER, vertexSource], [gl.FRAGMENT_SHADER, fragmentSource]]) {
       const shader = gl.createShader(type);
-      if (!shader) return null;
+      if (!shader) {
+        gl.deleteProgram(program);
+        return null;
+      }
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
       gl.attachShader(program, shader);
@@ -95,180 +89,228 @@
     }
 
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      gl.deleteProgram(program);
-      return null;
-    }
-    return program;
+    if (gl.getProgramParameter(program, gl.LINK_STATUS)) return program;
+    gl.deleteProgram(program);
+    return null;
   }
 
-  function makeLayer(host, className) {
+  function makeRenderer(track, useFallback) {
     const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return null;
-    canvas.className = className;
-    canvas.setAttribute('aria-hidden', 'true');
-    canvas.hidden = true;
-    host.prepend(canvas);
-    return { canvas, ctx, host };
-  }
+    const labels = document.createElement('canvas');
+    const text = labels.getContext('2d');
+    const gl = canvas.getContext('webgl2', { depth: false, antialias: false, powerPreference: 'low-power' });
+    if (!text || !gl) return null;
 
-  function mountOptics() {
-    const ambient = document.querySelector('.ambient-bg');
-    if (!ambient) return;
+    const program = linkProgram(gl);
+    const texture = gl.createTexture();
+    if (!program || !texture) return null;
 
-    const buffer = document.createElement('canvas');
-    const gl = buffer.getContext('webgl2', {
-      depth: false,
-      antialias: false,
-      premultipliedAlpha: false,
-      powerPreference: 'low-power'
-    });
-    if (!gl) return;
-
-    const program = createProgram(gl);
-    if (!program) return;
     gl.useProgram(program);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
 
     const uniforms = {};
-    for (const key of ['viewport', 'pixels', 'bufferHeight', 'rect', 'dark', 'material']) {
-      uniforms[key] = gl.getUniformLocation(program, `u_${key}`);
+    for (const name of ['labels', 'resolution', 'size', 'lens', 'motion', 'dark']) {
+      uniforms[name] = gl.getUniformLocation(program, `u_${name}`);
+    }
+    gl.uniform1i(uniforms.labels, 0);
+
+    canvas.className = 'liquid-tab-optics';
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.hidden = true;
+    canvas.addEventListener('webglcontextlost', useFallback);
+    track.prepend(canvas);
+
+    function paintLabels(tabs, { left, top, width, height }) {
+      if (gl.isContextLost()) return;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2.5, 2048 / width);
+      const pixelWidth = Math.ceil(width * ratio);
+      const pixelHeight = Math.ceil(height * ratio);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      if (canvas.width !== pixelWidth) canvas.width = labels.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = labels.height = pixelHeight;
+
+      text.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
+      text.clearRect(0, 0, width, height);
+      text.textBaseline = 'alphabetic';
+      text.textAlign = 'left';
+
+      // Draw each real label at its DOM position so the texture follows scripts,
+      // changes of language, different font widths, and horizontal scrolling.
+      const range = document.createRange();
+      for (const tab of tabs) {
+        const walker = document.createTreeWalker(tab, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const label = node.textContent.trim();
+          if (!label) continue;
+          const style = getComputedStyle(node.parentElement);
+          if (style.visibility === 'hidden' || style.display === 'none') continue;
+          const start = node.textContent.indexOf(label);
+          range.setStart(node, start);
+          range.setEnd(node, start + label.length);
+          const ink = range.getBoundingClientRect();
+          if (!ink.width || !ink.height) continue;
+          text.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+          text.fillStyle = style.color;
+          const metrics = text.measureText(label);
+          const ascent = metrics.fontBoundingBoxAscent ?? metrics.actualBoundingBoxAscent;
+          const descent = metrics.fontBoundingBoxDescent ?? metrics.actualBoundingBoxDescent;
+          text.fillText(label, ink.left - left, ink.top - top + (ink.height + ascent - descent) / 2, ink.width);
+        }
+      }
+
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, labels);
+      gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+      gl.uniform2f(uniforms.resolution, gl.drawingBufferWidth, gl.drawingBufferHeight);
+      gl.uniform2f(uniforms.size, width, height);
+      gl.uniform1f(uniforms.dark, Number(document.documentElement.dataset.theme === 'dark'));
     }
 
-    const wall = makeLayer(ambient, 'liquid-wallpaper');
-    if (!wall) return;
-
-    const surfaces = [];
-    const selector = '.home-nav, .site-header-inner, .profile-cta, .error-actions .btn-primary, #query-submit, #draw-start';
-    for (const host of document.querySelectorAll(selector)) {
-      const layer = makeLayer(host, 'liquid-optics');
-      if (!layer) continue;
-      host.classList.add('liquid-optic');
-      layer.material = host.matches('.profile-cta, .btn-primary') ? 2 : 1;
-      surfaces.push(layer);
-    }
-
-    const transparency = matchMedia('(prefers-reduced-transparency: reduce)');
-    const forcedColors = matchMedia('(forced-colors: active)');
-    let scale = 1;
-    let frame = 0;
-    let sceneKey = '';
-
-    function paint(layer, x, y, width, height, material) {
-      const pixelWidth = Math.min(gl.drawingBufferWidth, Math.max(1, Math.round(width * scale)));
-      const pixelHeight = Math.min(gl.drawingBufferHeight, Math.max(1, Math.round(height * scale)));
-      if (layer.canvas.width !== pixelWidth) layer.canvas.width = pixelWidth;
-      if (layer.canvas.height !== pixelHeight) layer.canvas.height = pixelHeight;
-      gl.viewport(0, gl.drawingBufferHeight - pixelHeight, pixelWidth, pixelHeight);
-      gl.uniform2f(uniforms.pixels, pixelWidth, pixelHeight);
-      gl.uniform4f(uniforms.rect, x, y, width, height);
-      gl.uniform1f(uniforms.material, material);
+    function paintLens(box, motion) {
+      if (gl.isContextLost()) return false;
+      gl.uniform4f(uniforms.lens, box.x, box.y, box.width, box.height);
+      gl.uniform1f(uniforms.motion, motion);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      layer.ctx.clearRect(0, 0, pixelWidth, pixelHeight);
-      layer.ctx.drawImage(buffer, 0, 0, pixelWidth, pixelHeight, 0, 0, pixelWidth, pixelHeight);
-      layer.canvas.hidden = false;
+      return true;
     }
 
-    function render() {
-      frame = 0;
-      if (gl.isContextLost() || transparency.matches || forcedColors.matches) return;
-
-      const view = ambient.getBoundingClientRect();
-      if (!view.width || !view.height) return;
-      const dark = document.documentElement.dataset.theme === 'dark';
-      // Bound the drawing buffer on high-DPI and ultrawide displays.
-      scale = Math.min(window.devicePixelRatio || 1, 1.5, 2304 / view.width, 1536 / view.height);
-      const width = Math.round(view.width * scale);
-      const height = Math.round(view.height * scale);
-      const nextScene = `${view.width}/${view.height}/${width}/${height}/${dark}`;
-
-      if (nextScene !== sceneKey) {
-        if (buffer.width !== width) buffer.width = width;
-        if (buffer.height !== height) buffer.height = height;
-        gl.uniform2f(uniforms.viewport, view.width, view.height);
-        gl.uniform1f(uniforms.bufferHeight, gl.drawingBufferHeight);
-        gl.uniform1f(uniforms.dark, Number(dark));
-        paint(wall, 0, 0, view.width, view.height, 0);
-        sceneKey = nextScene;
-      }
-
-      for (const layer of surfaces) {
-        const box = layer.host.getBoundingClientRect();
-        if (!box.width || !box.height || box.bottom < view.top || box.top > view.bottom) continue;
-        const x = box.left - view.left;
-        const y = box.top - view.top;
-        const key = `${sceneKey}/${x}/${y}/${box.width}/${box.height}`;
-        if (layer.key === key) continue;
-        paint(layer, x, y, box.width, box.height, layer.material);
-        layer.key = key;
-      }
-    }
-
-    function schedule() {
-      if (!frame) frame = requestAnimationFrame(render);
-    }
-
-    function repaint() {
-      if (frame) cancelAnimationFrame(frame);
-      render();
-    }
-
-    buffer.addEventListener('webglcontextlost', () => {
-      wall.canvas.hidden = true;
-      for (const layer of surfaces) layer.canvas.hidden = true;
-    });
-    window.addEventListener('resize', schedule, { passive: true });
-    document.addEventListener('scroll', schedule, { passive: true, capture: true });
-    document.addEventListener('site:theme', repaint);
-    document.addEventListener('site:language', schedule);
-    transparency.addEventListener('change', schedule);
-    forcedColors.addEventListener('change', schedule);
-    if ('ResizeObserver' in window) {
-      const observer = new ResizeObserver(schedule);
-      observer.observe(ambient);
-      const header = document.querySelector('.site-header');
-      if (header) observer.observe(header);
-      for (const layer of surfaces) observer.observe(layer.host);
-    }
-    render();
+    return { canvas, paintLabels, paintLens };
   }
 
   function mountTabLens(track) {
-    const lens = document.createElement('span');
-    lens.className = 'liquid-tab-lens';
-    lens.setAttribute('aria-hidden', 'true');
-    lens.hidden = true;
+    const tabs = [...track.querySelectorAll('[role="tab"]')];
+    const fallback = document.createElement('span');
+    fallback.className = 'liquid-tab-lens';
+    fallback.setAttribute('aria-hidden', 'true');
+    fallback.hidden = true;
     track.classList.add('liquid-tab-track');
-    track.prepend(lens);
+    track.prepend(fallback);
 
-    function align() {
-      const selected = track.querySelector('[aria-selected="true"]');
-      const visible = Boolean(selected?.offsetWidth);
-      lens.hidden = !visible;
-      track.classList.toggle('has-liquid-selection', visible);
-      if (!visible) return;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const reducedTransparency = matchMedia('(prefers-reduced-transparency: reduce)');
+    const forcedColors = matchMedia('(forced-colors: active)');
+    let frame = 0;
+    let animation = null;
+    let visibleBox = null;
+    let previousTab = null;
 
-      lens.style.width = `${selected.offsetWidth}px`;
-      lens.style.height = `${selected.offsetHeight}px`;
-      lens.style.setProperty('--lens-x', `${selected.offsetLeft}px`);
-      lens.style.setProperty('--lens-y', `${selected.offsetTop}px`);
+    const renderer = makeRenderer(track, useFallback);
+
+    function useFallback() {
+      cancelAnimationFrame(frame);
+      animation = null;
+      if (renderer) renderer.canvas.hidden = true;
+      track.classList.remove('has-refracting-tabs');
     }
 
-    const observer = new MutationObserver(align);
-    observer.observe(track, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+    function render(box, motion) {
+      if (!renderer.paintLens(box, motion)) {
+        useFallback();
+        return;
+      }
+      visibleBox = box;
+      renderer.canvas.hidden = false;
+      track.classList.add('has-refracting-tabs');
+    }
+
+    function animate(now) {
+      const { from, to, since } = animation;
+      const time = Math.max(0, Math.min(1, (now - since) / 430));
+      const move = 1 - (1 - time) ** 3;
+      const swell = Math.sin(Math.PI * time);
+      const width = from.width + (to.width - from.width) * move;
+      const height = from.height + (to.height - from.height) * move;
+      render({
+        x: from.x + (to.x - from.x) * move - 3 * swell,
+        y: from.y + (to.y - from.y) * move - 4.5 * swell,
+        width: width + 6 * swell,
+        height: height + 9 * swell
+      }, swell);
+      if (animation && time < 1) frame = requestAnimationFrame(animate);
+      else animation = null;
+    }
+
+    function align(animateSelection = false) {
+      const selected = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true');
+      if (!selected?.offsetWidth || !track.clientHeight) {
+        fallback.hidden = true;
+        track.classList.remove('has-liquid-selection');
+        useFallback();
+        return;
+      }
+
+      const bounds = track.getBoundingClientRect();
+      const left = bounds.left + track.clientLeft - track.scrollLeft;
+      const top = bounds.top + track.clientTop - track.scrollTop;
+      const selectedBounds = selected.getBoundingClientRect();
+      const box = {
+        x: selectedBounds.left - left,
+        y: selectedBounds.top - top,
+        width: selectedBounds.width,
+        height: selectedBounds.height
+      };
+      fallback.hidden = false;
+      fallback.style.width = `${box.width}px`;
+      fallback.style.height = `${box.height}px`;
+      fallback.style.setProperty('--lens-x', `${box.x}px`);
+      fallback.style.setProperty('--lens-y', `${box.y}px`);
+      track.classList.add('has-liquid-selection');
+
+      const previous = previousTab;
+      previousTab = selected;
+      if (!renderer || reducedTransparency.matches || forcedColors.matches) {
+        useFallback();
+        return;
+      }
+
+      const right = Math.max(...tabs.map((tab) => tab.getBoundingClientRect().right - left));
+      const paddingRight = parseFloat(getComputedStyle(track).paddingRight);
+      renderer.paintLabels(tabs, {
+        left,
+        top,
+        width: Math.ceil(Math.max(track.clientWidth, right + paddingRight)),
+        height: track.clientHeight
+      });
+
+      if (animateSelection && previous && previous !== selected && visibleBox &&
+          !reducedMotion.matches && !selected.matches(':focus-visible')) {
+        cancelAnimationFrame(frame);
+        animation = { from: visibleBox, to: box, since: performance.now() };
+        frame = requestAnimationFrame(animate);
+      } else if (animation && animation.to.x === box.x && animation.to.y === box.y &&
+          animation.to.width === box.width && animation.to.height === box.height && !reducedMotion.matches) {
+        render(visibleBox, 0);
+      } else {
+        cancelAnimationFrame(frame);
+        animation = null;
+        render(box, 0);
+      }
+    }
+
+    const changes = new MutationObserver(() => align(true));
+    changes.observe(track, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+
+    const redraw = () => align();
     if ('ResizeObserver' in window) {
-      const resize = new ResizeObserver(align);
-      resize.observe(track);
-      for (const tab of track.querySelectorAll('[role="tab"]')) resize.observe(tab);
-    } else {
-      window.addEventListener('resize', align);
-      document.addEventListener('site:language', align);
+      const size = new ResizeObserver(redraw);
+      size.observe(track);
+      for (const tab of tabs) size.observe(tab);
     }
+    window.addEventListener('resize', redraw);
+    document.addEventListener('site:language', redraw);
+    document.addEventListener('site:theme', redraw);
+    reducedMotion.addEventListener('change', redraw);
+    reducedTransparency.addEventListener('change', redraw);
+    forcedColors.addEventListener('change', redraw);
     align();
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     for (const track of document.querySelectorAll('.home-tabs, .mode-tabs')) mountTabLens(track);
-    mountOptics();
   }, { once: true });
 })();
