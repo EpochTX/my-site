@@ -2,7 +2,7 @@
 
 ## 中文说明
 
-`assets/photos.js` 是全站统一的生活相册数据源：写入 `window.LIFE_PHOTOS` 的照片会**自动同步显示**在独立相册页 [`life.html`](../../life.html) 以及首页的「Life · 生活」标签页（`index.html#life`）。
+`assets/photos.js` 是全站统一的生活相册数据源：写入 `window.LIFE_PHOTOS` 的照片会**自动同步显示**在首页的「Life · 生活」标签页（`index.html#life`）。
 
 所有图片均启用原生懒加载（`loading="lazy"`、`decoding="async"`）；首页只有在切换打开「Life」标签页后才会构建相册网格并按需加载图片，不影响首屏加载速度。
 

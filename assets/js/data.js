@@ -117,7 +117,7 @@
     { id: 'home', href: 'index.html', key: 'nav.home', icon: 'home' },
     { id: 'projects', href: 'projects.html', key: 'nav.projects', icon: 'layers' },
     { id: 'tools', href: 'tools.html', key: 'nav.tools', icon: 'wrench' },
-    { id: 'life', href: 'life.html', key: 'nav.life', icon: 'camera' }
+    { id: 'life', href: 'index.html#life', key: 'nav.life', icon: 'camera' }
   ];
 
   const homeTabs = [

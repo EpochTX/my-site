@@ -12,7 +12,7 @@
 - `liquid-glass/`：**流光工作台**，调光、构图、保存与放映镜头，并可导出 JPG。
 - `ip.html`：**NET SIGHT** 网络工具，支持直连 IP 与公网出口 IP 对比、自定义 IP / 域名（Cloudflare DoH）查询、ASN/归属地解析及 OpenStreetMap 定位地图。
 - `chouqian.html` / `cq.html`：**幸运抽签站**，支持列表抽签（去重 / 不重复池 / 批量抽取）、任意整数范围、是 / 否、权重抽签（实时概率分布预览）、快捷键及本地历史记录。
-- `life.html` / `highlights.html`：生活相册与灯箱浏览，添加照片说明见 [`assets/photos/README.md`](assets/photos/README.md)。
+- `index.html#life`：生活相册与灯箱浏览，添加照片说明见 [`assets/photos/README.md`](assets/photos/README.md)。
 - `panorama.html`：保留兼容访问路径（规范链接指向 `/`）。
 - `404.html`：风格统一的双语自定义 404 页面，采用根相对路径适配任意嵌套 URL。
 
