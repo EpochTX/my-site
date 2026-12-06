@@ -164,7 +164,7 @@
       head.className = 'catalog-card-head';
 
       const artBadge = document.createElement('span');
-      artBadge.className = `art-badge tone-${project.tone || 'teal'}`;
+      artBadge.className = `art-badge project-mark tone-${project.tone || 'teal'}`;
       const mainIcon = createIcon(project.icon, 20);
       if (mainIcon) artBadge.appendChild(mainIcon);
 
@@ -267,7 +267,7 @@
     band.className = `tool-preview-band tone-${project.tone || 'teal'}`;
 
     const badge = document.createElement('span');
-    badge.className = `art-badge tone-${project.tone || 'teal'}`;
+    badge.className = `art-badge project-mark tone-${project.tone || 'teal'}`;
     const icon = createIcon(project.icon, 20);
     if (icon) badge.appendChild(icon);
 

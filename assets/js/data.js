@@ -135,7 +135,7 @@
       featured: true,
       isTool: true,
       builtIn: false,
-      icon: 'cloud-sun',
+      icon: 'brand-guantian',
       tone: 'sky',
       url: 'https://weather.epochtxhub.com',
       external: true,
@@ -143,13 +143,13 @@
       zh: {
         kind: '天气对比',
         title: '观天',
-        desc: '把多个来源的天气预报放在一起并排查看，直观对比不同来源的天气数据。',
+        desc: '把不同来源的天气预报放在同一页，方便对比。',
         cta: '打开观天'
       },
       en: {
         kind: 'Weather',
         title: 'Guantian',
-        desc: 'Compare weather forecasts from multiple sources side by side at a glance.',
+        desc: 'Compare forecasts from different weather providers on one page.',
         cta: 'Open Guantian'
       }
     },
@@ -159,7 +159,7 @@
       featured: true,
       isTool: true,
       builtIn: true,
-      icon: 'globe',
+      icon: 'brand-net-sight',
       tone: 'teal',
       url: 'ip.html',
       external: false,
@@ -167,13 +167,13 @@
       zh: {
         kind: '网络工具',
         title: 'NET SIGHT · IP 查询',
-        desc: '同页对比本地直连 IP 与公网出口 IP，支持域名 DNS 查询、ASN 信息与地理位置地图。',
+        desc: '查直连和代理出口 IP，也可以查域名 DNS、ASN 和 IP 所在地。',
         cta: '打开查询'
       },
       en: {
         kind: 'Network',
         title: 'NET SIGHT · IP Lookup',
-        desc: 'Compare local direct IP against public exit IP, with domain DNS lookup, ASN info, and geolocation maps.',
+        desc: 'Check direct and exit IPs, DNS records, ASN and IP location.',
         cta: 'Open Tool'
       }
     },
@@ -183,7 +183,7 @@
       featured: true,
       isTool: true,
       builtIn: true,
-      icon: 'dices',
+      icon: 'brand-lucky-draw',
       tone: 'mint',
       url: 'chouqian.html',
       external: false,
@@ -191,13 +191,13 @@
       zh: {
         kind: '日常工具',
         title: '幸运抽签站',
-        desc: '支持列表抽签、数字范围、是 / 否与权重概率，附带本地历史记录，帮日常做个轻松决定。',
+        desc: '从名单里抽人、随机选数字，或按权重抽签。记录保存在浏览器。',
         cta: '开始抽签'
       },
       en: {
         kind: 'Utility',
         title: 'Lucky Draw',
-        desc: 'List picks, number ranges, yes/no, and weighted probability draws with local history for everyday choices.',
+        desc: 'Pick from a list, draw a number, choose yes/no or use weights. History stays in the browser.',
         cta: 'Open Tool'
       }
     },
@@ -207,7 +207,7 @@
       featured: true,
       isTool: false,
       builtIn: false,
-      icon: 'terminal',
+      icon: 'brand-skillbench',
       tone: 'slate',
       url: 'https://github.com/EpochTX/skillbench',
       repoUrl: 'https://github.com/EpochTX/skillbench',
@@ -217,13 +217,13 @@
       zh: {
         kind: 'AI · 开发工具',
         title: 'SkillBench',
-        desc: '面向 AI Agent Skills 与指令文件的开源基准测试、检查器与跨 Agent 兼容性检测工具。',
+        desc: '检查和测试 AI Agent Skills 与指令文件，查看不同 Agent 的兼容性。',
         cta: '查看仓库'
       },
       en: {
         kind: 'AI & Dev Tool',
         title: 'SkillBench',
-        desc: 'Open-source benchmark, linter, and cross-agent compatibility checker for AI Agent Skills and instruction files.',
+        desc: 'Test and lint AI agent skills and instruction files across agents.',
         cta: 'View Repo'
       }
     },
@@ -233,7 +233,7 @@
       featured: false,
       isTool: true,
       builtIn: false,
-      icon: 'download',
+      icon: 'brand-chatgpt-exporter',
       tone: 'teal',
       url: 'https://github.com/EpochTX/ChatGPT_Exporter',
       repoUrl: 'https://github.com/EpochTX/ChatGPT_Exporter',
@@ -242,13 +242,13 @@
       zh: {
         kind: 'AI · 浏览器脚本',
         title: 'ChatGPT Exporter',
-        desc: '批量导出 ChatGPT 对话记录（支持归档、Team / Enterprise 与 Projects），本地打包为 JSON、Markdown 或 HTML 的 ZIP 压缩包。',
+        desc: '批量导出 ChatGPT 聊天记录，支持归档、Team / Enterprise 和 Projects，可选 JSON、Markdown 或 HTML 格式，打包为 ZIP。',
         cta: '查看脚本'
       },
       en: {
         kind: 'Userscript',
         title: 'ChatGPT Exporter',
-        desc: 'Batch export ChatGPT conversations (including archived, Team/Enterprise, and Projects) locally as JSON, Markdown, or HTML ZIP archives.',
+        desc: 'Export ChatGPT chats, including archives, Team/Enterprise and Projects, to JSON, Markdown or HTML in a local ZIP.',
         cta: 'View Script'
       }
     },
@@ -258,7 +258,7 @@
       featured: false,
       isTool: true,
       builtIn: false,
-      icon: 'activity',
+      icon: 'brand-internet-chaos-simulator',
       tone: 'sky',
       url: 'https://internet-chaos-simulator.epochtxdev.chatgpt.site',
       repoUrl: 'https://github.com/EpochTX/Internet-Chaos-Simulator',
@@ -267,13 +267,13 @@
       zh: {
         kind: 'Web 实验室',
         title: 'Internet Chaos Simulator',
-        desc: '基于 Service Worker 的浏览器弱网实验室，主动注入延迟、丢包、DNS 故障、限速与 HTTP 错误以打磨界面韧性。',
+        desc: '用 Service Worker 模拟延迟、丢包、限速、DNS 故障和 HTTP 错误，测试网页在弱网下的表现。',
         cta: '打开实验室'
       },
       en: {
         kind: 'Web Lab',
         title: 'Internet Chaos Simulator',
-        desc: 'Browser resilience lab injecting latency, packet loss, DNS failure, bandwidth throttling, and HTTP errors via Service Worker.',
+        desc: 'Simulate latency, packet loss, throttling, DNS failures and HTTP errors using a service worker.',
         cta: 'Launch Lab'
       }
     },
@@ -283,7 +283,7 @@
       featured: false,
       isTool: true,
       builtIn: false,
-      icon: 'footprints',
+      icon: 'brand-step-keeper',
       tone: 'mint',
       url: 'https://step.epochtxhub.com',
       repoUrl: 'https://github.com/EpochTX/Step-keeper',
@@ -292,7 +292,7 @@
       zh: {
         kind: 'Web 应用',
         title: 'Step Keeper',
-        desc: '个人 Zepp Life 步数控制台，提供区间滑块、确认流程与服务端提交。',
+        desc: 'Zepp Life 步数设置页面，可选择步数区间并确认提交。',
         cta: '打开应用'
       },
       en: {
@@ -308,7 +308,7 @@
       featured: false,
       isTool: false,
       builtIn: false,
-      icon: 'sparkles',
+      icon: 'brand-openaism',
       tone: 'slate',
       url: 'https://github.com/EpochTX/OpenAIsm',
       repoUrl: 'https://github.com/EpochTX/OpenAIsm',
@@ -317,13 +317,13 @@
       zh: {
         kind: 'AI · 浏览器脚本',
         title: 'OpenAIsm',
-        desc: '轻量级 Tampermonkey 油猴脚本，对比 ChatGPT 请求模型与实际返回标签，并内置 ChatGPT / Gemini 快捷切换。',
+        desc: '油猴脚本，用来对比 ChatGPT 请求的模型和返回的模型标签，也能快捷切换 ChatGPT 与 Gemini。',
         cta: '查看脚本'
       },
       en: {
         kind: 'Userscript',
         title: 'OpenAIsm',
-        desc: 'Lightweight Tampermonkey userscript comparing requested ChatGPT models against actual response tags, plus a ChatGPT/Gemini quick switcher.',
+        desc: 'Tampermonkey script for comparing requested ChatGPT models and response tags, with a ChatGPT/Gemini switcher.',
         cta: 'View Script'
       }
     },
@@ -333,7 +333,7 @@
       featured: false,
       isTool: false,
       builtIn: false,
-      icon: 'radar',
+      icon: 'brand-freegame-radar',
       tone: 'mint',
       url: 'https://github.com/EpochTX/freegame',
       repoUrl: 'https://github.com/EpochTX/freegame',
@@ -342,13 +342,13 @@
       zh: {
         kind: '自动化脚本',
         title: 'FreeGame Radar',
-        desc: '基于 GitHub Actions 的限免追踪雷达，定时监测 Epic Games Store 与 Steam 免费游戏，可选 iOS Bark 或 Android ntfy 提醒。',
+        desc: '定时检查 Epic 和 Steam 的免费游戏，用 GitHub Actions 运行，支持 Bark 和 ntfy 通知。',
         cta: '查看仓库'
       },
       en: {
         kind: 'Automation',
         title: 'FreeGame Radar',
-        desc: 'GitHub Actions radar monitoring Epic Games Store & Steam freebies with optional iOS Bark or Android ntfy alerts.',
+        desc: 'Track free games on Epic and Steam via GitHub Actions, with optional Bark or ntfy notifications.',
         cta: 'View Repo'
       }
     },
@@ -358,7 +358,7 @@
       featured: false,
       isTool: true,
       builtIn: false,
-      icon: 'route',
+      icon: 'brand-proxy-rulesets',
       tone: 'teal',
       url: 'https://github.com/EpochTX/EpochTX/tree/main/rules',
       repoUrl: 'https://github.com/EpochTX/EpochTX/tree/main/rules',
@@ -367,7 +367,7 @@
       zh: {
         kind: '分流规则',
         title: '跨平台分流规则',
-        desc: '持续维护的 Surge、Loon、Shadowrocket、Mihomo / Clash Meta 与 Quantumult X 规则集，覆盖国际 AI 服务、Agent 与香港银行。',
+        desc: 'Surge、Loon、Shadowrocket、Mihomo 和 Quantumult X 的分流规则，包含 AI 服务、Agent 和香港银行。',
         cta: '查看规则'
       },
       en: {
@@ -388,13 +388,13 @@
       icon: 'compass',
       zh: {
         label: '起点',
-        title: '搭起自己的小站',
-        desc: '整理 epochtxhub.com，把个人简介、开源项目、实用工具和屏幕之外的生活切片收在同一个地方。'
+        title: '建立个人网站',
+        desc: '在 epochtxhub.com 放个人简介、项目链接、工具和照片。'
       },
       en: {
         label: 'Foundation',
-        title: 'Building a corner of the web',
-        desc: 'Set up epochtxhub.com to keep projects, practical tools, and everyday moments in one calm home.'
+        title: 'Personal website',
+        desc: 'Set up epochtxhub.com for projects, tools and photos.'
       }
     },
     {
@@ -405,12 +405,12 @@
       icon: 'wrench',
       zh: {
         label: '实用工具',
-        title: '把日常小问题做成顺手工具',
-        desc: '从多源天气对比的观天、本地与出口网络检测的 NET SIGHT，到轻量做决定的幸运抽签站，都从真实使用里长出来。'
+        title: '上线网页工具',
+        desc: '做了观天、NET SIGHT 和抽签站，分别用来查天气、查 IP 和随机抽取。'
       },
       en: {
-        label: 'Everyday Tools',
-        title: 'Tools born from daily questions',
+        label: 'Web tools',
+        title: 'Web tools',
         desc: 'Guantian for side-by-side forecasts, NET SIGHT for network diagnostics, and Lucky Draw for quick everyday choices.'
       }
     },
@@ -422,8 +422,8 @@
       icon: 'code-2',
       zh: {
         label: '开源与实验',
-        title: '折腾 AI 工作流与浏览器实验室',
-        desc: '用 TypeScript、JavaScript 与 Python 持续打造 SkillBench、ChatGPT Exporter、Internet Chaos Simulator 等开源项目与分流规则。'
+        title: '开源项目',
+        desc: '在 GitHub 发布 SkillBench、ChatGPT Exporter、Internet Chaos Simulator 和分流规则。'
       },
       en: {
         label: 'Open Source',
@@ -439,13 +439,13 @@
       icon: 'sparkles',
       zh: {
         label: '持续进行',
-        title: '写点代码，保持好奇',
-        desc: '在日常使用里慢慢打磨细节，继续尝试新想法，也为屏幕之外的风景留一块慢慢填满的空间。'
+        title: '继续更新',
+        desc: '项目有新版本或问题修复，会继续在 GitHub 更新。'
       },
       en: {
         label: 'Ongoing',
-        title: 'Code a little. Stay curious.',
-        desc: 'Refining details through real use, following new curiosities, and leaving quiet room for life beyond the screen.'
+        title: 'Ongoing updates',
+        desc: 'New versions and fixes are posted on GitHub.'
       }
     }
   ];
@@ -455,9 +455,9 @@
       // Site & common
       'site.brand': 'EpochTX',
       'site.subtitle': '个人主页',
-      'site.tagline': '写点代码，保持好奇。',
-      'site.status': '保持好奇，慢慢来。',
-      'site.footNote': '互联网里的一个小小据点。',
+      'site.tagline': '个人项目、代码和日常',
+      'site.status': '个人网站',
+      'site.footNote': 'epochtxhub.com',
 
       // Accessibility labels
       'a11y.skipToContent': '跳到主要内容',
@@ -485,7 +485,7 @@
       'nav.toolDirectory': '工具目录',
 
       // Footer
-      'footer.text': 'EpochTX · 写点代码，保持好奇。',
+      'footer.text': '© EpochTX',
       'footer.top': '回到顶部',
       'footer.builtWith': '静态构建 · 保持轻量',
       'footer.emailLabel': '邮箱',
@@ -507,14 +507,14 @@
       'actions.reset': '重置',
 
       // Page titles & meta descriptions
-      'meta.home.title': 'EpochTX · 写点代码，保持好奇',
-      'meta.home.description': 'EpochTX 的个人主页，收录实用 Web 工具、AI 工作流与开源项目，以及屏幕之外的生活记录。',
+      'meta.home.title': 'EpochTX | 个人主页',
+      'meta.home.description': 'EpochTX 的个人主页。这里有我做的网页工具、开源项目和生活照片。',
       'meta.projects.title': '项目目录 | EpochTX',
       'meta.projects.description': 'EpochTX 的公开项目与开源作品目录：观天天气、NET SIGHT IP 查询、SkillBench、ChatGPT Exporter、Internet Chaos Simulator 等。',
       'meta.tools.title': '实用工具箱 | EpochTX',
       'meta.tools.description': 'EpochTX 维护的在线工具与浏览器实用组件，包括观天多源天气、NET SIGHT IP 查询、幸运抽签站与弱网实验室。',
-      'meta.life.title': '生活切片 | EpochTX',
-      'meta.life.description': '屏幕之外的日常风景与生活相册，慢慢记录值得留下的瞬间。',
+      'meta.life.title': '相册 | EpochTX',
+      'meta.life.description': 'EpochTX 的日常照片。',
       'meta.ip.title': 'NET SIGHT · IP 查询 | EpochTX',
       'meta.ip.description': '同页对比本地直连 IP 与公网出口 IP，支持域名 DNS 解析、ASN 归属与 OpenStreetMap 地理位置定位。',
       'meta.draw.title': '幸运抽签站 | EpochTX',
@@ -523,11 +523,11 @@
       'meta.notFound.description': '你访问的页面不存在或已迁移，可以从这里返回 EpochTX 首页、项目目录或工具箱。',
 
       // Homepage
-      'home.profile.tagline': '写点代码，保持好奇。',
+      'home.profile.tagline': '个人项目、代码和日常',
       'home.profile.cta': '看看我的项目',
-      'home.profile.status': '保持好奇，慢慢来。',
+      'home.profile.status': '个人网站',
       'home.profile.toolbox': '工具箱',
-      'home.profile.foot': '互联网里的一个小小据点。',
+      'home.profile.foot': 'epochtxhub.com',
 
       'home.tab.tablistAria': '主页内容切换',
       'home.tab.home': '主页',
@@ -537,51 +537,51 @@
       'home.tab.about': '关于',
 
       'home.about.eyebrow': '关于我',
-      'home.about.hello': '你好，我是 EpochTX。',
-      'home.about.intro': '我关注 AI 工作流与现代 Web，常用 TypeScript、JavaScript、Node.js、React 与 Python，把日常遇到的小问题做成顺手的工具和开源项目。',
-      'home.about.intro2': '从并排看天气的观天，到对比本地与出口网络的 NET SIGHT，再到浏览器实验与脚本，这里收着我做过的东西，也给屏幕之外的生活留了一个角落。',
-      'home.about.note': '有想法、建议，或者只是想打个招呼，都欢迎来信。',
+      'home.about.hello': '你好，我是 EpochTX',
+      'home.about.intro': '平时喜欢折腾网页、网络和 AI 工具。写得比较多的是 TypeScript、JavaScript 和 Python。',
+      'home.about.intro2': '这里放着我做过的项目，比如天气对比、IP 查询和浏览器脚本。源码能公开的都可以在 GitHub 找到，偶尔也会放些生活照片。',
+      'home.about.note': '有问题或建议，可以给我发邮件。',
       'home.about.noteCta': '发封邮件',
 
-      'home.featured.eyebrow': '项目精选',
-      'home.featured.title': '一些做出来、也一直在用的东西。',
+      'home.featured.eyebrow': '近期项目',
+      'home.featured.title': '天气、网络查询、抽签和开发工具。',
       'home.featured.all': '全部项目',
       'home.featured.moreLabel': '更多开源项目',
 
-      'home.focus.eyebrow': '技术与探索',
-      'home.focus.title': '常用技术栈与关注方向',
+      'home.focus.eyebrow': '常用技术',
+      'home.focus.title': '技术栈',
       'home.focus.techLabel': '技术栈',
       'home.focus.item.ai': 'AI 工作流',
-      'home.focus.item.web': '现代 Web',
-      'home.focus.item.tools': '日常实用工具',
-      'home.focus.item.curiosity': '开源与浏览器实验',
+      'home.focus.item.web': 'Web 开发',
+      'home.focus.item.tools': '网页工具',
+      'home.focus.item.curiosity': '浏览器脚本与开源',
 
       'home.now.eyebrow': '最近在做',
-      'home.now.title': '一点点打磨。',
-      'home.now.desc': '持续整理这个小站，迭代日常工具，也在 GitHub 上维护 AI Agent、浏览器脚本与网络实验项目。',
+      'home.now.title': '网站维护',
+      'home.now.desc': '最近在改这个网站的界面，也在维护 IP 查询和 GitHub 上的几个项目。',
       'home.now.ctaProjects': '浏览全部项目',
       'home.now.ctaTools': '打开工具箱',
       'home.now.ctaLife': '看看生活相册',
 
       'home.journey.eyebrow': '历程',
-      'home.journey.title': '想法，一步步落地。',
-      'home.journey.desc': '记录这个小站、实用工具与开源实验的来路。',
+      'home.journey.title': '项目记录',
+      'home.journey.desc': '这个网站和几个项目的开发记录。',
 
-      'home.life.eyebrow': '屏幕之外 · LIFE',
-      'home.life.title': '生活的一小片。',
-      'home.life.desc': '留住普通日子里的风景，也记录值得记住的瞬间。',
+      'home.life.eyebrow': '相册',
+      'home.life.title': '日常照片',
+      'home.life.desc': '随手拍的照片。',
       'home.life.openFull': '打开独立相册',
-      'home.life.empty': '照片还在路上，慢慢添。',
+      'home.life.empty': '暂无照片',
       'home.life.placeholder': '待添加照片',
 
       'home.contact.eyebrow': '联系与链接',
-      'home.contact.title': '一个想法，或一句问候。',
+      'home.contact.title': '联系方式',
       'home.contact.desc': '可以通过邮件、GitHub 或常用社交主页找到我。',
 
       // Projects page
       'projects.eyebrow': '项目与开源',
-      'projects.title': '一些实用、有趣的小东西。',
-      'projects.desc': '收录本站自建工具与 GitHub 公开仓库，覆盖 Web 应用、AI 工作流、实用工具与自动化脚本。',
+      'projects.title': '我的项目',
+      'projects.desc': '这里列出了我做的网页工具和 GitHub 公开项目。',
       'projects.filter.aria': '按分类筛选项目',
       'projects.filter.all': '全部',
       'projects.filter.web': 'Web 应用',
@@ -599,28 +599,28 @@
 
       // Tools page
       'tools.eyebrow': '工具箱',
-      'tools.title': '随手打开就能用的小工具。',
-      'tools.desc': '面向日常查询、快速决策、弱网测试与个人效率的轻量工具合集，无需注册，打开即用。',
+      'tools.title': '在线工具',
+      'tools.desc': '查 IP、对比天气、抽签、测试弱网，还有几个浏览器脚本。',
       'tools.builtin.eyebrow': '站内直达',
       'tools.builtin.title': '内置网页工具',
-      'tools.builtin.desc': '直接运行在 epochtxhub.com 内的工具页面，本地响应、轻量无干扰。',
+      'tools.builtin.desc': '这些工具可以直接在本站打开。',
       'tools.external.eyebrow': '在线与脚本',
-      'tools.external.title': '独立站点与实用组件',
+      'tools.external.title': '其他工具',
       'tools.external.desc': '独立部署的 Web 应用、浏览器油猴脚本以及跨平台网络分流规则。',
-      'tools.badge.builtin': '站内内置',
-      'tools.badge.web': '在线 Web',
+      'tools.badge.builtin': '站内',
+      'tools.badge.web': '网页',
       'tools.badge.userscript': '浏览器脚本',
       'tools.badge.rules': '分流规则',
-      'tools.cta.launch': '立即使用',
+      'tools.cta.launch': '打开',
       'tools.cta.repo': '查看仓库',
       'tools.cta.allProjects': '查看完整项目目录',
 
       // Life album & lightbox
-      'life.eyebrow': '生活切片',
-      'life.title': '屏幕之外，生活的一小片。',
-      'life.desc': '把日常里值得停下来多看一眼的风景与片刻，慢慢收进这里。',
-      'life.empty.title': '照片还在路上。',
-      'life.empty.desc': '先留一片空白，给往后的风景与日常，慢慢添满。',
+      'life.eyebrow': '相册',
+      'life.title': '日常照片',
+      'life.desc': '平时拍的照片，随手发在这里。',
+      'life.empty.title': '暂无照片',
+      'life.empty.desc': '有照片再更新。',
       'life.empty.slot': '待添加照片',
       'life.countTemplate': '共 {count} 张照片',
       'life.defaultCaption': '生活瞬间',
@@ -714,7 +714,7 @@
       'ip.error.timeout': '接口响应超时',
 
       // Lucky Draw tool (幸运抽签站)
-      'draw.eyebrow': '幸运抽签 / 决策实验室',
+      'draw.eyebrow': '随机抽签',
       'draw.title': '幸运抽签站',
       'draw.desc': '支持列表抽签、数字范围、是 / 否与权重概率，所有数据仅保留在浏览器本地。',
 
@@ -744,7 +744,7 @@
       'draw.number.hint': '将在闭区间 [最小值, 最大值] 内等概率抽取一个整数。',
 
       'draw.yesno.label': '快速决策候选',
-      'draw.yesno.desc': '拿不定主意的时候，交给一次简单的随机决定。',
+      'draw.yesno.desc': '随机抽取一个结果。',
       'draw.yesno.yes': '是',
       'draw.yesno.no': '否',
       'draw.yesno.maybe': '再想想',
@@ -785,7 +785,7 @@
       // 404 Page
       'notFound.eyebrow': '404 / NOT FOUND',
       'notFound.code': '404',
-      'notFound.title': '这页走丢了',
+      'notFound.title': '页面不存在',
       'notFound.desc': '你访问的地址不存在，或者旧链接已经迁移。可以从下面回到首页，或直接打开项目与工具。',
       'notFound.ctaHome': '返回首页',
       'notFound.ctaProjects': '项目目录',
@@ -818,9 +818,9 @@
       // Site & common
       'site.brand': 'EpochTX',
       'site.subtitle': 'Personal site',
-      'site.tagline': 'Code a little. Stay curious.',
-      'site.status': 'Stay curious. Take it steady.',
-      'site.footNote': 'A small corner of the internet.',
+      'site.tagline': 'Projects, code and everyday life',
+      'site.status': 'Personal website',
+      'site.footNote': 'epochtxhub.com',
 
       // Accessibility labels
       'a11y.skipToContent': 'Skip to main content',
@@ -848,7 +848,7 @@
       'nav.toolDirectory': 'Tool directory',
 
       // Footer
-      'footer.text': 'EpochTX · Code a little. Stay curious.',
+      'footer.text': '© EpochTX',
       'footer.top': 'Back to top',
       'footer.builtWith': 'Static & lightweight',
       'footer.emailLabel': 'Email',
@@ -870,14 +870,14 @@
       'actions.reset': 'Reset',
 
       // Page titles & meta descriptions
-      'meta.home.title': 'EpochTX · Code a little. Stay curious.',
-      'meta.home.description': 'Personal website of EpochTX featuring practical web tools, AI workflow & open-source projects, and quiet moments beyond the screen.',
+      'meta.home.title': 'EpochTX | Personal site',
+      'meta.home.description': 'Personal site of EpochTX, with web tools, open-source projects and photos.',
       'meta.projects.title': 'Projects | EpochTX',
       'meta.projects.description': 'Directory of public projects and open-source work by EpochTX, including Guantian, NET SIGHT, SkillBench, ChatGPT Exporter, and Internet Chaos Simulator.',
       'meta.tools.title': 'Tools | EpochTX',
       'meta.tools.description': 'Practical browser tools and utilities by EpochTX: Guantian weather comparison, NET SIGHT IP lookup, Lucky Draw, and web resilience labs.',
       'meta.life.title': 'Life | EpochTX',
-      'meta.life.description': 'Everyday scenes and a quiet photo album beyond the screen, filled a little at a time.',
+      'meta.life.description': 'Everyday photos by EpochTX.',
       'meta.ip.title': 'NET SIGHT · IP Lookup | EpochTX',
       'meta.ip.description': 'Compare your local direct IP and public exit IP side by side, with domain DNS lookup, ASN details, and OpenStreetMap geolocation.',
       'meta.draw.title': 'Lucky Draw | EpochTX',
@@ -886,11 +886,11 @@
       'meta.notFound.description': 'The page you are looking for does not exist or has moved. Return to the EpochTX homepage, projects, or tools.',
 
       // Homepage
-      'home.profile.tagline': 'Code a little. Stay curious.',
+      'home.profile.tagline': 'Projects, code and everyday life',
       'home.profile.cta': 'Explore projects',
-      'home.profile.status': 'Stay curious. Take it steady.',
+      'home.profile.status': 'Personal website',
       'home.profile.toolbox': 'Toolbox',
-      'home.profile.foot': 'A small corner of the internet.',
+      'home.profile.foot': 'epochtxhub.com',
 
       'home.tab.tablistAria': 'Homepage sections',
       'home.tab.home': 'Home',
@@ -901,50 +901,50 @@
 
       'home.about.eyebrow': 'ABOUT',
       'home.about.hello': "Hi, I'm EpochTX.",
-      'home.about.intro': 'I explore AI workflows and the modern web with TypeScript, JavaScript, Node.js, React, and Python — turning everyday questions into practical tools and open-source projects.',
-      'home.about.intro2': 'From comparing weather forecasts in Guantian to checking networks in NET SIGHT, this is where I keep the things I build, with a quiet corner left for life beyond the screen.',
-      'home.about.note': 'Have an idea, a suggestion, or just want to say hello? Feel free to reach out.',
+      'home.about.intro': 'I like working on websites, networking and AI tools. Most of my code is in TypeScript, JavaScript or Python.',
+      'home.about.intro2': 'I keep my weather and IP tools, browser scripts and other projects here. Public source code is on GitHub. I also post photos occasionally.',
+      'home.about.note': 'Questions or suggestions? Email me.',
       'home.about.noteCta': 'Send an email',
 
       'home.featured.eyebrow': 'FEATURED WORK',
-      'home.featured.title': 'Small tools and projects I actually use.',
+      'home.featured.title': 'Weather, IP lookup, random draws and developer tools.',
       'home.featured.all': 'View all projects',
       'home.featured.moreLabel': 'More on GitHub',
 
       'home.focus.eyebrow': 'STACK & FOCUS',
-      'home.focus.title': 'What I build with and explore',
+      'home.focus.title': 'Tools and languages',
       'home.focus.techLabel': 'Tech stack',
       'home.focus.item.ai': 'AI Workflow',
-      'home.focus.item.web': 'Modern Web',
-      'home.focus.item.tools': 'Everyday Tools',
-      'home.focus.item.curiosity': 'Open Source & Web Labs',
+      'home.focus.item.web': 'Web development',
+      'home.focus.item.tools': 'Web tools',
+      'home.focus.item.curiosity': 'Browser scripts & open source',
 
       'home.now.eyebrow': 'CURRENTLY',
-      'home.now.title': 'Refining, step by step.',
-      'home.now.desc': 'Tending this site, polishing everyday tools, and maintaining open-source AI agent utilities, browser scripts, and web experiments on GitHub.',
+      'home.now.title': 'Site maintenance',
+      'home.now.desc': 'Currently updating this site, its IP lookup tool and a few GitHub projects.',
       'home.now.ctaProjects': 'Browse projects',
       'home.now.ctaTools': 'Open toolbox',
       'home.now.ctaLife': 'Visit life album',
 
       'home.journey.eyebrow': 'THE JOURNEY',
-      'home.journey.title': 'Ideas, one step at a time.',
-      'home.journey.desc': 'A brief record of the site, tools, and open-source experiments along the way.',
+      'home.journey.title': 'Project notes',
+      'home.journey.desc': 'Notes on this site and its projects.',
 
-      'home.life.eyebrow': 'BEYOND THE SCREEN',
-      'home.life.title': 'A little life beyond the screen.',
-      'home.life.desc': 'Scenes from ordinary days, and quiet moments worth keeping.',
+      'home.life.eyebrow': 'PHOTOS',
+      'home.life.title': 'Photos',
+      'home.life.desc': 'Photos from everyday life.',
       'home.life.openFull': 'Open full album',
-      'home.life.empty': 'Photos are on their way, a little at a time.',
-      'home.life.placeholder': 'A moment to come',
+      'home.life.empty': 'No photos yet.',
+      'home.life.placeholder': 'Photo',
 
       'home.contact.eyebrow': 'CONTACT & LINKS',
-      'home.contact.title': 'An idea, or a simple hello.',
+      'home.contact.title': 'Contact',
       'home.contact.desc': 'Find me by email, on GitHub, or across the links below.',
 
       // Projects page
       'projects.eyebrow': 'PROJECTS & OPEN SOURCE',
-      'projects.title': 'Small things, made useful.',
-      'projects.desc': 'A directory of built-in tools and public GitHub repositories spanning web apps, AI workflows, utilities, and automation.',
+      'projects.title': 'My projects',
+      'projects.desc': 'Web tools and public GitHub repositories.',
       'projects.filter.aria': 'Filter projects by category',
       'projects.filter.all': 'All',
       'projects.filter.web': 'Web Apps',
@@ -962,13 +962,13 @@
 
       // Tools page
       'tools.eyebrow': 'TOOLBOX',
-      'tools.title': 'Practical tools, ready when you need them.',
-      'tools.desc': 'Lightweight utilities for network checks, everyday choices, resilience testing, and browser workflows — no sign-up required.',
+      'tools.title': 'Online tools',
+      'tools.desc': 'IP lookup, weather comparison, random draws, network testing and browser scripts.',
       'tools.builtin.eyebrow': 'ON THIS SITE',
       'tools.builtin.title': 'Built-in web tools',
-      'tools.builtin.desc': 'Fast, self-contained utilities hosted right here on epochtxhub.com.',
+      'tools.builtin.desc': 'Tools hosted on epochtxhub.com.',
       'tools.external.eyebrow': 'WEB APPS & UTILITIES',
-      'tools.external.title': 'Hosted apps, scripts & rulesets',
+      'tools.external.title': 'Other tools',
       'tools.external.desc': 'Standalone web labs, browser userscripts, and maintained cross-platform routing rules.',
       'tools.badge.builtin': 'Built-in',
       'tools.badge.web': 'Web App',
@@ -980,11 +980,11 @@
 
       // Life album & lightbox
       'life.eyebrow': 'LIFE',
-      'life.title': 'A little life beyond the screen.',
-      'life.desc': 'A quiet space for everyday scenes and small moments worth keeping.',
-      'life.empty.title': 'Photographs to come.',
-      'life.empty.desc': 'A quiet space for everyday scenes, to fill slowly over time.',
-      'life.empty.slot': 'A moment to come',
+      'life.title': 'Photos',
+      'life.desc': 'Photos from everyday life.',
+      'life.empty.title': 'No photos yet.',
+      'life.empty.desc': 'Photos will be added here.',
+      'life.empty.slot': 'Photo',
       'life.countTemplate': '{count} photos',
       'life.defaultCaption': 'A little moment',
       'life.viewPhotoPrefix': 'View photo: ',

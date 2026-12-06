@@ -80,7 +80,7 @@
     head.className = 'featured-card-head';
 
     const badge = document.createElement('span');
-    badge.className = `art-badge tone-${project.tone || 'teal'}`;
+    badge.className = `art-badge project-mark tone-${project.tone || 'teal'}`;
     const icon = createIcon(project.icon, 20);
     if (icon) badge.appendChild(icon);
 

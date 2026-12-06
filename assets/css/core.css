@@ -1430,3 +1430,7 @@ kbd,
     transform: none;
   }
 }
+
+/* Project identity: flat, solid marks; keep glass on the surrounding cards. */
+.art-badge.project-mark { background: #f5f5f1; border: 1px solid rgba(110,115,125,.19); box-shadow: none; border-radius: 11px; }
+.art-badge.project-mark svg { width: 28px; height: 28px; }
