@@ -123,7 +123,6 @@
   const homeTabs = [
     { id: 'home', key: 'home.tab.home' },
     { id: 'projects', key: 'home.tab.projects' },
-    { id: 'experience', key: 'home.tab.experience' },
     { id: 'life', key: 'home.tab.life' },
     { id: 'about', key: 'home.tab.about' }
   ];
@@ -414,77 +413,6 @@
     featured: true
   }));
 
-  const journey = [
-    {
-      id: 'my-site',
-      num: '01',
-      href: 'index.html',
-      external: false,
-      icon: 'compass',
-      zh: {
-        label: '起点',
-        title: '建立个人网站',
-        desc: '在 epochtxhub.com 放个人简介、项目链接、工具和照片。'
-      },
-      en: {
-        label: 'Foundation',
-        title: 'Personal website',
-        desc: 'Set up epochtxhub.com for projects, tools and photos.'
-      }
-    },
-    {
-      id: 'practical-tools',
-      num: '02',
-      href: 'tools.html',
-      external: false,
-      icon: 'wrench',
-      zh: {
-        label: '实用工具',
-        title: '上线网页工具',
-        desc: '做了流光工作台、NET SIGHT、抽签站和 Step Keeper。'
-      },
-      en: {
-        label: 'Web tools',
-        title: 'Web tools',
-        desc: 'Glass Studio, NET SIGHT, Lucky Draw and Step Keeper.'
-      }
-    },
-    {
-      id: 'open-source-labs',
-      num: '03',
-      href: 'projects.html',
-      external: false,
-      icon: 'code-2',
-      zh: {
-        label: '开源与实验',
-        title: '开源项目',
-        desc: '在 GitHub 发布 ChatGPT Exporter 和 FreeGame Radar。'
-      },
-      en: {
-        label: 'Open Source',
-        title: 'Open-source projects',
-        desc: 'Published ChatGPT Exporter and FreeGame Radar on GitHub.'
-      }
-    },
-    {
-      id: 'stay-curious',
-      num: '04',
-      href: 'https://github.com/EpochTX',
-      external: true,
-      icon: 'sparkles',
-      zh: {
-        label: '持续进行',
-        title: '继续更新',
-        desc: '项目有新版本或问题修复，会继续在 GitHub 更新。'
-      },
-      en: {
-        label: 'Ongoing',
-        title: 'Ongoing updates',
-        desc: 'New versions and fixes are posted on GitHub.'
-      }
-    }
-  ];
-
   const i18n = {
     zh: {
       // Site & common
@@ -567,7 +495,6 @@
       'home.tab.tablistAria': '主页内容切换',
       'home.tab.home': '主页',
       'home.tab.projects': '项目',
-      'home.tab.experience': '记录',
       'home.tab.life': '相册',
       'home.tab.about': '关于',
 
@@ -598,9 +525,6 @@
       'home.now.ctaTools': '打开工具箱',
       'home.now.ctaLife': '看看生活相册',
 
-      'home.journey.eyebrow': '记录',
-      'home.journey.title': '记录',
-      'home.journey.desc': '这个网站和几个项目的开发记录。',
 
       'home.life.eyebrow': '相册',
       'home.life.title': '日常照片',
@@ -930,7 +854,6 @@
       'home.tab.tablistAria': 'Homepage sections',
       'home.tab.home': 'Home',
       'home.tab.projects': 'Projects',
-      'home.tab.experience': 'Notes',
       'home.tab.life': 'Photos',
       'home.tab.about': 'About',
 
@@ -961,9 +884,6 @@
       'home.now.ctaTools': 'Open toolbox',
       'home.now.ctaLife': 'Visit life album',
 
-      'home.journey.eyebrow': 'THE JOURNEY',
-      'home.journey.title': 'Project notes',
-      'home.journey.desc': 'Notes on this site and its projects.',
 
       'home.life.eyebrow': 'PHOTOS',
       'home.life.title': 'Photos',
@@ -1218,7 +1138,6 @@
     nav,
     homeTabs,
     projects,
-    journey,
     i18n
   };
 })();

@@ -77,14 +77,14 @@
 
   <link rel="stylesheet" href="assets/css/tokens.css?v=clear-glass">
   <link rel="stylesheet" href="assets/css/core.css?v=clear-glass">
-  <link rel="stylesheet" href="assets/css/home.css?v=clear-glass">
+  <link rel="stylesheet" href="assets/css/home.css?v=no-notes">
 
   <script src="assets/photos.js" defer></script>
-  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/data.js?v=no-notes" defer></script>
   <script src="assets/js/icons.js" defer></script>
   <script src="assets/js/shell.js?v=clear-glass" defer></script>
   <script src="assets/js/album.js" defer></script>
-  <script src="assets/js/home.js" defer></script>
+  <script src="assets/js/home.js?v=no-notes" defer></script>
   <script src="assets/js/liquid-glass.js?v=clear-glass" defer></script>
 </head>
 <body data-page="home" data-nav="home">
@@ -170,17 +170,6 @@
               tabindex="-1"
               data-i18n="home.tab.projects"
             >项目</button>
-            <button
-              type="button"
-              class="home-tab"
-              role="tab"
-              id="tab-experience"
-              data-view="experience"
-              aria-controls="panel-experience"
-              aria-selected="false"
-              tabindex="-1"
-              data-i18n="home.tab.experience"
-            >记录</button>
             <button
               type="button"
               class="home-tab"
@@ -280,24 +269,7 @@
           </section>
         </div>
 
-        <!-- View 3: Experience / Journey -->
-        <div
-          class="home-views"
-          id="panel-experience"
-          data-view-panel="experience"
-          role="tabpanel"
-          aria-labelledby="tab-experience"
-          hidden
-        >
-          <section class="glass-panel view-panel">
-            <div class="section-head">
-              <h2 data-i18n="home.journey.eyebrow">记录</h2>
-            </div>
-            <div class="timeline-list" id="home-timeline-list"></div>
-          </section>
-        </div>
-
-        <!-- View 4: Life -->
+        <!-- View 3: Life -->
         <div
           class="home-views"
           id="panel-life"

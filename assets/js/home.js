@@ -1,11 +1,12 @@
 (() => {
   'use strict';
 
-  const VALID_VIEWS = ['home', 'projects', 'experience', 'life', 'about'];
+  const VALID_VIEWS = ['home', 'projects', 'life', 'about'];
   const VIEW_ALIASES = {
     skillkit: 'about',
     contact: 'about',
-    journey: 'experience'
+    journey: 'home',
+    experience: 'home'
   };
 
   const FOCUS_ITEMS = [
@@ -140,48 +141,6 @@
     container.replaceChildren(frag);
   }
 
-  function renderTimeline() {
-    const container = document.getElementById('home-timeline-list');
-    const data = getData();
-    if (!container || !data?.journey) return;
-
-    const frag = document.createDocumentFragment();
-    data.journey.forEach((step) => {
-      const localized = pick(step);
-      const item = document.createElement('a');
-      item.className = 'timeline-item';
-      item.href = step.href;
-      if (step.external) {
-        item.target = '_blank';
-        item.rel = 'noopener noreferrer';
-      }
-
-      const num = document.createElement('span');
-      num.className = 'timeline-num';
-      num.textContent = step.num;
-
-      const body = document.createElement('div');
-      body.className = 'timeline-body';
-
-      const heading = document.createElement('h3');
-      heading.textContent = localized.title || '';
-
-      const desc = document.createElement('p');
-      desc.textContent = localized.desc || '';
-
-      body.append(heading, desc);
-
-      const arrow = document.createElement('span');
-      arrow.className = 'timeline-arrow';
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = '↗';
-
-      item.append(num, body, arrow);
-      frag.appendChild(item);
-    });
-    container.replaceChildren(frag);
-  }
-
   function renderTechStack() {
     const container = document.getElementById('home-tech-chips');
     const data = getData();
@@ -273,7 +232,6 @@
     renderFeaturedProjects();
     renderAllProjects();
     renderFocusChips();
-    renderTimeline();
     renderTechStack();
     renderContacts();
   }
