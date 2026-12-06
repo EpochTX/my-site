@@ -35,6 +35,20 @@
     return null;
   }
 
+  function setProjectTitle(node, project, localized) {
+    node.classList.add('project-row-title');
+    if (project.logo) {
+      const img = document.createElement('img');
+      img.className = 'project-native-logo';
+      img.src = project.logo;
+      img.alt = '';
+      img.width = 24;
+      img.height = 24;
+      node.appendChild(img);
+    }
+    node.appendChild(document.createTextNode(localized.title || project.id));
+  }
+
   function makeChip(text, extraClass = '') {
     const span = document.createElement('span');
     span.className = extraClass ? `chip ${extraClass}` : 'chip';
@@ -159,35 +173,10 @@
       const card = document.createElement('article');
       card.className = 'catalog-card';
 
-      // Head: icon badge + status/category badges
-      const head = document.createElement('div');
-      head.className = 'catalog-card-head';
-
-      const artBadge = document.createElement('span');
-      artBadge.className = `art-badge project-mark tone-${project.tone || 'teal'}`;
-      const mainIcon = createIcon(project.icon, 20);
-      if (mainIcon) artBadge.appendChild(mainIcon);
-
-      const badges = document.createElement('div');
-      badges.className = 'catalog-card-badges';
-      if (localized.kind) {
-        badges.appendChild(makeChip(localized.kind));
-      }
-      if (project.featured) {
-        badges.appendChild(makeChip(t('projects.badge.featured'), 'chip-accent'));
-      }
-      if (project.builtIn) {
-        badges.appendChild(makeChip(t('projects.badge.builtin'), 'chip-success'));
-      } else if (project.url && project.url !== project.repoUrl) {
-        badges.appendChild(makeChip(t('projects.badge.live'), 'chip-success'));
-      }
-
-      head.append(artBadge, badges);
-
       // Title & description
       const title = document.createElement('h2');
       title.className = 'catalog-card-title';
-      title.textContent = localized.title || project.id;
+      setProjectTitle(title, project, localized);
 
       const desc = document.createElement('p');
       desc.className = 'catalog-card-desc';
@@ -197,7 +186,7 @@
       const tags = document.createElement('div');
       tags.className = 'tag-list';
       (project.tags || []).forEach((tag) => {
-        tags.appendChild(makeChip(tag));
+        tags.appendChild(document.createTextNode((tags.textContent ? ' · ' : '') + tag));
       });
 
       // Footer actions
@@ -242,7 +231,7 @@
       }
 
       foot.appendChild(actions);
-      card.append(head, title, desc, tags, foot);
+      card.append(title, desc, tags, foot);
       frag.appendChild(card);
     });
 
@@ -262,27 +251,12 @@
     const card = document.createElement('article');
     card.className = 'tool-showcase-card';
 
-    // Tinted preview header band
-    const band = document.createElement('div');
-    band.className = `tool-preview-band tone-${project.tone || 'teal'}`;
-
-    const badge = document.createElement('span');
-    badge.className = `art-badge project-mark tone-${project.tone || 'teal'}`;
-    const icon = createIcon(project.icon, 20);
-    if (icon) badge.appendChild(icon);
-
-    const previewLabel = document.createElement('span');
-    previewLabel.className = 'tool-preview-label';
-    previewLabel.textContent = getToolPreviewLabel(project);
-
-    band.append(badge, previewLabel);
-
     // Card body
     const body = document.createElement('div');
     body.className = 'tool-showcase-body';
 
     const title = document.createElement('h3');
-    title.textContent = localized.title || project.id;
+    setProjectTitle(title, project, localized);
 
     const desc = document.createElement('p');
     desc.textContent = localized.desc || '';
@@ -290,7 +264,7 @@
     const tags = document.createElement('div');
     tags.className = 'tag-list';
     (project.tags || []).forEach((tag) => {
-      tags.appendChild(makeChip(tag));
+      tags.appendChild(document.createTextNode((tags.textContent ? ' · ' : '') + tag));
     });
 
     const foot = document.createElement('div');
@@ -323,7 +297,7 @@
 
     foot.appendChild(actions);
     body.append(title, desc, tags, foot);
-    card.append(band, body);
+    card.append(body);
     return card;
   }
 

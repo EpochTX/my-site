@@ -4,16 +4,6 @@
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const ICONS = {
-    'brand-guantian': [["circle",{"cx":"15.5","cy":"8.5","r":"5","fill":"#E9A23B","stroke":"none"}],["path",{"d":"M3 14h18M3 18h13","stroke":"#3675AE","stroke-width":"2.5"}]],
-    'brand-net-sight': [["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"5","fill":"#166D76","stroke":"none"}],["path",{"d":"M7 16V8l10 8V8","stroke":"#fff","stroke-width":"2"}],["circle",{"cx":"17","cy":"8","r":"1.5","fill":"#fff","stroke":"none"}]],
-    'brand-lucky-draw': [["path",{"d":"M4 5h16v5a2 2 0 0 0 0 4v5H4v-5a2 2 0 0 0 0-4Z","fill":"#B85D35","stroke":"none"}],["path",{"d":"M12 8v1m0 3v1m0 3v1","stroke":"#fff","stroke-width":"1.6"}]],
-    'brand-skillbench': [["path",{"d":"M4 18V11h4v7zm6 0V7h4v11zm6 0V3h4v15z","fill":"#596D96","stroke":"none"}],["path",{"d":"M3 21h18","stroke":"#596D96","stroke-width":"1.8"}]],
-    'brand-chatgpt-exporter': [["path",{"d":"M5 3h10l4 4v14H5Z","fill":"#217D66","stroke":"none"}],["path",{"d":"M14 3v5h5M8 13h8m-4-3v7m-3-3 3 3 3-3","stroke":"#fff","stroke-width":"1.6"}]],
-    'brand-internet-chaos-simulator': [["path",{"d":"M3 7h6l3 10 3-10h6","stroke":"#BC6547","stroke-width":"2.8"}],["path",{"d":"M4 19h4m8 0h4","stroke":"#BC6547","stroke-width":"1.6"}]],
-    'brand-step-keeper': [["path",{"d":"M4 19h5v-5h5V9h6","stroke":"#477A56","stroke-width":"3.2"}],["circle",{"cx":"20","cy":"5","r":"2","fill":"#477A56","stroke":"none"}]],
-    'brand-openaism': [["path",{"d":"M4 5h6v14H4zM14 5h6v14h-6z","fill":"#526A9D","stroke":"none"}],["path",{"d":"M8 9h8m-8 6h8","stroke":"#F5F4EC","stroke-width":"1.6"}]],
-    'brand-freegame-radar': [["path",{"d":"M4 7h16l-2 13H6Z","fill":"#70659D","stroke":"none"}],["path",{"d":"M3 4h18v4H3Z","fill":"#A099C6","stroke":"none"}],["path",{"d":"M9 12h6m-3-3v6","stroke":"#fff","stroke-width":"1.8"}]],
-    'brand-proxy-rulesets': [["path",{"d":"M4 12h6m0 0 7-7m-7 7 7 7","stroke":"#287C83","stroke-width":"2.5"}],["circle",{"cx":"4","cy":"12","r":"2","fill":"#287C83","stroke":"none"}],["circle",{"cx":"19","cy":"5","r":"2.5","fill":"#287C83","stroke":"none"}],["circle",{"cx":"19","cy":"19","r":"2.5","fill":"#287C83","stroke":"none"}]],
     'mail': [
       ['rect', { x: '2', y: '4', width: '20', height: '16', rx: '2' }],
       ['path', { d: 'm22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7' }],

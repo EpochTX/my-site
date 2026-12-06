@@ -76,40 +76,26 @@
       link.rel = 'noopener noreferrer';
     }
 
-    const head = document.createElement('div');
-    head.className = 'featured-card-head';
-
-    const badge = document.createElement('span');
-    badge.className = `art-badge project-mark tone-${project.tone || 'teal'}`;
-    const icon = createIcon(project.icon, 20);
-    if (icon) badge.appendChild(icon);
-
+    const title = document.createElement('h3');
+    title.className = 'featured-card-title project-row-title';
+    if (project.logo) {
+      const img = document.createElement('img');
+      img.className = 'project-native-logo';
+      img.src = project.logo;
+      img.alt = '';
+      img.width = 24;
+      img.height = 24;
+      title.appendChild(img);
+    }
+    title.appendChild(document.createTextNode(localized.title || project.id));
+    const desc = document.createElement('p');
+    desc.className = 'featured-card-desc';
+    desc.textContent = localized.desc || '';
     const arrow = document.createElement('span');
     arrow.className = 'featured-card-arrow';
     arrow.setAttribute('aria-hidden', 'true');
     arrow.textContent = project.external ? '↗' : '→';
-
-    head.append(badge, arrow);
-
-    const title = document.createElement('h3');
-    title.className = 'featured-card-title';
-    title.textContent = localized.title || project.id;
-
-    const desc = document.createElement('p');
-    desc.className = 'featured-card-desc';
-    desc.textContent = localized.desc || '';
-
-    const foot = document.createElement('div');
-    foot.className = 'featured-card-foot';
-
-    const kind = document.createElement('span');
-    kind.textContent = localized.kind || '';
-
-    const cta = document.createElement('span');
-    cta.textContent = localized.cta || t('actions.open');
-
-    foot.append(kind, cta);
-    link.append(head, title, desc, foot);
+    link.append(title, desc, arrow);
     return link;
   }
 

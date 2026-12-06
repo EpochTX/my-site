@@ -114,12 +114,6 @@
       </div>
 
       <h1 class="profile-name">EpochTX</h1>
-      <p class="profile-tagline" data-i18n="home.profile.tagline">个人项目、代码和日常</p>
-
-      <div class="profile-tags">
-        <span>AI Workflow</span>
-        <span>Web development</span>
-      </div>
 
       <div class="profile-links" id="home-profile-links">
         <a href="mailto:admin@epochtxhub.com" aria-label="发送邮件给 EpochTX">
@@ -136,16 +130,7 @@
         </a>
       </div>
 
-      <a class="profile-cta" href="#projects">
-        <span data-i18n="home.profile.cta">看看我的项目</span>
-        <span aria-hidden="true">↗︎</span>
-      </a>
-
       <div class="profile-dock">
-        <span class="profile-status">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span data-i18n="home.profile.status">个人网站</span>
-        </span>
         <div class="profile-dock-links">
           <a href="tools.html">
             <span data-i18n="home.profile.toolbox">工具箱</span>
@@ -157,8 +142,6 @@
           </a>
         </div>
       </div>
-
-      <p class="profile-foot" data-i18n="home.profile.foot">epochtxhub.com</p>
     </aside>
 
     <div class="home-main">
@@ -186,7 +169,7 @@
               aria-selected="false"
               tabindex="-1"
               data-i18n="home.tab.projects"
-            >项目与工具</button>
+            >项目</button>
             <button
               type="button"
               class="home-tab"
@@ -197,7 +180,7 @@
               aria-selected="false"
               tabindex="-1"
               data-i18n="home.tab.experience"
-            >历程</button>
+            >记录</button>
             <button
               type="button"
               class="home-tab"
@@ -208,7 +191,7 @@
               aria-selected="false"
               tabindex="-1"
               data-i18n="home.tab.life"
-            >Life · 生活</button>
+            >相册</button>
             <button
               type="button"
               class="home-tab"
@@ -251,61 +234,18 @@
                 <span aria-hidden="true">→</span>
               </a>
             </div>
-            <p class="about-greeting" data-i18n="home.about.hello">你好，我是 EpochTX</p>
-            <p class="about-lead" data-i18n="home.about.intro">平时喜欢折腾网页、网络和 AI 工具。写得比较多的是 TypeScript、JavaScript 和 Python。</p>
-            <p class="about-body" data-i18n="home.about.intro2">这里放着我做过的项目，比如天气对比、IP 查询和浏览器脚本。源码能公开的都可以在 GitHub 找到，偶尔也会放些生活照片。</p>
-            <div class="about-note">
-              <i data-icon="send" data-icon-size="17"></i>
-              <span>
-                <span data-i18n="home.about.note">有问题或建议，可以给我发邮件。</span>
-                <a href="mailto:admin@epochtxhub.com" data-i18n="home.about.noteCta" style="color:var(--accent-ink);font-weight:600;margin-left:6px">发封邮件</a>
-              </span>
-            </div>
+            <p class="about-lead" data-i18n="home.about.intro">平时写一些网页工具和脚本，代码在 GitHub。</p>
           </section>
 
           <section class="glass-panel view-panel">
             <div class="section-head">
-              <h2 data-i18n="home.featured.eyebrow">近期项目</h2>
+              <h2 data-i18n="home.featured.eyebrow">项目</h2>
               <a href="projects.html">
                 <span data-i18n="home.featured.all">全部项目</span>
                 <span aria-hidden="true">↗︎</span>
               </a>
             </div>
-            <p class="album-intro" data-i18n="home.featured.title">天气、网络查询、抽签和开发工具。</p>
             <div class="featured-grid" id="home-featured-grid"></div>
-          </section>
-
-          <section class="glass-panel view-panel">
-            <div class="section-head">
-              <h2 data-i18n="home.focus.eyebrow">常用技术</h2>
-            </div>
-            <div class="focus-chips" id="home-focus-chips">
-              <span>AI 工作流</span>
-              <span>Web 开发</span>
-              <span>网页工具</span>
-              <span>浏览器脚本与开源</span>
-            </div>
-          </section>
-
-          <section class="glass-panel view-panel now-panel">
-            <div class="section-head">
-              <h2 data-i18n="home.now.eyebrow">最近在做</h2>
-            </div>
-            <p data-i18n="home.now.desc">最近在改这个网站的界面，也在维护 IP 查询和 GitHub 上的几个项目。</p>
-            <div class="quick-links-row">
-              <a href="#projects">
-                <span data-i18n="home.now.ctaProjects">浏览全部项目</span>
-                <span aria-hidden="true">↗︎</span>
-              </a>
-              <a href="tools.html">
-                <span data-i18n="home.now.ctaTools">打开工具箱</span>
-                <span aria-hidden="true">↗︎</span>
-              </a>
-              <a href="#life">
-                <span data-i18n="home.now.ctaLife">看看生活相册</span>
-                <span aria-hidden="true">↗︎</span>
-              </a>
-            </div>
           </section>
         </div>
 
@@ -320,13 +260,12 @@
         >
           <section class="glass-panel view-panel">
             <div class="section-head">
-              <h2 data-i18n="projects.eyebrow">项目与开源</h2>
+              <h2 data-i18n="projects.eyebrow">项目</h2>
               <a href="projects.html">
                 <span data-i18n="home.featured.all">全部项目</span>
                 <span aria-hidden="true">↗︎</span>
               </a>
             </div>
-            <p class="album-intro" data-i18n="projects.desc">这里列出了我做的网页工具和 GitHub 公开项目。</p>
             <div class="featured-grid" id="home-projects-grid"></div>
             <div class="quick-links-row">
               <a href="projects.html">
@@ -352,10 +291,8 @@
         >
           <section class="glass-panel view-panel">
             <div class="section-head">
-              <h2 data-i18n="home.journey.eyebrow">历程</h2>
+              <h2 data-i18n="home.journey.eyebrow">记录</h2>
             </div>
-            <h3 class="about-greeting" data-i18n="home.journey.title">项目记录</h3>
-            <p class="album-intro" data-i18n="home.journey.desc">这个网站和几个项目的开发记录。</p>
             <div class="timeline-list" id="home-timeline-list"></div>
           </section>
         </div>
@@ -373,11 +310,10 @@
             <div class="section-head">
               <h2 data-i18n="home.life.eyebrow">相册</h2>
               <a href="life.html">
-                <span data-i18n="home.life.openFull">打开独立相册</span>
+                <span data-i18n="home.life.openFull">全部照片</span>
                 <span aria-hidden="true">↗︎</span>
               </a>
             </div>
-            <p class="album-intro" data-i18n="home.life.desc">随手拍的照片。</p>
             <div id="home-life-album"></div>
           </section>
         </div>
@@ -395,9 +331,7 @@
             <div class="section-head">
               <h2 data-i18n="home.about.eyebrow">关于我</h2>
             </div>
-            <h3 class="about-greeting" data-i18n="home.about.hello">你好，我是 EpochTX</h3>
-            <p class="about-lead" data-i18n="home.about.intro">平时喜欢折腾网页、网络和 AI 工具。写得比较多的是 TypeScript、JavaScript 和 Python。</p>
-            <p class="about-body" data-i18n="home.about.intro2">这里放着我做过的项目，比如天气对比、IP 查询和浏览器脚本。源码能公开的都可以在 GitHub 找到，偶尔也会放些生活照片。</p>
+            <p class="about-lead" data-i18n="home.about.intro">平时写一些网页工具和脚本，代码在 GitHub。</p>
           </section>
 
           <section class="glass-panel view-panel">
@@ -416,9 +350,8 @@
 
           <section class="glass-panel view-panel">
             <div class="section-head">
-              <h2 data-i18n="home.contact.eyebrow">联系与链接</h2>
+              <h2 data-i18n="home.contact.eyebrow">联系方式</h2>
             </div>
-            <p class="album-intro" data-i18n="home.contact.desc">可以通过邮件、GitHub 或常用社交主页找到我。</p>
             <div class="contact-grid" id="home-contact-grid"></div>
           </section>
         </div>

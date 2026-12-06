@@ -131,6 +131,7 @@
   const projects = [
     {
       id: 'guantian',
+      logo: 'assets/project-logos/guantian.svg',
       category: 'web',
       featured: true,
       isTool: true,
@@ -143,7 +144,7 @@
       zh: {
         kind: '天气对比',
         title: '观天',
-        desc: '把不同来源的天气预报放在同一页，方便对比。',
+        desc: '对比多个天气预报来源。',
         cta: '打开观天'
       },
       en: {
@@ -167,7 +168,7 @@
       zh: {
         kind: '网络工具',
         title: 'NET SIGHT · IP 查询',
-        desc: '查直连和代理出口 IP，也可以查域名 DNS、ASN 和 IP 所在地。',
+        desc: '查 IP、DNS、ASN 和 IP 归属地。',
         cta: '打开查询'
       },
       en: {
@@ -191,7 +192,7 @@
       zh: {
         kind: '日常工具',
         title: '幸运抽签站',
-        desc: '从名单里抽人、随机选数字，或按权重抽签。记录保存在浏览器。',
+        desc: '名单、数字、是非和权重随机抽签。',
         cta: '开始抽签'
       },
       en: {
@@ -203,6 +204,7 @@
     },
     {
       id: 'skillbench',
+      logo: 'assets/project-logos/skillbench.svg',
       category: 'ai',
       featured: true,
       isTool: false,
@@ -217,7 +219,7 @@
       zh: {
         kind: 'AI · 开发工具',
         title: 'SkillBench',
-        desc: '检查和测试 AI Agent Skills 与指令文件，查看不同 Agent 的兼容性。',
+        desc: 'Agent Skills 测试与兼容性检查。',
         cta: '查看仓库'
       },
       en: {
@@ -242,7 +244,7 @@
       zh: {
         kind: 'AI · 浏览器脚本',
         title: 'ChatGPT Exporter',
-        desc: '批量导出 ChatGPT 聊天记录，支持归档、Team / Enterprise 和 Projects，可选 JSON、Markdown 或 HTML 格式，打包为 ZIP。',
+        desc: '批量导出 ChatGPT 对话为 JSON、Markdown 或 HTML。',
         cta: '查看脚本'
       },
       en: {
@@ -254,6 +256,7 @@
     },
     {
       id: 'internet-chaos-simulator',
+      logo: 'assets/project-logos/internet-chaos-simulator.svg',
       category: 'web',
       featured: false,
       isTool: true,
@@ -267,7 +270,7 @@
       zh: {
         kind: 'Web 实验室',
         title: 'Internet Chaos Simulator',
-        desc: '用 Service Worker 模拟延迟、丢包、限速、DNS 故障和 HTTP 错误，测试网页在弱网下的表现。',
+        desc: '模拟延迟、丢包、限速和网络故障。',
         cta: '打开实验室'
       },
       en: {
@@ -279,6 +282,7 @@
     },
     {
       id: 'step-keeper',
+      logo: 'assets/project-logos/step-keeper.svg',
       category: 'web',
       featured: false,
       isTool: true,
@@ -292,7 +296,7 @@
       zh: {
         kind: 'Web 应用',
         title: 'Step Keeper',
-        desc: 'Zepp Life 步数设置页面，可选择步数区间并确认提交。',
+        desc: 'Zepp Life 步数设置。',
         cta: '打开应用'
       },
       en: {
@@ -317,7 +321,7 @@
       zh: {
         kind: 'AI · 浏览器脚本',
         title: 'OpenAIsm',
-        desc: '油猴脚本，用来对比 ChatGPT 请求的模型和返回的模型标签，也能快捷切换 ChatGPT 与 Gemini。',
+        desc: '查看 ChatGPT 请求和返回的模型标签，支持切换 Gemini。',
         cta: '查看脚本'
       },
       en: {
@@ -342,7 +346,7 @@
       zh: {
         kind: '自动化脚本',
         title: 'FreeGame Radar',
-        desc: '定时检查 Epic 和 Steam 的免费游戏，用 GitHub Actions 运行，支持 Bark 和 ntfy 通知。',
+        desc: '追踪 Epic、Steam 免费游戏，支持 Bark 和 ntfy 通知。',
         cta: '查看仓库'
       },
       en: {
@@ -367,7 +371,7 @@
       zh: {
         kind: '分流规则',
         title: '跨平台分流规则',
-        desc: 'Surge、Loon、Shadowrocket、Mihomo 和 Quantumult X 的分流规则，包含 AI 服务、Agent 和香港银行。',
+        desc: 'Surge、Loon、Shadowrocket、Mihomo、Quantumult X 分流规则。',
         cta: '查看规则'
       },
       en: {
@@ -480,7 +484,7 @@
       'nav.life': '生活',
       'nav.about': '关于',
       'nav.contact': '联系',
-      'nav.menuProjects': '项目与工具',
+      'nav.menuProjects': '项目',
       'nav.allProjects': '全部项目',
       'nav.toolDirectory': '工具目录',
 
@@ -510,9 +514,9 @@
       'meta.home.title': 'EpochTX | 个人主页',
       'meta.home.description': 'EpochTX 的个人主页。这里有我做的网页工具、开源项目和生活照片。',
       'meta.projects.title': '项目目录 | EpochTX',
-      'meta.projects.description': 'EpochTX 的公开项目与开源作品目录：观天天气、NET SIGHT IP 查询、SkillBench、ChatGPT Exporter、Internet Chaos Simulator 等。',
+      'meta.projects.description': 'EpochTX 的公开项目作品目录：观天天气、NET SIGHT IP 查询、SkillBench、ChatGPT Exporter、Internet Chaos Simulator 等。',
       'meta.tools.title': '实用工具箱 | EpochTX',
-      'meta.tools.description': 'EpochTX 维护的在线工具与浏览器实用组件，包括观天多源天气、NET SIGHT IP 查询、幸运抽签站与弱网实验室。',
+      'meta.tools.description': 'EpochTX 维护的工具与浏览器实用组件，包括观天多源天气、NET SIGHT IP 查询、幸运抽签站与弱网实验室。',
       'meta.life.title': '相册 | EpochTX',
       'meta.life.description': 'EpochTX 的日常照片。',
       'meta.ip.title': 'NET SIGHT · IP 查询 | EpochTX',
@@ -524,26 +528,26 @@
 
       // Homepage
       'home.profile.tagline': '个人项目、代码和日常',
-      'home.profile.cta': '看看我的项目',
+      'home.profile.cta': '看看项目',
       'home.profile.status': '个人网站',
       'home.profile.toolbox': '工具箱',
       'home.profile.foot': 'epochtxhub.com',
 
       'home.tab.tablistAria': '主页内容切换',
       'home.tab.home': '主页',
-      'home.tab.projects': '项目与工具',
-      'home.tab.experience': '历程',
-      'home.tab.life': 'Life · 生活',
+      'home.tab.projects': '项目',
+      'home.tab.experience': '记录',
+      'home.tab.life': '相册',
       'home.tab.about': '关于',
 
       'home.about.eyebrow': '关于我',
       'home.about.hello': '你好，我是 EpochTX',
-      'home.about.intro': '平时喜欢折腾网页、网络和 AI 工具。写得比较多的是 TypeScript、JavaScript 和 Python。',
-      'home.about.intro2': '这里放着我做过的项目，比如天气对比、IP 查询和浏览器脚本。源码能公开的都可以在 GitHub 找到，偶尔也会放些生活照片。',
+      'home.about.intro': '平时写一些网页工具和脚本，代码在 GitHub。',
+      'home.about.intro2': '',
       'home.about.note': '有问题或建议，可以给我发邮件。',
       'home.about.noteCta': '发封邮件',
 
-      'home.featured.eyebrow': '近期项目',
+      'home.featured.eyebrow': '项目',
       'home.featured.title': '天气、网络查询、抽签和开发工具。',
       'home.featured.all': '全部项目',
       'home.featured.moreLabel': '更多开源项目',
@@ -563,24 +567,24 @@
       'home.now.ctaTools': '打开工具箱',
       'home.now.ctaLife': '看看生活相册',
 
-      'home.journey.eyebrow': '历程',
-      'home.journey.title': '项目记录',
+      'home.journey.eyebrow': '记录',
+      'home.journey.title': '记录',
       'home.journey.desc': '这个网站和几个项目的开发记录。',
 
       'home.life.eyebrow': '相册',
       'home.life.title': '日常照片',
       'home.life.desc': '随手拍的照片。',
-      'home.life.openFull': '打开独立相册',
+      'home.life.openFull': '全部照片',
       'home.life.empty': '暂无照片',
       'home.life.placeholder': '待添加照片',
 
-      'home.contact.eyebrow': '联系与链接',
+      'home.contact.eyebrow': '联系方式',
       'home.contact.title': '联系方式',
       'home.contact.desc': '可以通过邮件、GitHub 或常用社交主页找到我。',
 
       // Projects page
-      'projects.eyebrow': '项目与开源',
-      'projects.title': '我的项目',
+      'projects.eyebrow': '项目',
+      'projects.title': '项目',
       'projects.desc': '这里列出了我做的网页工具和 GitHub 公开项目。',
       'projects.filter.aria': '按分类筛选项目',
       'projects.filter.all': '全部',
@@ -599,12 +603,12 @@
 
       // Tools page
       'tools.eyebrow': '工具箱',
-      'tools.title': '在线工具',
+      'tools.title': '工具',
       'tools.desc': '查 IP、对比天气、抽签、测试弱网，还有几个浏览器脚本。',
-      'tools.builtin.eyebrow': '站内直达',
-      'tools.builtin.title': '内置网页工具',
+      'tools.builtin.eyebrow': '',
+      'tools.builtin.title': '站内工具',
       'tools.builtin.desc': '这些工具可以直接在本站打开。',
-      'tools.external.eyebrow': '在线与脚本',
+      'tools.external.eyebrow': '',
       'tools.external.title': '其他工具',
       'tools.external.desc': '独立部署的 Web 应用、浏览器油猴脚本以及跨平台网络分流规则。',
       'tools.badge.builtin': '站内',
@@ -786,7 +790,7 @@
       'notFound.eyebrow': '404 / NOT FOUND',
       'notFound.code': '404',
       'notFound.title': '页面不存在',
-      'notFound.desc': '你访问的地址不存在，或者旧链接已经迁移。可以从下面回到首页，或直接打开项目与工具。',
+      'notFound.desc': '你访问的地址不存在，或者旧链接已经迁移。可以从下面回到首页，或直接打开项目。',
       'notFound.ctaHome': '返回首页',
       'notFound.ctaProjects': '项目目录',
       'notFound.ctaTools': '工具箱',
@@ -895,18 +899,18 @@
       'home.tab.tablistAria': 'Homepage sections',
       'home.tab.home': 'Home',
       'home.tab.projects': 'Projects',
-      'home.tab.experience': 'Journey',
-      'home.tab.life': 'Life',
+      'home.tab.experience': 'Notes',
+      'home.tab.life': 'Photos',
       'home.tab.about': 'About',
 
       'home.about.eyebrow': 'ABOUT',
       'home.about.hello': "Hi, I'm EpochTX.",
-      'home.about.intro': 'I like working on websites, networking and AI tools. Most of my code is in TypeScript, JavaScript or Python.',
-      'home.about.intro2': 'I keep my weather and IP tools, browser scripts and other projects here. Public source code is on GitHub. I also post photos occasionally.',
+      'home.about.intro': 'I write web tools and scripts. The code is on GitHub.',
+      'home.about.intro2': '',
       'home.about.note': 'Questions or suggestions? Email me.',
       'home.about.noteCta': 'Send an email',
 
-      'home.featured.eyebrow': 'FEATURED WORK',
+      'home.featured.eyebrow': 'Projects',
       'home.featured.title': 'Weather, IP lookup, random draws and developer tools.',
       'home.featured.all': 'View all projects',
       'home.featured.moreLabel': 'More on GitHub',
@@ -942,8 +946,8 @@
       'home.contact.desc': 'Find me by email, on GitHub, or across the links below.',
 
       // Projects page
-      'projects.eyebrow': 'PROJECTS & OPEN SOURCE',
-      'projects.title': 'My projects',
+      'projects.eyebrow': 'Projects',
+      'projects.title': 'Projects',
       'projects.desc': 'Web tools and public GitHub repositories.',
       'projects.filter.aria': 'Filter projects by category',
       'projects.filter.all': 'All',
@@ -962,7 +966,7 @@
 
       // Tools page
       'tools.eyebrow': 'TOOLBOX',
-      'tools.title': 'Online tools',
+      'tools.title': 'Tools',
       'tools.desc': 'IP lookup, weather comparison, random draws, network testing and browser scripts.',
       'tools.builtin.eyebrow': 'ON THIS SITE',
       'tools.builtin.title': 'Built-in web tools',

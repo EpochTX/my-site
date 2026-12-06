@@ -1431,6 +1431,5 @@ kbd,
   }
 }
 
-/* Project identity: flat, solid marks; keep glass on the surrounding cards. */
-.art-badge.project-mark { background: #f5f5f1; border: 1px solid rgba(110,115,125,.19); box-shadow: none; border-radius: 11px; }
-.art-badge.project-mark svg { width: 28px; height: 28px; }
+.project-row-title { display: flex; align-items: center; gap: 9px; }
+.project-native-logo { width: 24px; height: 24px; object-fit: contain; flex: 0 0 24px; }
