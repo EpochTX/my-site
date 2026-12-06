@@ -1,0 +1,84 @@
+/* Shared liquid surfaces. Optical tabs retain their existing WebGL renderer. */
+:root[data-theme="light"] {
+  --lg-face: linear-gradient(155deg,rgba(255,255,255,.56),rgba(255,255,255,.14) 49%,rgba(255,255,255,.26));
+  --lg-small: linear-gradient(150deg,rgba(255,255,255,.64),rgba(255,255,255,.19));
+  --lg-nav: linear-gradient(155deg,rgba(255,255,255,.65),rgba(255,255,255,.27));
+  --lg-hover: linear-gradient(155deg,rgba(255,255,255,.78),rgba(255,255,255,.36));
+  --lg-rim: rgba(255,255,255,.8);
+  --lg-edge: inset 0 1px 1px rgba(255,255,255,.94),inset 1px 0 1px rgba(255,255,255,.45),inset -1px -2px 3px rgba(69,91,110,.12),0 6px 20px rgba(44,65,86,.075);
+  --lg-lift: 0 12px 32px rgba(44,65,86,.13),inset 0 1px 2px rgba(255,255,255,.96);
+  --lg-solid: #eef3f6;
+  --bg-gradient: radial-gradient(ellipse at 12% 5%,#f9fbfc,transparent 55%),radial-gradient(ellipse at 84% 26%,#c9dee5,transparent 53%),radial-gradient(ellipse at 23% 80%,#cbded4,transparent 55%),#e6ecf0;
+}
+:root[data-theme="dark"] {
+  --lg-face: linear-gradient(155deg,rgba(217,237,255,.15),rgba(187,218,246,.025) 52%,rgba(184,217,246,.07));
+  --lg-small: linear-gradient(150deg,rgba(217,237,255,.19),rgba(187,218,246,.045));
+  --lg-nav: linear-gradient(155deg,rgba(214,235,255,.19),rgba(184,216,243,.055));
+  --lg-hover: linear-gradient(155deg,rgba(223,240,255,.25),rgba(185,219,248,.09));
+  --lg-rim: rgba(222,239,255,.23);
+  --lg-edge: inset 0 1px 1px rgba(235,247,255,.31),inset 1px 0 1px rgba(224,240,255,.12),inset -1px -2px 3px rgba(0,0,0,.3),0 6px 22px rgba(0,0,0,.21);
+  --lg-lift: 0 12px 34px rgba(0,0,0,.34),inset 0 1px 2px rgba(237,249,255,.37);
+  --lg-solid: #212a32;
+  --bg-gradient: radial-gradient(ellipse at 12% 5%,#283744,transparent 55%),radial-gradient(ellipse at 85% 24%,#183b42,transparent 55%),radial-gradient(ellipse at 22% 85%,#233b35,transparent 55%),#11171e;
+}
+:root { --lg-blur: blur(13px) saturate(135%); --lg-nav-blur: blur(24px) saturate(150%); }
+.ambient-orb { filter:blur(65px); }
+:is(.glass-panel,.glass-card-sub,.featured-card,.catalog-card,.tool-showcase-card,.contact-card,.photo-card,.album-placeholder,.query-result-card,.ip-card,.draw-stat,.draw-result-box,.weight-preview,.error-card),
+#netdiag :is(.nd-card,.nd-public-card) {
+  background:var(--lg-face); border:1px solid var(--lg-rim);
+  box-shadow:var(--lg-edge); border-radius:20px;
+}
+:is(.glass-panel,.catalog-card,.tool-showcase-card,.query-result-card,.ip-card),#netdiag .nd-card {
+  -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
+}
+/* Nested surfaces use a clear lens finish without allocating more blur layers. */
+:is(.featured-card,.contact-card,.photo-card,.draw-stat,.draw-result-box,.weight-preview,.glass-card-sub) {
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+:is(.glass-nav,.site-header-inner,.home-nav,.mobile-drawer,.mode-tabs,.toast,.lightbox-dialog) {
+  background:var(--lg-nav);border:1px solid var(--lg-rim);box-shadow:var(--lg-edge);
+  -webkit-backdrop-filter:var(--lg-nav-blur);backdrop-filter:var(--lg-nav-blur);
+}
+.site-footer { background:var(--lg-face);border:1px solid var(--lg-rim);box-shadow:var(--lg-edge);border-radius:22px;padding:14px 18px; }
+.home-main .site-footer { padding:14px 18px; }
+.featured-grid,.catalog-grid,.tools-grid {gap:12px;}
+.featured-card,.catalog-card,.tool-showcase-card {padding:16px 18px;border-radius:18px;}
+.featured-card:last-child,.catalog-card:last-child,.tool-showcase-card:last-child {border-bottom:1px solid var(--lg-rim);}
+.tool-showcase-body {padding:0;}
+:is(.featured-card,.catalog-card,.tool-showcase-card,.contact-card,.photo-card):hover {background:var(--lg-hover);box-shadow:var(--lg-lift);}
+:is(.profile-links a,.profile-dock a,.quick-links-row a,.focus-chips>span,.profile-tags>span,.footer-links a,.back-to-top,.icon-btn,.lang-switch,.filter-pill,.quick-chip,.btn-secondary,.btn-ghost,.check-pill,.history-chip,.lightbox-close,.lightbox-prev,.lightbox-next),
+#netdiag :is(.nd-link,.nd-actions button,#nd-theme) {
+  background:var(--lg-small);border:1px solid var(--lg-rim);box-shadow:var(--lg-edge);border-radius:999px;
+}
+.profile-links a {border-radius:13px;}
+.profile-links {gap:8px;}
+.footer-links a {padding:5px 10px;}
+.catalog-card-actions .btn {background:var(--lg-small);border:1px solid var(--lg-rim);box-shadow:var(--lg-edge);padding:5px 12px;min-height:34px;color:var(--ink-primary);}
+:is(.btn-secondary,.btn-ghost,.quick-chip,.filter-pill,.icon-btn,.back-to-top,.profile-links a,.profile-dock a,.quick-links-row a,.footer-links a):hover,
+#netdiag :is(.nd-link,.nd-actions button):hover {background:var(--lg-hover);box-shadow:var(--lg-lift);}
+:is(.site-nav a[aria-current="page"],.lang-option[aria-pressed="true"],.filter-pill.is-active,.check-pill:has(input:checked)) {background:var(--lg-hover);border-color:var(--accent-border);box-shadow:var(--lg-edge);}
+.liquid-tab-lens {background:var(--lg-hover);border-color:var(--lg-rim);box-shadow:var(--lg-edge);}
+:is(.field-input,.field-textarea,.glass-inset,.ip-kv-item,.map-box),
+#netdiag :is(.nd-input,.nd-raw) {background:var(--lg-small);border:1px solid var(--lg-rim);box-shadow:inset 0 1px 4px rgba(20,40,60,.09),inset 0 -1px 1px var(--lg-rim);border-radius:13px;}
+:is(.field-input,.field-textarea):focus,#netdiag .nd-input:focus {border-color:var(--focus-ring);}
+.btn-primary,.profile-cta {box-shadow:var(--glass-highlight),0 5px 15px var(--accent-shadow);border-radius:999px;}
+.profile-avatar-wrap {background:var(--lg-small);border-color:var(--lg-rim);box-shadow:var(--lg-edge);padding:5px;}
+:is(.photo-thumb-btn,.map-frame) {border-radius:14px;}
+.chip:not(.chip-success):not(.chip-warn):not(.chip-danger):not(.chip-accent) {background:var(--lg-small);border-color:var(--lg-rim);box-shadow:inset 0 1px 1px var(--lg-rim);}
+#netdiag .nd-primary-exit {background:var(--lg-nav);border-color:var(--lg-rim);}
+#netdiag .nd-disclosure {background:var(--lg-face);border:1px solid var(--lg-rim);border-radius:15px;padding:10px 13px;}
+/* Keep semantic colors and readable text; no decorative distortion on data. */
+@media(max-width:640px) {
+  :root {--lg-blur:blur(8px) saturate(125%);--lg-nav-blur:blur(18px) saturate(135%);}
+  .featured-card,.catalog-card,.tool-showcase-card {padding:14px 12px;}
+  .site-footer,.home-main .site-footer {padding:14px;}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  :is(.glass-panel,.glass-nav,.site-header-inner,.home-nav,.mobile-drawer,.mode-tabs,.catalog-card,.tool-showcase-card,.toast,.lightbox-dialog),#netdiag .nd-card {background:var(--lg-solid);}
+}
+@media(prefers-reduced-transparency:reduce) {
+  :is(.glass-panel,.glass-nav,.site-header-inner,.home-nav,.mobile-drawer,.mode-tabs,.catalog-card,.tool-showcase-card,.toast,.lightbox-dialog,.featured-card,.contact-card,.photo-card),#netdiag .nd-card {background:var(--lg-solid);-webkit-backdrop-filter:none;backdrop-filter:none;}
+}
+@media(forced-colors:active) {
+  :is(.glass-panel,.glass-nav,.site-header-inner,.home-nav,.catalog-card,.tool-showcase-card,.featured-card,.contact-card,.photo-card,.site-footer),#netdiag .nd-card {background:Canvas;border:1px solid CanvasText;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;}
+}
