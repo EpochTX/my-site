@@ -155,6 +155,30 @@
       }
     },
     {
+      id: 'glass-studio',
+      category: 'tool',
+      featured: false,
+      isTool: true,
+      builtIn: true,
+      icon: 'sparkles',
+      tone: 'teal',
+      url: 'liquid-glass/',
+      external: false,
+      tags: ['Liquid Glass', 'WebGL2', 'JPG Export'],
+      zh: {
+        kind: '画面工作台',
+        title: '流光工作台',
+        desc: '使用液态玻璃调光与构图、保存镜头、放映并导出 JPG。',
+        cta: '打开工作台'
+      },
+      en: {
+        kind: 'Image Studio',
+        title: 'Glass Studio',
+        desc: 'Compose, save, present, and export scenes with refractive glass controls.',
+        cta: 'Open Studio'
+      }
+    },
+    {
       id: 'net-sight',
       category: 'tool',
       featured: true,
