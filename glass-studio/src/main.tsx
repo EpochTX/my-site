@@ -128,8 +128,8 @@ function GlassLab({ frame, onChange, onReset, onExport, onPresent }: { frame: Fr
   const [frost, setFrost] = useState(false)
   const scene = scenes[frame.scene]
   const h = glassH
-  const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }
-  const stack = { display: 'grid', gap: 18, minWidth: 0 }
+  const row: CSSProperties = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }
+  const stack: CSSProperties = { display: 'grid', gap: 18, minWidth: 0 }
   return h('section', { 'aria-labelledby': 'glass-lab-title', style: { margin: '32px 0', ...stack } },
     h('div', null, h('h2', { id: 'glass-lab-title', style: { fontSize: 22, fontWeight: 650 } }, '玻璃实验台'),
       h('p', { style: { opacity: .72, marginTop: 6 } }, '在当前底图上调整真实折射、材质和交互；所有控制均可操作。')),
@@ -157,7 +157,7 @@ function GlassLab({ frame, onChange, onReset, onExport, onPresent }: { frame: Fr
         h('div', { style: row },
           h(Checkbox, { label: '按钮拖拽回弹', shape: 'circle', checked: pull, onChange: setPull, size: 'md', theme: 'dark', color: scene.color }),
           h(Checkbox, { label: '镜片静止磨砂', checked: frost, onChange: setFrost, size: 'lg', theme: 'dark', color: scene.color })),
-        h(GlassSlideToConfirm, { size: 'lg', fill: false, mirror: true, resetAfter: 1000, pendingLabel: '正在生成 JPG', successLabel: '已导出', errorLabel: '重试导出', onConfirm: async () => { await exportShot(frame); toast.success('JPG 已生成') }, onConfirmError: () => toast.error('导出失败') }, '滑动导出镜头'))))
+        h(GlassSlideToConfirm, { children: '滑动导出镜头', size: 'lg', fill: false, mirror: true, resetAfter: 1000, pendingLabel: '正在生成 JPG', successLabel: '已导出', errorLabel: '重试导出', onConfirm: async () => { await exportShot(frame); toast.success('JPG 已生成') }, onConfirmError: () => toast.error('导出失败') }))))
 
 }
 
