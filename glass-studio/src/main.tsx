@@ -1,7 +1,7 @@
 import {
   Aperture, ArrowLeft, Bookmark, Download, Focus, Image, Layers3, Maximize, Orbit, Trash2,
 } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { createElement as glassH, useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import {
@@ -15,6 +15,9 @@ import {
   captionGradient, chooseScene, exportShot, exposure, initialFrame, isScene, ratios, readShots,
   sceneIds, scenes, storageKey, tones, type Frame, type SceneId, type Shot,
 } from './studio'
+import { RangeSlider } from './components/liquid-glass/controls/RangeSlider'
+import { Switch } from './components/liquid-glass/controls/Switch'
+import { Checkbox } from './components/liquid-glass/controls/Checkbox'
 import './studio.css'
 
 type WorkspaceTab = 'scene' | 'saved'
@@ -112,6 +115,50 @@ function SavedShots({ shots, activeId, onLoad, onRemove, onClear }: {
       </div>
     </div>
   )
+}
+
+function GlassLab({ frame, onChange, onReset, onExport, onPresent }: { frame: Frame; onChange: (patch: Partial<Frame>) => void; onReset: () => void; onExport: () => Promise<void>; onPresent: () => void }) {
+
+  const [material, setMaterial] = useState('clear')
+  const [tint, setTint] = useState(18)
+  const [blur, setBlur] = useState(1)
+  const [refraction, setRefraction] = useState(37)
+  const [live, setLive] = useState(false)
+  const [pull, setPull] = useState(true)
+  const [frost, setFrost] = useState(false)
+  const scene = scenes[frame.scene]
+  const h = glassH
+  const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }
+  const stack = { display: 'grid', gap: 18, minWidth: 0 }
+  return h('section', { 'aria-labelledby': 'glass-lab-title', style: { margin: '32px 0', ...stack } },
+    h('div', null, h('h2', { id: 'glass-lab-title', style: { fontSize: 22, fontWeight: 650 } }, '玻璃实验台'),
+      h('p', { style: { opacity: .72, marginTop: 6 } }, '在当前底图上调整真实折射、材质和交互；所有控制均可操作。')),
+    h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap: 24, alignItems: 'start' } },
+      h('div', { style: { ...stack, position: 'relative', isolation: 'isolate', borderRadius: 28, padding: 22, minHeight: 310, backgroundColor: scene.background } },
+        h('img', { src: scene.src, alt: '', 'aria-hidden': true, style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'inherit', zIndex: -1 } }),
+        h(GlassCard, { material: material === 'tinted' ? 'tinted' : 'clear', tint: tint / 100, blur, live, className: material === 'tinted' ? 'bg-[#314b49] text-white' : '', style: { padding: 22 } },
+          h('p', { style: { fontSize: 12, fontWeight: 600 } }, material === 'clear' ? 'CLEAR · 透明玻璃' : 'TINTED · 染色玻璃'),
+          h('h3', { style: { fontSize: 26, fontWeight: 650, marginTop: 8 } }, frame.title),
+          h('p', { style: { marginTop: 8 } }, '染色 ' + tint + '% · 模糊 ' + blur + ' px'),
+          h('div', { style: { ...row, marginTop: 18 } },
+            h(GlassButton, { material: material === 'tinted' ? 'tinted' : 'clear', className: material === 'tinted' ? 'bg-[#a5ede5] !text-[#102523]' : '', pull, tempo: 'quick', size: 'lg', onClick: onPresent }, '放映镜头'),
+            h(GlassButton, { pull, size: 'sm', onClick: onReset }, '重置光效'))),
+        h('div', { style: row },
+          h(GlassButton, { size: 'sm', pull, 'aria-label': '降低亮度', onClick: () => onChange({ brightness: Math.max(0, frame.brightness - 10) }) }, '−10'),
+          h(GlassButton, { size: 'md', pull, onClick: () => onChange({ brightness: Math.min(100, frame.brightness + 10) }) }, '+10'),
+          h(GlassButton, { size: 'xl', pull, material: 'tinted', className: 'bg-[#a5ede5] !text-[#102523]', onClick: onExport }, '导出 JPG'))),
+      h('div', { style: { ...stack, padding: '8px 4px' } },
+        h(GlassTabs, { 'aria-label': '玻璃材质', options: [{value: 'clear', label: '透明'}, {value: 'tinted', label: '染色'}], value: material, onValueChange: setMaterial, size: 'lg', highlightClassName: 'bg-[#314b49]' }),
+        h(RangeSlider, { label: '玻璃染色', value: tint, onChange: setTint, color: scene.color, theme: 'dark', size: 'sm' }),
+        h(RangeSlider, { label: '模糊半径', value: blur, onChange: setBlur, min: 0, max: 16, step: 1, theme: 'dark', color: scene.color, size: 'md' }),
+        h(RangeSlider, { label: '镜片折射强度', value: refraction, onChange: setRefraction, min: 0, max: 70, step: 1, refraction, restFrost: frost ? 1 : 0, color: scene.color, theme: 'dark', size: 'lg' }),
+        h(RangeSlider, { label: '镜头亮度', value: frame.brightness, onChange: (brightness: number) => onChange({ brightness }), refraction, restFrost: frost ? 1 : 0, color: scene.color, theme: 'dark', size: 'xl' }),
+        h(Switch, { label: '实时玻璃背景', description: '连续刷新卡片折射', checked: live, onChange: setLive, size: 'lg', theme: 'dark', color: scene.color }),
+        h('div', { style: row },
+          h(Checkbox, { label: '按钮拖拽回弹', shape: 'circle', checked: pull, onChange: setPull, size: 'md', theme: 'dark', color: scene.color }),
+          h(Checkbox, { label: '镜片静止磨砂', checked: frost, onChange: setFrost, size: 'lg', theme: 'dark', color: scene.color })),
+        h(GlassSlideToConfirm, { size: 'lg', fill: false, mirror: true, resetAfter: 1000, pendingLabel: '正在生成 JPG', successLabel: '已导出', errorLabel: '重试导出', onConfirm: async () => { await exportShot(frame); toast.success('JPG 已生成') }, onConfirmError: () => toast.error('导出失败') }, '滑动导出镜头'))))
+
 }
 
 function App() {
@@ -370,6 +417,7 @@ function App() {
               </aside>
             </div>
 
+            <GlassLab frame={frame} onChange={changeFrame} onReset={resetLight} onExport={runExport} onPresent={() => changePresentation(true)} />
             <CompositionGuide frame={frame} onChange={changeFrame} />
             <footer className="studio-footer">
               <p>底图摄影 <a href={scene.credit} target="_blank" rel="noreferrer">{scene.photographer}</a></p>
