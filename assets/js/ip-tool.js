@@ -517,9 +517,103 @@
     return normalizeIpApiIs(data, target);
   }
 
+
+  // Net.Coffee IP intelligence. These endpoints are browser-dependent;
+  // the existing providers remain available if CORS, rate limits or schemas change.
+  async function fetchNetCoffeeJson(kind, ip) {
+    const name = 'ip.net.coffee/' + kind;
+    if (rateLimitedProviders.has(name)) throw createToolError('HTTP', name + ' HTTP 429');
+    const response = await fetchWithTimeout(
+      'https://ip.net.coffee/api/' + kind + '/' + encodeURIComponent(ip),
+      { credentials: 'omit' }, TIMEOUT_GEO_MS
+    );
+    if (response.status === 429) rateLimitedProviders.add(name);
+    if (!response.ok) throw createToolError('HTTP', name + ' HTTP ' + response.status);
+    const data = await response.json();
+    if (!data || typeof data !== 'object' || Array.isArray(data) || data.error || data.success === false) {
+      throw createToolError('API', name + ' returned invalid data');
+    }
+    return data.data && typeof data.data === 'object' && !Array.isArray(data.data) ? data.data : data;
+  }
+
+  async function detectPublicExitIp() {
+    // The address seen by this echo service is not necessarily the ChatGPT exit.
+    const response = await fetchWithTimeout('https://api64.ipify.org?format=json',
+      { credentials: 'omit' }, TIMEOUT_LOCAL_MS);
+    if (!response.ok) throw createToolError('HTTP', 'ipify HTTP ' + response.status);
+    const data = await response.json();
+    const ip = String(data && data.ip || '').trim();
+    if (!detectIpVersion(ip)) throw createToolError('API', 'Invalid public IP');
+    return ip;
+  }
+
+  function normalizeNetCoffee(geo, risk, ip) {
+    const g = geo || {};
+    const r = risk || {};
+    const location = g.location && typeof g.location === 'object' ? g.location : {};
+    const firstText = (...values) => {
+      for (const value of values) {
+        if ((typeof value === 'string' || typeof value === 'number') && String(value).trim()) return String(value).trim();
+      }
+      return '';
+    };
+    const asn = parseAsnField(g.asn ?? r.asn ?? g.as);
+    const org = firstText(g.asOrganization, r.asOrganization, g.org, g.organization, asn.org);
+    const scoreValue = toFiniteNumber(r.trust_score ?? r.trustScore);
+    const trustScore = Number.isFinite(scoreValue) && scoreValue >= 0 && scoreValue <= 100 ? scoreValue : null;
+    const riskType = firstText(r.type, r.ip_type, r.ipType).toLowerCase();
+    const flags = {};
+    for (const key of ['vpn', 'proxy', 'tor', 'datacenter', 'crawler', 'abuse']) {
+      const value = r['is_' + key] ?? r[key];
+      if (typeof value === 'boolean') flags[key] = value;
+    }
+    let riskKey = 'ip.risk.unknown';
+    if (flags.proxy === true || flags.vpn === true || flags.tor === true || ['vpn','proxy','tor'].includes(riskType)) {
+      riskKey = 'ip.risk.proxy';
+    } else if (flags.datacenter === true || ['datacenter','hosting'].includes(riskType)) {
+      riskKey = 'ip.risk.datacenter';
+    } else if (['residential','mobile','isp'].includes(riskType) && flags.proxy === false && flags.vpn === false && flags.tor === false && flags.datacenter === false) {
+      riskKey = 'ip.risk.clean';
+    }
+    const country = formatCountry(firstText(g.country, location.country, r.country), firstText(g.countryCode, g.country_code, location.country_code, r.countryCode));
+    const city = firstText(g.city, location.city, r.city);
+    if (!country && !city && !asn.asn && trustScore === null && !Object.keys(flags).length && !riskType) {
+      throw createToolError('API', 'Net.Coffee returned no recognizable IP intelligence');
+    }
+    return {
+      ip, version: detectIpVersion(ip), country,
+      region: firstText(g.region, location.region, r.region),
+      city, isp: firstText(g.isp, r.isp, org), org, asn: asn.asn,
+      route: firstText(g.route, asn.route), hostname: firstText(g.hostname, g.reverse, r.hostname),
+      timezone: firstText(g.timezone, location.timezone, r.timezone),
+      riskKey, trustScore, riskType, riskFlags: flags,
+      riskAvailable: Boolean(risk),
+      lat: toFiniteNumber(g.latitude ?? g.lat ?? location.latitude ?? location.lat ?? r.latitude ?? r.lat),
+      lon: toFiniteNumber(g.longitude ?? g.lon ?? g.lng ?? location.longitude ?? location.lon ?? r.longitude ?? r.lon),
+      source: 'ip.net.coffee (' + [geo && 'geoip', risk && 'iprisk'].filter(Boolean).join(' + ') + ')',
+      isBogon: g.is_bogon === true || r.is_bogon === true
+    };
+  }
+
+  async function fetchNetCoffee(target = '') {
+    const ip = target || await detectPublicExitIp();
+    if (!detectIpVersion(ip)) throw createToolError('INVALID_TARGET');
+    const [geo, risk] = await Promise.allSettled([
+      fetchNetCoffeeJson('geoip', ip),
+      fetchNetCoffeeJson('iprisk', ip)
+    ]);
+    if (geo.status !== 'fulfilled' && risk.status !== 'fulfilled') throw geo.reason;
+    return normalizeNetCoffee(
+      geo.status === 'fulfilled' ? geo.value : null,
+      risk.status === 'fulfilled' ? risk.value : null,
+      ip
+    );
+  }
+
   async function fetchIpInfo(target = '') {
     const cleanTarget = String(target || '').trim();
     const providers = [
+      { name: 'ip.net.coffee', run: fetchNetCoffee },
       { name: 'api.ipapi.is', run: fetchIpApiIs },
       { name: 'ipwho.is', run: fetchIpWhoIs }
     ];
@@ -717,6 +811,20 @@
     if (data.hostname) rows.push([t('ip.field.hostname'), data.hostname]);
     rows.push([t('ip.field.timezone'), data.timezone || '—']);
     rows.push([t('ip.field.risk'), t(data.riskKey || 'ip.risk.unknown')]);
+    if (data.source && data.source.startsWith('ip.net.coffee')) {
+      const en = getLang() === 'en';
+      rows.push([en ? 'Trust score (Net.Coffee)' : 'IP 信任评分（Net.Coffee）',
+        Number.isFinite(data.trustScore) ? data.trustScore + ' / 100' : (en ? 'Unavailable' : '暂不可用')]);
+      const names = {residential: ['住宅','Residential'], mobile: ['移动网络','Mobile'], hosting: ['机房','Hosting'], datacenter: ['机房','Datacenter'], vpn: ['VPN','VPN'], proxy: ['代理','Proxy'], tor: ['Tor','Tor'], isp: ['ISP','ISP']};
+      const type = names[data.riskType];
+      rows.push([en ? 'IP type' : 'IP 属性', type ? type[en ? 1 : 0] : (data.riskType || '—')]);
+      const labels = {vpn: ['VPN','VPN'], proxy: ['代理','Proxy'], tor: ['Tor','Tor'], datacenter: ['机房','Datacenter'], crawler: ['爬虫','Crawler'], abuse: ['滥用记录','Abuse']};
+      for (const key of Object.keys(labels)) {
+        const value = (data.riskFlags || {})[key];
+        rows.push([labels[key][en ? 1 : 0], value === true ? (en ? 'Detected' : '检测到') :
+          value === false ? (en ? 'Not reported' : '未报告') : (en ? 'Unknown' : '未知')]);
+      }
+    }
     rows.push([
       t('ip.field.coords'),
       hasValidCoords(data.lat, data.lon)
