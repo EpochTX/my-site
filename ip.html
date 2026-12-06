@@ -73,6 +73,7 @@
   <script src="assets/js/icons.js" defer></script>
   <script src="assets/js/shell.js?v=clear-glass" defer></script>
   <script src="assets/js/ip-tool.js?v=netcoffee-20261207" defer></script>
+  <script src="assets/js/liquid-glass.js?v=clear-glass" defer></script>
 </head>
 <body data-page="ip" data-nav="tools">
   <a class="skip-link" href="#main-content" data-i18n="a11y.skipToContent">跳到主要内容</a>
@@ -88,17 +89,37 @@
   <main id="main-content" class="page-main container">
     
 <style>
-#netdiag{--nd-bg:#fff;--nd-fg:#20252c;--nd-muted:#68727e;--nd-border:#d7dde3;--nd-soft:#eef2f5;--nd-green:#087c4c;--nd-warn:#9a610b;color:var(--nd-fg);font:inherit}
-html[data-theme="dark"] #netdiag{--nd-bg:#101419;--nd-fg:#e9edf2;--nd-muted:#9aa5b1;--nd-border:#404852;--nd-soft:#1d252d;--nd-green:#86e5b4;--nd-warn:#ffd38b}
-#netdiag .nd-nav{display:flex;gap:8px;overflow:auto;align-items:center;padding:6px 0 18px;scrollbar-width:thin}
-#netdiag button,#netdiag .nd-link{font:inherit;color:inherit;border:1px solid var(--nd-border);background:transparent;border-radius:9px;padding:8px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
-#netdiag button[aria-selected=true]{background:var(--nd-fg);color:var(--nd-bg)}
+#netdiag{--nd-bg:var(--glass-bg);--nd-fg:var(--ink-primary);--nd-muted:var(--ink-secondary);--nd-border:var(--divider);--nd-soft:var(--glass-bg-inset);--nd-green:var(--status-success-ink);--nd-warn:var(--status-warn-ink);color:var(--nd-fg);font:inherit}
+#netdiag .nd-nav{position:relative;isolation:isolate;display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:3px;overflow-x:auto;overflow-y:hidden;align-items:center;padding:5px;margin:0 0 24px;border-radius:var(--radius-pill);background:var(--liquid-nav-bg);border:1px solid var(--liquid-nav-rim);box-shadow:var(--liquid-nav-shadow);backdrop-filter:var(--liquid-nav-blur);-webkit-backdrop-filter:var(--liquid-nav-blur);scrollbar-width:none;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+#netdiag .nd-nav::-webkit-scrollbar{display:none}
+#netdiag button,#netdiag .nd-link{font:inherit;font-size:var(--text-sm);font-weight:550;color:var(--liquid-action-ink);border:1px solid var(--liquid-action-rim);background:var(--liquid-action-bg);box-shadow:var(--liquid-action-shine);border-radius:var(--radius-pill);padding:9px 14px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background 180ms ease,transform 180ms ease,box-shadow 180ms ease;min-height:38px}
+#netdiag button:not(:disabled):active,#netdiag .nd-link:active{transform:scale(.97)}
+#netdiag button:focus-visible,#netdiag .nd-link:focus-visible,#netdiag .nd-input:focus-visible,#nd-manual:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+#netdiag .nd-nav .mode-tab{position:relative;flex:0 0 auto;min-width:0;min-height:40px;width:auto;padding:0 14px;border:1px solid transparent;background:transparent;box-shadow:none;color:var(--ink-secondary);font-size:var(--text-sm);font-weight:550;transform:none}
+#netdiag .nd-nav .mode-tab[aria-selected=true]{background:var(--tab-active-bg);border-color:var(--tab-active-border);color:var(--tab-active-ink);box-shadow:var(--tab-active-shadow);font-weight:650}
+#netdiag .nd-nav.has-liquid-selection>.mode-tab[aria-selected=true]{background:transparent;border-color:transparent;box-shadow:none}
+#netdiag .nd-nav.has-refracting-tabs>.mode-tab{-webkit-text-fill-color:transparent}
+#netdiag .nd-nav .liquid-tab-optics{max-width:none}
+#netdiag .nd-nav #nd-theme{flex:0 0 auto;margin-left:3px;min-height:36px}
 #netdiag button:disabled{opacity:.5;cursor:wait}
 #netdiag h1{font-size:clamp(24px,4vw,36px);line-height:1.25;margin:8px 0 10px;letter-spacing:-.025em}
 #netdiag p{color:var(--nd-muted);line-height:1.65;margin:0 0 12px}
 #netdiag .nd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
 #netdiag .nd-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-#netdiag .nd-card{min-width:0;background:var(--nd-bg);border:1px solid var(--nd-border);border-radius:15px;padding:19px;box-shadow:none}
+#netdiag .nd-card{min-width:0;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-xl);padding:21px;box-shadow:var(--glass-highlight),var(--glass-shadow);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur)}
+#netdiag .nd-cardhead button,#netdiag .nd-cardhead .nd-link{padding:6px 12px;min-height:32px;font-size:var(--text-xs)}
+#netdiag .nd-actions #nd-refresh,#netdiag .nd-actions #nd-manual-run{border-color:var(--accent-border);background:var(--accent-soft);color:var(--accent-ink)}
+#netdiag .nd-card h2{letter-spacing:.025em}
+#netdiag .nd-meter{box-shadow:inset 0 1px 2px rgba(0,0,0,.14)}
+#netdiag .nd-meter i{box-shadow:var(--glass-shadow-sm);border:1px solid var(--glass-border-strong)}
+#netdiag .nd-row>span:first-child{max-width:52%}
+#netdiag .nd-raw{border:1px solid var(--divider)}
+#netdiag .nd-table tbody tr:hover{background:var(--glass-bg-sub)}
+#netdiag .nd-input,#netdiag #nd-manual{background:var(--glass-bg-inset)!important;border:1px solid var(--glass-border-strong)!important;border-radius:var(--radius-lg)!important;box-shadow:var(--glass-highlight);color:var(--ink-primary)!important;min-height:42px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#netdiag .nd-nav,#netdiag .nd-card{background:var(--glass-fallback)}}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){#netdiag .nd-nav,#netdiag .nd-card{background:var(--glass-fallback)}#netdiag .nd-nav.has-refracting-tabs>.mode-tab{-webkit-text-fill-color:currentColor}}
+@media(prefers-reduced-motion:reduce){#netdiag button,#netdiag .nd-link{transition:none}}
+
 #netdiag h2{font-size:14px;font-weight:650;color:var(--nd-muted);margin:0 0 15px;letter-spacing:.035em}
 #netdiag .nd-ip{font-size:clamp(20px,3.5vw,28px);font-weight:700;overflow-wrap:anywhere;margin:0 0 8px;font-variant-numeric:tabular-nums}
 #netdiag .nd-meta{font-size:13px;color:var(--nd-muted);overflow-wrap:anywhere}
@@ -126,13 +147,13 @@ html[data-theme="dark"] #netdiag{--nd-bg:#101419;--nd-fg:#e9edf2;--nd-muted:#9aa
 @media(max-width:700px){#netdiag .nd-grid,#netdiag .nd-details{grid-template-columns:1fr;gap:13px}#netdiag .nd-card{padding:20px}#netdiag .nd-grid{margin:18px 0 13px}}
 </style>
 <section id="netdiag" aria-label="网络诊断">
-<nav class="nd-nav" aria-label="网络诊断工具">
-<button type="button" id="nd-tab-split" data-nd-tab="split" aria-selected="false">分流</button><button type="button" id="nd-tab-gpt" data-nd-tab="gpt" aria-selected="true">GPT</button><button type="button" id="nd-tab-claude" data-nd-tab="claude" aria-selected="false">Claude</button><button type="button" id="nd-tab-query" data-nd-tab="query" aria-selected="false">IP 查询</button><button type="button" id="nd-tab-deep" data-nd-tab="deep" aria-selected="false">深度查询</button><button type="button" id="nd-tab-dns" data-nd-tab="dns" aria-selected="false">DNS</button><button type="button" id="nd-tab-rtc" data-nd-tab="rtc" aria-selected="false">UDP</button><button type="button" id="nd-tab-link" data-nd-tab="link" aria-selected="false">连通</button><button type="button" id="nd-tab-cf" data-nd-tab="cf" aria-selected="false">Cloudflare</button><button type="button" id="nd-tab-ping" data-nd-tab="ping" aria-selected="false">全球 Ping</button><button type="button" id="nd-tab-status" data-nd-tab="status" aria-selected="false">服务状态</button><button type="button" id="nd-tab-whois" data-nd-tab="whois" aria-selected="false">WHOIS</button>
+<nav class="nd-nav glass-nav mode-tabs" role="tablist" aria-label="网络诊断工具">
+<button type="button" id="nd-tab-split" data-nd-tab="split" role="tab" class="mode-tab" aria-selected="false">分流</button><button type="button" id="nd-tab-gpt" data-nd-tab="gpt" role="tab" class="mode-tab" aria-selected="true">GPT</button><button type="button" id="nd-tab-claude" data-nd-tab="claude" role="tab" class="mode-tab" aria-selected="false">Claude</button><button type="button" id="nd-tab-query" data-nd-tab="query" role="tab" class="mode-tab" aria-selected="false">IP 查询</button><button type="button" id="nd-tab-deep" data-nd-tab="deep" role="tab" class="mode-tab" aria-selected="false">深度查询</button><button type="button" id="nd-tab-dns" data-nd-tab="dns" role="tab" class="mode-tab" aria-selected="false">DNS</button><button type="button" id="nd-tab-rtc" data-nd-tab="rtc" role="tab" class="mode-tab" aria-selected="false">UDP</button><button type="button" id="nd-tab-link" data-nd-tab="link" role="tab" class="mode-tab" aria-selected="false">连通</button><button type="button" id="nd-tab-cf" data-nd-tab="cf" role="tab" class="mode-tab" aria-selected="false">Cloudflare</button><button type="button" id="nd-tab-ping" data-nd-tab="ping" role="tab" class="mode-tab" aria-selected="false">全球 Ping</button><button type="button" id="nd-tab-status" data-nd-tab="status" role="tab" class="mode-tab" aria-selected="false">服务状态</button><button type="button" id="nd-tab-whois" data-nd-tab="whois" role="tab" class="mode-tab" aria-selected="false">WHOIS</button>
 <button type="button" id="nd-theme" aria-label="切换明暗主题">明 / 暗</button></nav>
 <div id="nd-dashboard">
 <h1 id="nd-ai-title">ChatGPT · Codex 网络检测</h1>
 <p>分别查看各目标网站的出口 IP、网络属性、第三方风险评分和连通情况。</p>
-<div class="nd-actions"><button type="button" id="nd-refresh">开始 / 重新检测</button><button type="button" id="nd-hide" aria-pressed="false">隐藏 IP</button><span id="nd-status" role="status" class="nd-meta">自动检测即将开始 · v4.1</span></div>
+<div class="nd-actions"><button type="button" id="nd-refresh">开始 / 重新检测</button><button type="button" id="nd-hide" aria-pressed="false">隐藏 IP</button><span id="nd-status" role="status" class="nd-meta">自动检测即将开始 · v4.2</span></div>
 <p class="nd-note">页面会自动连接第三方 IP 查询服务；浏览器指纹和历史记录仅在本地处理。第三方评分不是 OpenAI 的账号风控评分。</p>
 <div class="nd-grid">
 <article class="nd-card"><h2>国内检测线路</h2><div class="nd-ip" id="nd-cn">—</div><div class="nd-meta" id="nd-cn-meta">不保证代理规则为直连</div></article>
@@ -324,10 +345,10 @@ const ipOK=v=>typeof v==='string'&&((/^(?:\d{1,3}\.){3}\d{1,3}$/.test(v)&&v.spli
 const text=(id,v)=>{$(id).textContent=get(v)};
 function rows(id,items){const box=$(id);box.replaceChildren();for(const [label,value,tone] of items){const row=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');row.className='nd-row';a.textContent=label;b.textContent=get(value);if(tone)b.className='nd-'+tone;row.append(a,b);box.append(row)}}
 const conceal=v=>hidden&&v?'•••.•••.•••.•••':get(v);
-function tab(name,writeHash=true){const btn=document.querySelector('[data-nd-tab="'+name+'"]');if(!btn)return;activeTab=name;extraRun++;const isAi=name==='gpt'||name==='claude';$('dashboard').hidden=!isAi;document.getElementById('nd-original').hidden=name!=='query';$('extra').hidden=isAi||name==='query';document.querySelectorAll('[data-nd-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.ndTab===name)));if(writeHash)try{window.history.replaceState(null,'','#'+name)}catch{}if(isAi){if(ai!==name||!aiLoaded){if(running||$('manual-run').disabled){pendingAi=name;text('status','切换服务，正在完成上一次检测…')}else switchAI(name)}}else if(name!=='query')renderExtra(name)}
+function tab(name,writeHash=true){const btn=document.querySelector('[data-nd-tab="'+name+'"]');if(!btn)return;activeTab=name;extraRun++;const isAi=name==='gpt'||name==='claude';$('dashboard').hidden=!isAi;document.getElementById('nd-original').hidden=name!=='query';$('extra').hidden=isAi||name==='query';document.querySelectorAll('[data-nd-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.ndTab===name)));const nav=btn.parentElement;if(btn.offsetLeft<nav.scrollLeft||btn.offsetLeft+btn.offsetWidth>nav.scrollLeft+nav.clientWidth){nav.scrollLeft=Math.max(0,btn.offsetLeft-(nav.clientWidth-btn.offsetWidth)/2)}if(writeHash)try{window.history.replaceState(null,'','#'+name)}catch{}if(isAi){if(ai!==name||!aiLoaded){if(running||$('manual-run').disabled){pendingAi=name;text('status','切换服务，正在完成上一次检测…')}else switchAI(name)}}else if(name!=='query')renderExtra(name)}
 function switchAI(name){ai=name;pendingAi=null;const c=aiConfig[ai];text('ai-title',c.title);text('ai-exit-title',c.name+' 出口');text('ai-connect-title',c.name+' 连通性');text('ai-history-title',c.name+' 出口历史');$('ai-trace').href='https://'+c.host+'/cdn-cgi/trace';$('manual').value='';$('manual').placeholder='粘贴 '+c.name+' IP 或 Trace';loadHistory();renderHistory();refresh().catch(()=>text('status','检测失败'))}
 document.querySelectorAll('[data-nd-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.ndTab));document.querySelectorAll('[data-nd-jump]').forEach(b=>b.onclick=()=>tab(b.dataset.ndJump));
-$('theme').onclick=()=>{const d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('epochtx-theme',t)}catch{}const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#111316':'#edf0f2'};
+$('theme').onclick=()=>{const d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('epochtx-theme',t)}catch{}const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#111316':'#edf0f2';document.dispatchEvent(new CustomEvent('site:theme',{detail:{theme:t}}))};
 async function request(url,timeout=8500){const c=new AbortController(),timer=setTimeout(()=>c.abort(),timeout);try{const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('HTTP '+r.status);return await r.text()}finally{clearTimeout(timer)}}
 async function json(url){return JSON.parse(await request(url))}
 async function trace(host){const start=performance.now();try{const body=await request('https://'+host+'/cdn-cgi/trace');const ip=body.match(/^ip=(.+)$/m)?.[1]?.trim();const loc=body.match(/^loc=(.+)$/m)?.[1]?.trim();if(!ipOK(ip))throw Error('无有效 IP');return {ip,loc,ms:Math.round(performance.now()-start)}}catch{return {error:'无法读取（网络或跨域限制）'}}}
@@ -392,7 +413,7 @@ const cn=update('cn',domestic()),cf=update('cf',trace('1.1.1.1')),gpt=update('gp
 const enrich=async(name,p)=>{const e=await p;if(!e.ip)return;try{e.info=await intelligence(e.ip,false);showExits()}catch{}};
 const risk=async()=>{const e=await gpt;if(e.ip){await evaluate(e.ip,'自动',e);return}text('verdict',aiConfig[ai].name+' 出口不可读，请粘贴原始 Trace');text('manual-note','不使用普通公网 IP 替代 AI 出口；请打开原始 Trace。')};
 const connectivity=async()=>{const results=await Promise.all(links),s=await status;rows('connect',[...hosts.map((h,i)=>[h,results[i].ip?'响应可读 · '+results[i].ms+' ms':results[i].error,results[i].ip?'good':'warn']),['官方服务状态',s?.status?.description||s?.description|| (typeof s?.status==='string'?s.status:'无法识别状态格式')]])};
-await Promise.allSettled([enrich('cn',cn),enrich('cf',cf),pub,risk(),connectivity()]);text('status','检测结束 · '+new Date().toLocaleTimeString()+' · v4.1');
+await Promise.allSettled([enrich('cn',cn),enrich('cf',cf),pub,risk(),connectivity()]);text('status','检测结束 · '+new Date().toLocaleTimeString()+' · v4.2');
 }finally{running=false;$('refresh').disabled=false;if(pendingAi&&activeTab===pendingAi)switchAI(pendingAi)}}
 async function evaluate(ip,mode,entry){currentTarget=ip;currentMode=mode;try{const result=await lookupRisk(ip);if(currentTarget!==ip||currentMode!==mode)return;if(entry)entry.info=result.ip_info;renderRisk(result);text('verdict',mode+' · '+$('verdict').textContent);showExits()}catch{if(currentTarget===ip&&currentMode===mode){renderRisk(null);text('verdict',mode+' · 情报接口均未响应')}}if(mode==='自动'){history.unshift({ip,at:Date.now(),city:entry?.info?.location?.city||''});history=history.slice(0,30);storeHistory();renderHistory();renderRtc()}}
 $('manual-run').onclick=async()=>{const v=$('manual').value.trim();const ip=v.match(/(?:^|\s)ip=([^\s]+)/)?.[1]||v;if(!ipOK(ip)){text('manual-note','请输入有效 IPv4 / IPv6 或包含 ip= 的 Trace');return}if(running){text('manual-note','自动检测仍在运行，请结束后再查询');return}$('manual-run').disabled=true;text('manual-note','正在查询手动输入的 IP…');try{await evaluate(ip,'手动 IP',null);text('manual-note','手动查询完成；结果不代表自动识别的 GPT 出口')}finally{$('manual-run').disabled=false;if(pendingAi&&activeTab===pendingAi)switchAI(pendingAi)}};
