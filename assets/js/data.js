@@ -128,7 +128,7 @@
     { id: 'about', key: 'home.tab.about' }
   ];
 
-  const projects = [
+  const allProjects = [
     {
       id: 'guantian',
       logo: 'assets/project-logos/guantian.svg',
@@ -407,6 +407,13 @@
     }
   ];
 
+  // Only these projects appear in the public site directories.
+  const visibleProjectIds = ["glass-studio","net-sight","chatgpt-exporter","lucky-draw","freegame-radar","step-keeper"];
+  const projects = visibleProjectIds.map((id) => ({
+    ...allProjects.find((project) => project.id === id),
+    featured: true
+  }));
+
   const journey = [
     {
       id: 'my-site',
@@ -434,12 +441,12 @@
       zh: {
         label: '实用工具',
         title: '上线网页工具',
-        desc: '做了观天、NET SIGHT 和抽签站，分别用来查天气、查 IP 和随机抽取。'
+        desc: '做了流光工作台、NET SIGHT、抽签站和 Step Keeper。'
       },
       en: {
         label: 'Web tools',
         title: 'Web tools',
-        desc: 'Guantian for side-by-side forecasts, NET SIGHT for network diagnostics, and Lucky Draw for quick everyday choices.'
+        desc: 'Glass Studio, NET SIGHT, Lucky Draw and Step Keeper.'
       }
     },
     {
@@ -451,12 +458,12 @@
       zh: {
         label: '开源与实验',
         title: '开源项目',
-        desc: '在 GitHub 发布 SkillBench、ChatGPT Exporter、Internet Chaos Simulator 和分流规则。'
+        desc: '在 GitHub 发布 ChatGPT Exporter 和 FreeGame Radar。'
       },
       en: {
         label: 'Open Source',
-        title: 'AI workflows & browser experiments',
-        desc: 'Building open-source projects with TypeScript, JavaScript, and Python — including SkillBench, ChatGPT Exporter, and Internet Chaos Simulator.'
+        title: 'Open-source projects',
+        desc: 'Published ChatGPT Exporter and FreeGame Radar on GitHub.'
       }
     },
     {
@@ -538,9 +545,9 @@
       'meta.home.title': 'EpochTX | 个人主页',
       'meta.home.description': 'EpochTX 的个人主页。这里有我做的网页工具、开源项目和生活照片。',
       'meta.projects.title': '项目目录 | EpochTX',
-      'meta.projects.description': 'EpochTX 的公开项目作品目录：观天天气、NET SIGHT IP 查询、SkillBench、ChatGPT Exporter、Internet Chaos Simulator 等。',
+      'meta.projects.description': 'EpochTX 的项目：流光工作台、IP 检测、ChatGPT Exporter、幸运抽签站、FreeGame Radar 和 Step Keeper。',
       'meta.tools.title': '实用工具箱 | EpochTX',
-      'meta.tools.description': 'EpochTX 维护的工具与浏览器实用组件，包括观天多源天气、NET SIGHT IP 查询、幸运抽签站与弱网实验室。',
+      'meta.tools.description': 'EpochTX 的网页工具和浏览器脚本：流光工作台、IP 检测、幸运抽签站、ChatGPT Exporter 和 Step Keeper。',
       'meta.life.title': '相册 | EpochTX',
       'meta.life.description': 'EpochTX 的日常照片。',
       'meta.ip.title': 'NET SIGHT · IP 查询 | EpochTX',
@@ -572,7 +579,7 @@
       'home.about.noteCta': '发封邮件',
 
       'home.featured.eyebrow': '项目',
-      'home.featured.title': '天气、网络查询、抽签和开发工具。',
+      'home.featured.title': '液态玻璃、IP 检测、对话导出、抽签、免费游戏和步数工具。',
       'home.featured.all': '全部项目',
       'home.featured.moreLabel': '更多开源项目',
 
@@ -628,13 +635,13 @@
       // Tools page
       'tools.eyebrow': '工具箱',
       'tools.title': '工具',
-      'tools.desc': '查 IP、对比天气、抽签、测试弱网，还有几个浏览器脚本。',
+      'tools.desc': '查 IP、抽签、调试液态玻璃、导出对话和设置步数。',
       'tools.builtin.eyebrow': '',
       'tools.builtin.title': '站内工具',
       'tools.builtin.desc': '这些工具可以直接在本站打开。',
       'tools.external.eyebrow': '',
       'tools.external.title': '其他工具',
-      'tools.external.desc': '独立部署的 Web 应用、浏览器油猴脚本以及跨平台网络分流规则。',
+      'tools.external.desc': '独立部署的网页应用和浏览器脚本。',
       'tools.badge.builtin': '站内',
       'tools.badge.web': '网页',
       'tools.badge.userscript': '浏览器脚本',
@@ -901,9 +908,9 @@
       'meta.home.title': 'EpochTX | Personal site',
       'meta.home.description': 'Personal site of EpochTX, with web tools, open-source projects and photos.',
       'meta.projects.title': 'Projects | EpochTX',
-      'meta.projects.description': 'Directory of public projects and open-source work by EpochTX, including Guantian, NET SIGHT, SkillBench, ChatGPT Exporter, and Internet Chaos Simulator.',
+      'meta.projects.description': 'Projects by EpochTX: Glass Studio, NET SIGHT, ChatGPT Exporter, Lucky Draw, FreeGame Radar and Step Keeper.',
       'meta.tools.title': 'Tools | EpochTX',
-      'meta.tools.description': 'Practical browser tools and utilities by EpochTX: Guantian weather comparison, NET SIGHT IP lookup, Lucky Draw, and web resilience labs.',
+      'meta.tools.description': 'Web tools by EpochTX: Glass Studio, NET SIGHT, Lucky Draw, ChatGPT Exporter and Step Keeper.',
       'meta.life.title': 'Life | EpochTX',
       'meta.life.description': 'Everyday photos by EpochTX.',
       'meta.ip.title': 'NET SIGHT · IP Lookup | EpochTX',
@@ -935,7 +942,7 @@
       'home.about.noteCta': 'Send an email',
 
       'home.featured.eyebrow': 'Projects',
-      'home.featured.title': 'Weather, IP lookup, random draws and developer tools.',
+      'home.featured.title': 'Liquid glass, IP lookup, chat export, random draws, free games and step tools.',
       'home.featured.all': 'View all projects',
       'home.featured.moreLabel': 'More on GitHub',
 
@@ -991,13 +998,13 @@
       // Tools page
       'tools.eyebrow': 'TOOLBOX',
       'tools.title': 'Tools',
-      'tools.desc': 'IP lookup, weather comparison, random draws, network testing and browser scripts.',
+      'tools.desc': 'IP lookup, random draws, liquid glass, chat export and step tools.',
       'tools.builtin.eyebrow': 'ON THIS SITE',
       'tools.builtin.title': 'Built-in web tools',
       'tools.builtin.desc': 'Tools hosted on epochtxhub.com.',
       'tools.external.eyebrow': 'WEB APPS & UTILITIES',
       'tools.external.title': 'Other tools',
-      'tools.external.desc': 'Standalone web labs, browser userscripts, and maintained cross-platform routing rules.',
+      'tools.external.desc': 'Standalone web apps and browser userscripts.',
       'tools.badge.builtin': 'Built-in',
       'tools.badge.web': 'Web App',
       'tools.badge.userscript': 'Userscript',
