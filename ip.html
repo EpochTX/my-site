@@ -86,7 +86,70 @@
   <header id="site-header" class="site-header"></header>
 
   <main id="main-content" class="page-main container">
-    <section class="page-hero">
+    
+<style>
+#netdiag{--nd-bg:#fff;--nd-fg:#20252c;--nd-muted:#68727e;--nd-border:#d7dde3;--nd-soft:#eef2f5;--nd-green:#087c4c;--nd-warn:#9a610b;color:var(--nd-fg);font:inherit}
+html[data-theme="dark"] #netdiag{--nd-bg:#101419;--nd-fg:#e9edf2;--nd-muted:#9aa5b1;--nd-border:#404852;--nd-soft:#1d252d;--nd-green:#86e5b4;--nd-warn:#ffd38b}
+#netdiag .nd-nav{display:flex;gap:8px;overflow:auto;align-items:center;padding:6px 0 18px;scrollbar-width:thin}
+#netdiag button,#netdiag .nd-link{font:inherit;color:inherit;border:1px solid var(--nd-border);background:transparent;border-radius:9px;padding:8px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+#netdiag button[aria-selected=true]{background:var(--nd-fg);color:var(--nd-bg)}
+#netdiag button:disabled{opacity:.5;cursor:wait}
+#netdiag h1{font-size:clamp(24px,4vw,36px);line-height:1.25;margin:8px 0 10px;letter-spacing:-.025em}
+#netdiag p{color:var(--nd-muted);line-height:1.65;margin:0 0 12px}
+#netdiag .nd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+#netdiag .nd-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#netdiag .nd-card{min-width:0;background:var(--nd-bg);border:1px solid var(--nd-border);border-radius:15px;padding:19px;box-shadow:none}
+#netdiag h2{font-size:14px;font-weight:650;color:var(--nd-muted);margin:0 0 15px;letter-spacing:.035em}
+#netdiag .nd-ip{font-size:clamp(20px,3.5vw,28px);font-weight:700;overflow-wrap:anywhere;margin:0 0 8px;font-variant-numeric:tabular-nums}
+#netdiag .nd-meta{font-size:13px;color:var(--nd-muted);overflow-wrap:anywhere}
+#netdiag .nd-row{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;border-bottom:1px solid var(--nd-border);padding:13px 0;font-size:14px}
+#netdiag .nd-row:last-child{border-bottom:0;padding-bottom:0}
+#netdiag .nd-row>span:first-child{color:var(--nd-muted);flex-shrink:0}
+#netdiag .nd-row>span:last-child{text-align:right;overflow-wrap:anywhere;min-width:0}
+#netdiag .nd-good{color:var(--nd-green)}#netdiag .nd-warn{color:var(--nd-warn)}
+#netdiag .nd-score{font-size:46px;font-weight:750;text-align:center;line-height:1.2;margin:8px 0}
+#netdiag .nd-meter{position:relative;height:10px;border-radius:10px;background:linear-gradient(90deg,#cc4a44,#efbc52,#8bd18e,#24964c);margin:21px 0 7px}
+#netdiag .nd-meter i{position:absolute;top:-5px;width:5px;height:20px;border-radius:6px;background:var(--nd-fg);transform:translateX(-50%)}
+#netdiag .nd-scale{display:flex;justify-content:space-between;color:var(--nd-muted);font-size:11px}
+#netdiag .nd-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+#netdiag .nd-cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#netdiag .nd-cardhead h2{margin:0}
+#netdiag .nd-note{font-size:12px;margin-top:14px!important}
+#netdiag [hidden],#nd-original[hidden]{display:none!important}
+@media(max-width:700px){#netdiag .nd-grid,#netdiag .nd-details{grid-template-columns:1fr;gap:13px}#netdiag .nd-card{padding:20px}#netdiag .nd-grid{margin:18px 0 13px}}
+</style>
+<section id="netdiag" aria-label="网络诊断">
+<nav class="nd-nav" aria-label="网络诊断工具">
+<button type="button" id="nd-tab-gpt" aria-selected="true">GPT 检测</button><button type="button" id="nd-tab-query" aria-selected="false">IP / 域名查询</button>
+<a class="nd-link" href="https://ip.net.coffee/dns/" target="_blank" rel="noopener noreferrer">DNS 深度检测 ↗</a>
+<a class="nd-link" href="https://status.openai.com/" target="_blank" rel="noopener noreferrer">服务状态 ↗</a>
+<button type="button" id="nd-theme" aria-label="切换明暗主题">明 / 暗</button>
+</nav>
+<div id="nd-dashboard">
+<h1>ChatGPT · Codex 网络检测</h1>
+<p>分别查看各目标网站的出口 IP、网络属性、第三方风险评分和连通情况。</p>
+<div class="nd-actions"><button type="button" id="nd-refresh">开始 / 重新检测</button><button type="button" id="nd-hide" aria-pressed="false">隐藏 IP</button><span id="nd-status" role="status" class="nd-meta">点击开始检测</span></div>
+<p class="nd-note">检测会连接下方列出的第三方服务并查询出口 IP；浏览器指纹和历史记录仅在本地处理。第三方评分不是 OpenAI 的账号风控评分。</p>
+<div class="nd-grid">
+<article class="nd-card"><h2>国内检测线路 · my.ip.cn</h2><div class="nd-ip" id="nd-cn">—</div><div class="nd-meta" id="nd-cn-meta">不保证代理规则为直连</div></article>
+<article class="nd-card"><h2>Cloudflare 出口</h2><div class="nd-ip" id="nd-cf">—</div><div class="nd-meta" id="nd-cf-meta">www.cloudflare.com</div></article>
+<article class="nd-card"><h2>ChatGPT 出口</h2><div class="nd-ip" id="nd-gpt">—</div><div class="nd-meta" id="nd-gpt-meta">chatgpt.com</div></article>
+</div>
+<div class="nd-details">
+<article class="nd-card"><h2>ChatGPT 出口 · 第三方纯净度评分</h2><div class="nd-score" id="nd-score">—</div><div id="nd-verdict" style="text-align:center" class="nd-meta">待检测</div><div class="nd-meter"><i id="nd-marker" hidden></i></div><div class="nd-scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div><div id="nd-score-rows"></div><p class="nd-note">数据：<a href="https://ipnet.coffee/api/docs" target="_blank" rel="noopener noreferrer">ipnet.coffee 公开 API</a>（与参考站为独立服务）。</p></article>
+<article class="nd-card"><h2>ChatGPT 出口 IP 属性</h2><div id="nd-geo"></div></article>
+<article class="nd-card"><h2>ChatGPT 出口安全信号</h2><div id="nd-security"></div></article>
+<article class="nd-card"><h2>GPT · Codex 连通性</h2><div id="nd-connect"></div><p class="nd-note">浏览器请求往返时间，非 ICMP Ping；无法读取跨域响应时不判为服务可用。</p></article>
+<article class="nd-card"><div class="nd-cardhead"><h2>DNS 泄露检测</h2><a class="nd-link" href="https://ip.net.coffee/dns/" target="_blank" rel="noopener noreferrer">专项检测 ↗</a></div><div id="nd-dns"></div><p class="nd-note">真实递归 DNS 出口需要随机域名和权威 DNS 服务配合，本页不以 DoH 地址冒充检测结果。</p></article>
+<article class="nd-card"><div class="nd-cardhead"><h2>WebRTC · UDP</h2><button type="button" id="nd-rtc-run">检测</button></div><div id="nd-rtc"></div><p class="nd-note">STUN 由浏览器直接连接 Google；未返回公网候选地址不等于没有泄露。</p></article>
+<article class="nd-card"><h2>浏览器与环境信息</h2><div id="nd-device"></div><div class="nd-actions"><button type="button" id="nd-fingerprint">生成本地指纹摘要</button></div><p class="nd-note">摘要不上传、不保存；不同浏览器可能返回相同摘要。</p></article>
+<article class="nd-card"><div class="nd-cardhead"><h2>ChatGPT 出口历史</h2><button type="button" id="nd-clear">清除</button></div><div id="nd-history"></div><p class="nd-note">仅保存于当前浏览器，最多 30 条 / 30 天。</p></article>
+</div>
+</div>
+</section>
+
+<div id="nd-original" hidden>
+<section class="page-hero">
       <p class="eyebrow" data-i18n="ip.eyebrow">NET SIGHT / 网络诊断</p>
       <h1 class="page-title" data-i18n="ip.title">本地与出口 IP 查询</h1>
       <p class="page-subtitle" data-i18n="ip.desc">同页对比本地直连 IP 与公网出口 IP，支持自定义 IP 或域名 DNS 解析、ASN 归属与地图定位。</p>
@@ -239,8 +302,66 @@
         </div>
       </article>
     </section>
+    </div>
   </main>
 
   <footer id="site-footer" class="site-footer"></footer>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById('nd-'+id), unknown='未知 / 未检测', historyKey='epochtx-gpt-exits-v1';
+let hidden=false, exits={}, history=[], running=false, currentGeo=null, rtcIps=[], rtcState='未检测', fingerprint=null;
+const get=(v)=>v===null||v===undefined||v===''?'未知':String(v);
+const ipOK=v=>typeof v==='string'&&((/^(?:\d{1,3}\.){3}\d{1,3}$/.test(v)&&v.split('.').every(x=>+x<=255))||(v.includes(':')&&/^[a-f0-9:.]+$/i.test(v)&&(()=>{try{new URL('http://['+v+']/');return true}catch{return false}})()));
+const text=(id,v)=>{$(id).textContent=get(v)};
+function rows(id,items){const box=$(id);box.replaceChildren();for(const [label,value,tone] of items){const row=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');row.className='nd-row';a.textContent=label;b.textContent=get(value);if(tone)b.className='nd-'+tone;row.append(a,b);box.append(row)}}
+const conceal=v=>hidden&&v?'•••.•••.•••.•••':get(v);
+function tab(gpt){$('dashboard').hidden=!gpt;document.getElementById('nd-original').hidden=gpt;$('tab-gpt').setAttribute('aria-selected',String(gpt));$('tab-query').setAttribute('aria-selected',String(!gpt))}
+$('tab-gpt').onclick=()=>tab(true);$('tab-query').onclick=()=>tab(false);
+$('theme').onclick=()=>{const d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('epochtx-theme',t)}catch{}const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#111316':'#edf0f2'};
+async function request(url,timeout=8500){const c=new AbortController(),timer=setTimeout(()=>c.abort(),timeout);try{const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('HTTP '+r.status);return await r.text()}finally{clearTimeout(timer)}}
+async function json(url){return JSON.parse(await request(url))}
+async function trace(host){const start=performance.now();try{const body=await request('https://'+host+'/cdn-cgi/trace');const ip=body.match(/^ip=(.+)$/m)?.[1]?.trim();const loc=body.match(/^loc=(.+)$/m)?.[1]?.trim();if(!ipOK(ip))throw Error('无有效 IP');return {ip,loc,ms:Math.round(performance.now()-start)}}catch{return {error:'无法读取（网络或跨域限制）'}}}
+async function domestic(){try{const data=await json('https://my.ip.cn/?json=true');if(!ipOK(data.ip))throw Error();return {ip:data.ip,description:data.address||data.addr||''}}catch{return {error:'国内接口不可读'}}}
+const api='https://ipnet.coffee/api/v1/';
+let apiBlocked=false;
+async function intelligence(ip,scenario){if(apiBlocked)throw Error('已达接口限额');try{return scenario?await json(api+'check?ip='+encodeURIComponent(ip)+'&scenario=gpt&locale=zh'):await json(api+'ip/'+encodeURIComponent(ip)+'?locale=zh')}catch(e){if(String(e).includes('429'))apiBlocked=true;throw e}}
+function location(info){const l=info?.location||{},n=info?.network||{};return [l.country,l.region,l.city,n.isp||n.org].filter(Boolean).join(' · ')}
+function showExits(){for(const name of ['cn','cf','gpt']){const e=exits[name];text(name,e?.ip?conceal(e.ip):e?.error||'—');text(name+'-meta',e?.description||location(e?.info)||e?.loc|| (e?.ip?'归属地未返回':'未获得出口地址'))}}
+function renderRisk(result){const info=result?.ip_info||{},l=info.location||{},n=info.network||{},f=info.flags||{},reg=info.registry||{};currentGeo=l;
+const score=info.score;const valid=typeof score==='number'&&score>=0&&score<=100;
+text('score',valid?score:'—');$('marker').hidden=!valid;if(valid)$('marker').style.left=score+'%';
+text('verdict',result?({ok:'未见明显风险信号',risky:'存在风险信号',blocked:'场景存在阻断信号'}[result.verdict]||'场景结论未知'):'未取得第三方情报');
+rows('score-rows',[['GPT 场景分',result?.score??'未知'],['地区支持',({supported:'支持',unsupported:'不支持',unknown:'未知'})[result?.region]||'未知'],['风险依据',Array.isArray(result?.reasons)?result.reasons.join('、')||'无返回的原因码':'未知'],['数据完整性',info.degraded?'降级：黑名单未实时查询':info.data_complete===true?'完整':info.data_complete===false?'不完整':'未知']]);
+const types={residential:'住宅',mobile:'移动网络',datacenter:'机房',vpn:'VPN',proxy:'代理',tor:'Tor',unknown:'未知'};
+rows('geo',[['国家 / 地区',l.country],['州 / 城市',[l.region,l.city].filter(Boolean).join(' / ')],['IP 属性',types[info.type]||info.type],['ASN',n.asn],['运营商',n.isp||n.org||n.as_name],['登记国家',reg.country],['登记地一致',reg.native===true?'一致':reg.native===false?'不一致':'未知']]);
+function flag(k){return f[k]===true?'检测到':f[k]===false&&info.data_complete===true?'未检测到':'未知'}
+rows('security',[['VPN',flag('vpn')],['代理',flag('proxy')],['Tor',flag('tor')],['机房',flag('datacenter')],['机器人','该接口未提供'],['DNSBL 黑名单',info.blacklist&&Number.isInteger(info.blacklist.listed)&&info.blacklist.checked>0?info.blacklist.listed+' / '+info.blacklist.checked+' 命中':'未知']]);
+renderDevice()}
+function renderDevice(){const tz=Intl.DateTimeFormat().resolvedOptions().timeZone,lang=navigator.language;let gl;try{const canvas=document.createElement('canvas');const ctx=canvas.getContext('webgl');const ext=ctx?.getExtension('WEBGL_debug_renderer_info');gl=ext?ctx.getParameter(ext.UNMASKED_RENDERER_WEBGL):ctx?.getParameter(ctx.RENDERER)}catch{}const ua=navigator.userAgent;rows('device',[['本地时区',tz],['出口时区',currentGeo?.timezone],['时区对比',currentGeo?.timezone?(tz===currentGeo.timezone?'一致':'不同（不代表异常）'):'未知'],['浏览器语言',lang],['浏览器 UA',ua],['Cookie',navigator.cookieEnabled?'已启用':'未启用'],['触屏',navigator.maxTouchPoints>0?'支持':'未检测到'],['WebGL 渲染器',gl],['Canvas 摘要',fingerprint?.canvas||'未生成'],['WebGL 摘要',fingerprint?.webgl||'未生成']])}
+function loadHistory(){try{history=JSON.parse(localStorage.getItem(historyKey)||'[]');if(!Array.isArray(history))history=[];history=history.filter(x=>x&&ipOK(x.ip)&&Number.isFinite(x.at)&&Date.now()-x.at<30*864e5).slice(0,30)}catch{history=[]}}
+function storeHistory(){try{localStorage.setItem(historyKey,JSON.stringify(history))}catch{}}
+function renderHistory(){rows('history',history.length?history.map(x=>[new Date(x.at).toLocaleString(),conceal(x.ip)+(x.city?' · '+x.city:'')]):[['记录','暂无']])}
+function renderRtc(){rows('rtc',[['状态',rtcState],['公网 UDP 候选',rtcIps.length?rtcIps.map(conceal).join(' / '):'未获得'],['与 GPT 出口比较',rtcIps.length&&exits.gpt?.ip?(rtcIps.includes(exits.gpt.ip)?'存在相同候选':'候选与 GPT 出口不同'):'未知']])}
+$('clear').onclick=()=>{history=[];storeHistory();renderHistory()};
+$('hide').onclick=()=>{hidden=!hidden;$('hide').setAttribute('aria-pressed',String(hidden));text('hide',hidden?'显示 IP':'隐藏 IP');showExits();renderHistory();renderRtc()};
+$('fingerprint').onclick=async()=>{try{const c=document.createElement('canvas');c.width=280;c.height=70;const ctx=c.getContext('2d');ctx.fillStyle='#f5b84b';ctx.fillRect(0,0,280,70);ctx.fillStyle='#173a6b';ctx.font='18px Arial';ctx.fillText('EpochTX · Network',8,35);const digest=async v=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))).slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();let webgl='不可用';const g=document.createElement('canvas').getContext('webgl');if(g){const e=g.getExtension('WEBGL_debug_renderer_info');webgl=await digest(JSON.stringify([g.getParameter(g.VERSION),g.getParameter(g.MAX_TEXTURE_SIZE),e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER),g.getSupportedExtensions()]))}fingerprint={canvas:await digest(c.toDataURL()),webgl};renderDevice()}catch{fingerprint={canvas:'不可用',webgl:'不可用'};renderDevice()}};
+$('rtc-run').onclick=async()=>{if(!window.RTCPeerConnection){rtcState='浏览器不支持';renderRtc();return}let pc;$('rtc-run').disabled=true;rtcIps=[];rtcState='检测中';renderRtc();try{pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});pc.createDataChannel('diagnostic');await new Promise(async resolve=>{const timer=setTimeout(resolve,8000);pc.onicecandidate=e=>{if(!e.candidate){clearTimeout(timer);resolve();return}const c=e.candidate;if(c.type==='srflx'&&ipOK(c.address)&&!rtcIps.includes(c.address))rtcIps.push(c.address);renderRtc()};try{await pc.setLocalDescription(await pc.createOffer())}catch{clearTimeout(timer);resolve()}});rtcState=rtcIps.length?'获得 STUN 公网候选':'未获得公网候选 / 可能受限'}catch{rtcState='检测失败'}finally{pc?.close();$('rtc-run').disabled=false;renderRtc()}};
+async function refresh(){if(running)return;running=true;$('refresh').disabled=true;text('status','正在检测…');exits={};showExits();renderRisk(null);rows('connect',[['chatgpt.com','检测中'],['api.openai.com','检测中'],['auth.openai.com','检测中'],['官方服务状态','检测中']]);
+try{
+const hosts=['chatgpt.com','api.openai.com','auth.openai.com'];
+const links=hosts.map(trace);
+const status=json('https://status.openai.com/api/v2/status.json').catch(()=>null);
+const update=async(name,p)=>{const e=await p;exits[name]=e;showExits();return e};
+const cn=update('cn',domestic()),cf=update('cf',trace('www.cloudflare.com')),gpt=update('gpt',links[0]);
+const enrich=async(name,p)=>{const e=await p;if(!e.ip)return;try{e.info=await intelligence(e.ip,false);showExits()}catch{}};
+const risk=async()=>{const e=await gpt;if(!e.ip)return;try{const result=await intelligence(e.ip,true);e.info=result.ip_info;renderRisk(result);showExits()}catch{renderRisk(null);text('verdict','风险接口不可用 / 限流')}history.unshift({ip:e.ip,at:Date.now(),city:e.info?.location?.city||''});history=history.slice(0,30);storeHistory();renderHistory();renderRtc()};
+const connectivity=async()=>{const results=await Promise.all(links),s=await status;rows('connect',[...hosts.map((h,i)=>[h,results[i].ip?'响应可读 · '+results[i].ms+' ms':results[i].error,results[i].ip?'good':'warn']),['官方服务状态',s?.status?.description||'无法读取']])};
+await Promise.allSettled([enrich('cn',cn),enrich('cf',cf),risk(),connectivity()]);text('status','检测结束 · '+new Date().toLocaleTimeString());
+}finally{running=false;$('refresh').disabled=false}}
+$('refresh').onclick=refresh;
+rows('dns',[['状态','本页未检测'],['递归 DNS 出口','需专项检测']]);loadHistory();storeHistory();renderHistory();renderRisk(null);renderRtc();rows('connect',[['chatgpt.com',unknown],['api.openai.com',unknown],['auth.openai.com',unknown],['官方服务状态',unknown]]);
+})();
+</script>
 </body>
 </html>
